@@ -37,6 +37,22 @@ CREATE TABLE IF NOT EXISTS player_source_ids (
     UNIQUE (player_id, source_id)
 );
 
+-- Club-entity crosswalk, adopted with the transfer side (ARS-005): the ceapi
+-- event skeleton identifies clubs by stable native ids in hrefs while its
+-- display names are short unstable strings ('Man Utd', 'PSG', 'Clairef.
+-- Yth.') — name-based aliasing for this source is exactly the silent-
+-- mismatch class the id-crosswalk pattern (player_source_ids) exists to
+-- kill. Match-side sources (football-data, Wikipedia) expose no native club
+-- ids; club_aliases remains their mechanism.
+CREATE TABLE IF NOT EXISTS club_source_ids (
+    club_id      TEXT NOT NULL REFERENCES clubs(club_id),
+    source_id    TEXT NOT NULL REFERENCES sources(source_id),
+    id_in_source TEXT NOT NULL,       -- TM verein id from the ceapi href
+    batch_id     TEXT NOT NULL REFERENCES collection_batches(batch_id),
+    PRIMARY KEY (source_id, id_in_source),  -- no two clubs share one native id
+    UNIQUE (club_id, source_id)
+);
+
 CREATE TABLE IF NOT EXISTS transfers (
     transfer_id     TEXT PRIMARY KEY, -- deterministic:
                                       -- {player_id}~{to_club}~{agreement_date}~{type}

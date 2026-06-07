@@ -118,9 +118,16 @@ def ensure_source(conn: sqlite3.Connection, source: dict) -> None:
 def clear_staged_batch(conn: sqlite3.Connection, batch_id: str) -> None:
     """Remove an UNCOMMITTED batch from staging so a collector can re-stage
     (parser iteration). Root is never touched; committed batches are gone
-    from staging anyway."""
-    for table in ("matches", "club_aliases", "clubs", "competitions"):
-        conn.execute(f"DELETE FROM {table} WHERE batch_id = ?", (batch_id,))
+    from staging anyway. FK order: fact tables before entity tables before
+    the batch row; transfer-side tables guarded (adopted at different
+    times)."""
+    existing = {r["name"] for r in conn.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table'")}
+    for table in ("transfers", "player_source_ids", "players",
+                  "club_source_ids", "matches", "club_aliases",
+                  "clubs", "competitions"):
+        if table in existing:
+            conn.execute(f"DELETE FROM {table} WHERE batch_id = ?", (batch_id,))
     conn.execute("DELETE FROM collection_batches WHERE batch_id = ?", (batch_id,))
 
 
