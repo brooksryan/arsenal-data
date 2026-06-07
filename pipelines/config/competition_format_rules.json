@@ -1,0 +1,9 @@
+{
+  "_comment": "Per-competition format rules the parser and harness enforce. Born from spike ARS-002 finding 1: WFN's layered score tuple (a,b,c) implies a 120' score on competitions whose format goes STRAIGHT to penalties at 90' — the phantom-ET corruption class (2003 Community Shield exemplar). straight_to_pens=true means an aet layer on a match in this competition is a hard harness FAIL. Era-scoped rules carry from/to season labels when a format changed mid-window; absent competitions default to permissive (harness WARNs instead of FAILs on novel aet patterns, historian rules).",
+  "competitions": {
+    "eng-community-shield": {
+      "straight_to_pens": true,
+      "notes": "No extra time in the Community Shield across the window; drawn at 90' goes to pens. Spike ARS-002 case 1."
+    }
+  }
+}

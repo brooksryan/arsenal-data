@@ -16,9 +16,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lib.common import RAW_DIR, ROOT_DB, STAGING_DB, connect
+from lib.common import CONFIG_DIR, RAW_DIR, ROOT_DB, STAGING_DB, connect
 
 ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def format_rules() -> dict:
+    p = CONFIG_DIR / "competition_format_rules.json"
+    return json.loads(p.read_text())["competitions"] if p.exists() else {}
 
 
 def main() -> None:
@@ -50,6 +55,7 @@ def main() -> None:
         "SELECT m.*, c.comp_type FROM matches m"
         " JOIN competitions c USING (competition_id)"
         " WHERE m.batch_id = ?", (batch_id,)).fetchall()
+    rules = format_rules()
 
     for m in matches:
         mid = m["match_id"]
@@ -74,6 +80,14 @@ def main() -> None:
         # 6. aet-only rows -> historian attention (alignment agent's flag)
         if m["ft_home"] is None and m["aet_home"] is not None:
             warns.append(f"{mid}: aet-only (no 90' score) — historian: confirm ET occurred")
+        # 6b. phantom-ET guard (spike ARS-002 rule 1): an aet layer on a
+        # competition whose format goes straight to pens at 90' is a source
+        # artifact (WFN tuple class), never a real 120' score. Hard FAIL.
+        if m["aet_home"] is not None:
+            rule = rules.get(m["competition_id"], {})
+            if rule.get("straight_to_pens"):
+                fails.append(f"{mid}: aet layer on straight-to-pens competition"
+                             f" {m['competition_id']} — phantom-ET class")
         # 7. replay coherence
         if (m["replay_no"] > 0) != (m["result_type"] == "replay"):
             fails.append(f"{mid}: replay_no/result_type disagree")
