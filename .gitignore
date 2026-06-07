@@ -1,0 +1,10 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data layers: root + derived DBs are tracked (the dataset is the artifact).
+# Staging is the gate room (ephemeral); raw source snapshots can grow unbounded.
+data/staging/
+data/raw/
