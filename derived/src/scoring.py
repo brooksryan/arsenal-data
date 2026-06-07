@@ -21,10 +21,14 @@ def score_match(row):
     """One match row (contract of contracts.MATCH_COLUMNS, dict-like) →
     (home_result, away_result, decided_by) or None when the match doesn't score.
 
-    Rules (ADR-0001):
+    Rules (ADR-0001 + data-curator schema confirmations):
       - abandoned (unrestaged-as-this-fixture) → no score
-      - effective score = AET layer when present, else FT layer
-      - pens present → the match is a draw by construction; decided_by='shootout'
+      - effective score = AET layer when present, else FT layer.
+        ft_* may be NULL on ET matches (root keeps the 90' gap when the
+        source states only the 120' score) — the aet layer suffices.
+      - pens present → the match is a draw by construction; decided_by='shootout'.
+        pens may exist WITHOUT aet (Community Shield: straight to pens at 90');
+        extra time is never inferred from pens-presence.
       - result_type='awarded' → decided_by='awarded' (scores as the awarded result)
     """
     if row["result_type"] == "abandoned":

@@ -1,107 +1,139 @@
 {
   "_meta": {
-    "purpose": "Golden-case fixtures for PRD-001 edge semantics (results side) — ARS-001/ARS-004 prep. TEST FIXTURES in the derived layer's test area; this is NOT root data and carries no source-register provenance. Match facts chosen to be historically real and hand-checkable (citations in tests/README.md); expected values are HAND-COMPUTED from ADR-0001 + R2/R4 semantics, never derived by the code under test.",
+    "purpose": "Golden-case fixtures for PRD-001 edge semantics (results side) — ARS-001/ARS-004 prep. TEST FIXTURES in the derived layer's test area; this is NOT root data and carries no source-register provenance. The fixture DB mirrors the approved root DDL (matches + competitions) so build.MATCHES_QUERY itself is under test. Expected values are HAND-COMPUTED from ADR-0001 + R2/R4 semantics, never derived by the code under test.",
     "author": "analyst",
     "date": "2026-06-07",
-    "rulings": ["ADR-0001", "R2", "R4"]
+    "rulings": ["ADR-0001", "R2", "R4"],
+    "schema_confirmations": [
+      "awarded result sits in ft_* (data-curator 2026-06-07)",
+      "ft_* may be NULL on ET matches; scorer reads aet else ft (M11)",
+      "pens may exist without aet — straight-to-pens at 90' (M12)"
+    ]
   },
   "cohort_club_ids": ["ARS", "AVL", "CHE", "TOT", "FCB", "INT", "MIL", "LIV", "PSG"],
   "non_cohort_club_ids": ["BOL", "EVE", "IST"],
+  "competitions": [
+    { "competition_id": "eng-premier-league",  "name": "Premier League",   "country": "England", "comp_type": "league",       "tier": 1 },
+    { "competition_id": "eng-fa-cup",          "name": "FA Cup",           "country": "England", "comp_type": "domestic-cup", "tier": null },
+    { "competition_id": "eng-league-cup",      "name": "League Cup",       "country": "England", "comp_type": "league-cup",   "tier": null },
+    { "competition_id": "eng-community-shield","name": "Community Shield", "country": "England", "comp_type": "super-cup",    "tier": null },
+    { "competition_id": "uefa-champions-league","name": "Champions League","country": null,      "comp_type": "european",     "tier": null }
+  ],
   "matches": [
     {
-      "match_id": "M01", "kickoff_date": "2006-08-19", "season": "2006-07",
-      "competition": "Premier League", "competition_type": "league", "tier": 1,
+      "match_id": "M01", "competition_id": "eng-premier-league", "season": "2006-07",
+      "round": null, "leg": null, "replay_no": 0, "match_date": "2006-08-19",
       "home_club_id": "ARS", "away_club_id": "AVL",
       "ft_home": 1, "ft_away": 1, "aet_home": null, "aet_away": null,
       "pens_home": null, "pens_away": null,
       "result_type": "played", "shootout_winner_club_id": null,
-      "note": "League draw; both clubs cohort -> one match, two scored rows."
+      "notes": "League draw; both clubs cohort -> one match, two scored rows."
     },
     {
-      "match_id": "M02", "kickoff_date": "2007-02-25", "season": "2006-07",
-      "competition": "League Cup", "competition_type": "league_cup", "tier": null,
+      "match_id": "M11", "competition_id": "eng-league-cup", "season": "2006-07",
+      "round": "Semi-final", "leg": 2, "replay_no": 0, "match_date": "2007-01-31",
+      "home_club_id": "ARS", "away_club_id": "TOT",
+      "ft_home": null, "ft_away": null, "aet_home": 3, "aet_away": 1,
+      "pens_home": null, "pens_away": null,
+      "result_type": "played", "shootout_winner_club_id": null,
+      "notes": "LC semi leg 2, Arsenal 3-1 aet, ft NULL as in the real tracer row: source stated only the 120' score; scorer must read aet when ft is absent (ft-OR-aet CHECK)."
+    },
+    {
+      "match_id": "M02", "competition_id": "eng-league-cup", "season": "2006-07",
+      "round": "Final", "leg": null, "replay_no": 0, "match_date": "2007-02-25",
       "home_club_id": "CHE", "away_club_id": "ARS",
       "ft_home": 2, "ft_away": 1, "aet_home": null, "aet_away": null,
       "pens_home": null, "pens_away": null,
       "result_type": "played", "shootout_winner_club_id": null,
-      "note": "2007 League Cup final, Chelsea 2-1 Arsenal in 90 minutes -> Arsenal -3 (named golden case)."
+      "notes": "2007 League Cup final, Chelsea 2-1 Arsenal in 90 minutes -> Arsenal -3 (named golden case)."
     },
     {
-      "match_id": "M03", "kickoff_date": "2008-02-24", "season": "2007-08",
-      "competition": "League Cup", "competition_type": "league_cup", "tier": null,
+      "match_id": "M03", "competition_id": "eng-league-cup", "season": "2007-08",
+      "round": "Final", "leg": null, "replay_no": 0, "match_date": "2008-02-24",
       "home_club_id": "TOT", "away_club_id": "CHE",
       "ft_home": 1, "ft_away": 1, "aet_home": 2, "aet_away": 1,
       "pens_home": null, "pens_away": null,
       "result_type": "played", "shootout_winner_club_id": null,
-      "note": "2008 League Cup final, Spurs 2-1 aet -> ET win scores +3 (ADR-0001 named example)."
+      "notes": "2008 League Cup final, Spurs 2-1 aet -> ET win scores +3 (ADR-0001 named example)."
     },
     {
-      "match_id": "M04", "kickoff_date": "2012-05-19", "season": "2011-12",
-      "competition": "Champions League", "competition_type": "european", "tier": null,
+      "match_id": "M04", "competition_id": "uefa-champions-league", "season": "2011-12",
+      "round": "Final", "leg": null, "replay_no": 0, "match_date": "2012-05-19",
       "home_club_id": "FCB", "away_club_id": "CHE",
       "ft_home": 1, "ft_away": 1, "aet_home": 1, "aet_away": 1,
       "pens_home": 3, "pens_away": 4,
       "result_type": "played", "shootout_winner_club_id": "CHE",
-      "note": "2012 CL final: official draw, shootout winner Chelsea stored separately -> +1/+1."
+      "notes": "2012 CL final: official draw, shootout winner Chelsea stored separately -> +1/+1."
     },
     {
-      "match_id": "M05", "kickoff_date": "2005-04-12", "season": "2004-05",
-      "competition": "Champions League", "competition_type": "european", "tier": null,
+      "match_id": "M05", "competition_id": "uefa-champions-league", "season": "2004-05",
+      "round": "Quarter-final", "leg": 2, "replay_no": 0, "match_date": "2005-04-12",
       "home_club_id": "INT", "away_club_id": "MIL",
       "ft_home": 0, "ft_away": 3, "aet_home": null, "aet_away": null,
       "pens_home": null, "pens_away": null,
       "result_type": "awarded", "shootout_winner_club_id": null,
-      "note": "Inter-Milan 2005 CL QF leg 2, abandoned (flares), awarded 0-3 -> scores as awarded, flagged. Pre-2006 season: appears in scored, EXCLUDED from running (R2 start)."
+      "notes": "Inter-Milan 2005 CL QF leg 2, abandoned (flares), awarded 0-3 in ft_* per schema -> scores as awarded, flagged. Pre-2006 season: in scored, EXCLUDED from running (R2 start)."
     },
     {
-      "match_id": "M06", "kickoff_date": "2012-03-17", "season": "2011-12",
-      "competition": "FA Cup", "competition_type": "domestic_cup", "tier": null,
+      "match_id": "M06", "competition_id": "eng-fa-cup", "season": "2011-12",
+      "round": "Quarter-final", "leg": null, "replay_no": 0, "match_date": "2012-03-17",
       "home_club_id": "TOT", "away_club_id": "BOL",
       "ft_home": null, "ft_away": null, "aet_home": null, "aet_away": null,
       "pens_home": null, "pens_away": null,
       "result_type": "abandoned", "shootout_winner_club_id": null,
-      "note": "Spurs-Bolton FA Cup QF abandoned 41' (1-1 at stoppage, no official result) -> does NOT score."
+      "notes": "Spurs-Bolton FA Cup QF abandoned 41' (1-1 at stoppage, no official result) -> does NOT score."
     },
     {
-      "match_id": "M07", "kickoff_date": "2012-03-27", "season": "2011-12",
-      "competition": "FA Cup", "competition_type": "domestic_cup", "tier": null,
+      "match_id": "M07", "competition_id": "eng-fa-cup", "season": "2011-12",
+      "round": "Quarter-final", "leg": null, "replay_no": 0, "match_date": "2012-03-27",
       "home_club_id": "TOT", "away_club_id": "BOL",
       "ft_home": 3, "ft_away": 1, "aet_home": null, "aet_away": null,
       "pens_home": null, "pens_away": null,
       "result_type": "played", "shootout_winner_club_id": null,
-      "note": "The restaged fixture scores normally. Bolton non-cohort -> Spurs row only."
+      "notes": "The restaged fixture scores normally. Bolton non-cohort -> Spurs row only. (Real root would disambiguate the natural key from M06 via round/notes; fixture uses distinct match_ids.)"
     },
     {
-      "match_id": "M08", "kickoff_date": "2009-01-25", "season": "2008-09",
-      "competition": "FA Cup", "competition_type": "domestic_cup", "tier": null,
+      "match_id": "M08", "competition_id": "eng-fa-cup", "season": "2008-09",
+      "round": "Fourth round", "leg": null, "replay_no": 0, "match_date": "2009-01-25",
       "home_club_id": "LIV", "away_club_id": "EVE",
       "ft_home": 1, "ft_away": 1, "aet_home": null, "aet_away": null,
       "pens_home": null, "pens_away": null,
       "result_type": "played", "shootout_winner_club_id": null,
-      "note": "FA Cup R4: drawn tie -> replay is a SEPARATE fixture; this one scores +1."
+      "notes": "FA Cup R4: drawn tie -> replay is a SEPARATE fixture; this one scores +1."
     },
     {
-      "match_id": "M09", "kickoff_date": "2009-02-04", "season": "2008-09",
-      "competition": "FA Cup", "competition_type": "domestic_cup", "tier": null,
+      "match_id": "M09", "competition_id": "eng-fa-cup", "season": "2008-09",
+      "round": "Fourth round", "leg": null, "replay_no": 1, "match_date": "2009-02-04",
       "home_club_id": "EVE", "away_club_id": "LIV",
       "ft_home": 0, "ft_away": 0, "aet_home": 1, "aet_away": 0,
       "pens_home": null, "pens_away": null,
       "result_type": "replay", "shootout_winner_club_id": null,
-      "note": "Replay, Everton 1-0 aet (Gosling 118') -> ET LOSS scores -3 for Liverpool; replay flagged."
+      "notes": "Replay (replay_no=1), Everton 1-0 aet (Gosling 118') -> ET LOSS scores -3 for Liverpool; replay flagged."
     },
     {
-      "match_id": "M10", "kickoff_date": "2020-12-08", "season": "2020-21",
-      "competition": "Champions League", "competition_type": "european", "tier": null,
+      "match_id": "M10", "competition_id": "uefa-champions-league", "season": "2020-21",
+      "round": "Group stage", "leg": null, "replay_no": 0, "match_date": "2020-12-08",
       "home_club_id": "PSG", "away_club_id": "IST",
       "ft_home": 5, "ft_away": 1, "aet_home": null, "aet_away": null,
       "pens_home": null, "pens_away": null,
       "result_type": "suspended_resumed", "shootout_winner_club_id": null,
-      "note": "PSG-Basaksehir, suspended 2020-12-08, resumed 2020-12-09 -> attributes to KICKOFF date, scores normally, flagged."
+      "notes": "PSG-Basaksehir, suspended 2020-12-08, resumed 2020-12-09 -> attributes to KICKOFF date, scores normally, flagged."
+    },
+    {
+      "match_id": "M12", "competition_id": "eng-community-shield", "season": "2017-18",
+      "round": null, "leg": null, "replay_no": 0, "match_date": "2017-08-06",
+      "home_club_id": "ARS", "away_club_id": "CHE",
+      "ft_home": 1, "ft_away": 1, "aet_home": null, "aet_away": null,
+      "pens_home": 4, "pens_away": 1,
+      "result_type": "played", "shootout_winner_club_id": "ARS",
+      "notes": "2017 Community Shield: STRAIGHT to pens at 90' (no extra time) -> pens without aet; draw +1/+1, shootout winner Arsenal. ET must not be inferred from pens-presence."
     }
   ],
   "expected_scored": [
     { "match_id": "M01", "club_id": "ARS", "result": "D", "score_delta": 1,  "decided_by": "full_time",  "result_flag": null },
     { "match_id": "M01", "club_id": "AVL", "result": "D", "score_delta": 1,  "decided_by": "full_time",  "result_flag": null },
+    { "match_id": "M11", "club_id": "ARS", "result": "W", "score_delta": 3,  "decided_by": "extra_time", "result_flag": null },
+    { "match_id": "M11", "club_id": "TOT", "result": "L", "score_delta": -3, "decided_by": "extra_time", "result_flag": null },
     { "match_id": "M02", "club_id": "CHE", "result": "W", "score_delta": 3,  "decided_by": "full_time",  "result_flag": null },
     { "match_id": "M02", "club_id": "ARS", "result": "L", "score_delta": -3, "decided_by": "full_time",  "result_flag": null },
     { "match_id": "M03", "club_id": "TOT", "result": "W", "score_delta": 3,  "decided_by": "extra_time", "result_flag": null },
@@ -113,7 +145,9 @@
     { "match_id": "M07", "club_id": "TOT", "result": "W", "score_delta": 3,  "decided_by": "full_time",  "result_flag": null },
     { "match_id": "M08", "club_id": "LIV", "result": "D", "score_delta": 1,  "decided_by": "full_time",  "result_flag": null },
     { "match_id": "M09", "club_id": "LIV", "result": "L", "score_delta": -3, "decided_by": "extra_time", "result_flag": "replay" },
-    { "match_id": "M10", "club_id": "PSG", "result": "W", "score_delta": 3,  "decided_by": "full_time",  "result_flag": "suspended_resumed", "kickoff_date": "2020-12-08" }
+    { "match_id": "M10", "club_id": "PSG", "result": "W", "score_delta": 3,  "decided_by": "full_time",  "result_flag": "suspended_resumed", "kickoff_date": "2020-12-08" },
+    { "match_id": "M12", "club_id": "ARS", "result": "D", "score_delta": 1,  "decided_by": "shootout",   "result_flag": null, "shootout_winner_club_id": "ARS" },
+    { "match_id": "M12", "club_id": "CHE", "result": "D", "score_delta": 1,  "decided_by": "shootout",   "result_flag": null, "shootout_winner_club_id": "ARS" }
   ],
   "expected_unscored_match_ids": ["M06"],
   "expected_running": {
@@ -121,17 +155,21 @@
     "excluded_from_running": { "club_ids": ["INT", "MIL"], "reason": "only fixture (M05) predates the 2006-07 accumulation start (R2)" },
     "rows": [
       { "club_id": "ARS", "match_id": "M01", "matches_played": 1, "cumulative_score": 1,  "avg_score_per_match": 1.0 },
-      { "club_id": "ARS", "match_id": "M02", "matches_played": 2, "cumulative_score": -2, "avg_score_per_match": -1.0 },
+      { "club_id": "ARS", "match_id": "M11", "matches_played": 2, "cumulative_score": 4,  "avg_score_per_match": 2.0 },
+      { "club_id": "ARS", "match_id": "M02", "matches_played": 3, "cumulative_score": 1,  "avg_score_per_match": 0.3333333333333333 },
+      { "club_id": "ARS", "match_id": "M12", "matches_played": 4, "cumulative_score": 2,  "avg_score_per_match": 0.5 },
       { "club_id": "AVL", "match_id": "M01", "matches_played": 1, "cumulative_score": 1,  "avg_score_per_match": 1.0 },
       { "club_id": "CHE", "match_id": "M02", "matches_played": 1, "cumulative_score": 3,  "avg_score_per_match": 3.0 },
       { "club_id": "CHE", "match_id": "M03", "matches_played": 2, "cumulative_score": 0,  "avg_score_per_match": 0.0 },
       { "club_id": "CHE", "match_id": "M04", "matches_played": 3, "cumulative_score": 1,  "avg_score_per_match": 0.3333333333333333 },
+      { "club_id": "CHE", "match_id": "M12", "matches_played": 4, "cumulative_score": 2,  "avg_score_per_match": 0.5 },
       { "club_id": "FCB", "match_id": "M04", "matches_played": 1, "cumulative_score": 1,  "avg_score_per_match": 1.0 },
       { "club_id": "LIV", "match_id": "M08", "matches_played": 1, "cumulative_score": 1,  "avg_score_per_match": 1.0 },
       { "club_id": "LIV", "match_id": "M09", "matches_played": 2, "cumulative_score": -2, "avg_score_per_match": -1.0 },
       { "club_id": "PSG", "match_id": "M10", "matches_played": 1, "cumulative_score": 3,  "avg_score_per_match": 3.0 },
-      { "club_id": "TOT", "match_id": "M03", "matches_played": 1, "cumulative_score": 3,  "avg_score_per_match": 3.0 },
-      { "club_id": "TOT", "match_id": "M07", "matches_played": 2, "cumulative_score": 6,  "avg_score_per_match": 3.0 }
+      { "club_id": "TOT", "match_id": "M11", "matches_played": 1, "cumulative_score": -3, "avg_score_per_match": -3.0 },
+      { "club_id": "TOT", "match_id": "M03", "matches_played": 2, "cumulative_score": 0,  "avg_score_per_match": 0.0 },
+      { "club_id": "TOT", "match_id": "M07", "matches_played": 3, "cumulative_score": 3,  "avg_score_per_match": 1.0 }
     ]
   }
 }

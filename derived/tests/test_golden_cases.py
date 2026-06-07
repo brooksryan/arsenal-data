@@ -84,6 +84,30 @@ def test_running_matches_hand_computed_expectations(root_conn, golden):
         assert row.avg_score_per_match == pytest.approx(e["avg_score_per_match"]), key
 
 
+def test_et_match_with_null_ft_scores_off_aet_layer(root_conn, golden):
+    """data-curator confirmation (b) corollary: ft_* may be NULL on ET matches;
+    the scorer reads the aet layer. M11 = the real tracer row shape
+    (LC semi leg 2, Arsenal 3-1 Tottenham aet, no 90' score in root)."""
+    _, tables = _build(root_conn, golden)
+    scored = tables["drv_club_match_scored"]
+    m11 = scored[scored.match_id == "M11"].set_index("club_id")
+    assert m11.loc["ARS", "score_delta"] == 3
+    assert m11.loc["TOT", "score_delta"] == -3
+    assert set(m11.decided_by) == {"extra_time"}
+
+
+def test_straight_to_pens_without_extra_time(root_conn, golden):
+    """data-curator confirmation (c): pens may exist WITHOUT aet (Community
+    Shield goes to pens at 90'). ET must not be inferred from pens-presence:
+    decided_by='shootout', NOT 'extra_time'; both clubs +1."""
+    _, tables = _build(root_conn, golden)
+    scored = tables["drv_club_match_scored"]
+    m12 = scored[scored.match_id == "M12"]
+    assert set(m12.score_delta) == {1}
+    assert set(m12.decided_by) == {"shootout"}
+    assert set(m12.shootout_winner_club_id) == {"ARS"}
+
+
 def test_root_fixture_db_is_never_written(root_conn, golden):
     """Root is read-only (DATA_STANDARDS rule 6): after a full build, the
     root DB contains exactly its original table set and row count."""

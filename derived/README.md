@@ -1,9 +1,10 @@
 # Derived Data layer (analyst-owned)
 
 This directory holds **derivation code and tests** for the Derived Data layer.
-The derived SQLite database itself lives at `data/derived/derived.db` —
-physically separate from anything root (root DB location is data-curator's call;
-this code only ever **reads** root).
+The derived SQLite database itself lives at `data/derived.sqlite` (ratified
+layout — see `data/README.md`), physically separate from `data/root.sqlite`;
+this code only ever **reads** root, via the single pinned query
+`src/build.py:MATCHES_QUERY`.
 
 Per `.excn/DATA_STANDARDS.md`:
 

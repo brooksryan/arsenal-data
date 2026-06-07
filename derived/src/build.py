@@ -13,14 +13,25 @@ import pandas as pd
 
 from . import scoring
 
-# Pinned against data-curator's approved root schema at ARS-001 commit.
-# Until then this names the contract columns directly (contracts.MATCH_COLUMNS).
+# THE single mapping point from the approved root schema to the derivation
+# contract (contracts.MATCH_COLUMNS). Pinned to data-curator's ratified DDL:
+# matches JOIN competitions, match_date → kickoff_date, comp_type/tier/name
+# from the competitions row.
 MATCHES_QUERY = """
-SELECT match_id, kickoff_date, season, competition, competition_type, tier,
-       home_club_id, away_club_id,
-       ft_home, ft_away, aet_home, aet_away, pens_home, pens_away,
-       result_type, shootout_winner_club_id
-FROM matches
+SELECT m.match_id,
+       m.match_date            AS kickoff_date,
+       m.season,
+       c.name                  AS competition,
+       c.comp_type             AS competition_type,
+       c.tier,
+       m.home_club_id, m.away_club_id,
+       m.ft_home, m.ft_away,
+       m.aet_home, m.aet_away,
+       m.pens_home, m.pens_away,
+       m.result_type,
+       m.shootout_winner_club_id
+FROM matches m
+JOIN competitions c USING (competition_id)
 """
 
 DEFAULT_START_SEASON = "2006-07"  # R2: accumulation starts at the opening 2006-07 fixtures
