@@ -1,5 +1,15 @@
 -- ============================================================
--- Root Data schema v1 — match side (ARS-001)
+-- Root Data schema v1.1 — match side (ARS-001; v1.1 pre-ARS-003)
+-- v1.1 over v1: matches.restage_no (abandoned-then-restaged fixtures are
+--   distinct fixtures per R4 and collided on the v1 natural key — analyst's
+--   golden fixture M07, Spurs–Bolton 2012) and matches.stage (historian
+--   advisory: from 2009–10 UCL R16/QF/SF legs all carry round='First leg'
+--   in one edition; stage context is as-sourced from source structure).
+--   restage_no joins the natural key; stage is context, NOT identity — no
+--   UEFA/domestic format lets one pairing meet in two stages of one edition
+--   with identical round+leg labels, so keying on it would add nothing and
+--   null-vs-label drift would weaken the dedup guard.
+--   Migration for existing DBs: pipelines/schema/migrate_v1_1.py.
 -- Applies to: data/root.sqlite and its staging mirror data/staging/staging.sqlite
 -- Standards: .excn/DATA_STANDARDS.md rules 1–5
 -- Decisions: ADR-0001 (result encoding). Exactly the six tables ARS-001
@@ -85,9 +95,16 @@ CREATE TABLE IF NOT EXISTS matches (
                                       -- identity = as-sourced; Transfer Season is derived — R9)
     round           TEXT,             -- as-sourced ('Third round', 'Final', 'Semi-final');
                                       -- NULL where the source provides none (league rows)
+    stage           TEXT,             -- as-sourced stage context for multi-stage comps
+                                      -- ('Third qualifying round', 'Group stage',
+                                      -- 'Round of 16'); NULL where the source's
+                                      -- structure provides none. Context, not identity.
     leg             INTEGER CHECK (leg IN (1, 2)),  -- two-legged ties; NULL otherwise
     replay_no       INTEGER NOT NULL DEFAULT 0,     -- 0 = original fixture; 1+ = cup replays
                                                     -- (replays are separate fixtures, R4)
+    restage_no      INTEGER NOT NULL DEFAULT 0,     -- 0 = original scheduling; 1+ = restaged
+                                                    -- after abandonment (distinct fixtures
+                                                    -- per R4; mirrors replay_no)
     match_date      TEXT NOT NULL,    -- kickoff date, ISO-8601; suspended/resumed matches
                                       -- attribute to kickoff date (R4)
     home_club_id    TEXT NOT NULL REFERENCES clubs(club_id),
@@ -122,11 +139,12 @@ CREATE TABLE IF NOT EXISTS matches (
            OR (aet_home IS NOT NULL AND aet_away IS NOT NULL))
 );
 
--- Natural-key guard: date+home+away is NOT safe (FA Cup replays, two-legged ties).
--- Identity anchors on competition edition + pairing + round + leg + replay_no.
+-- Natural-key guard: date+home+away is NOT safe (FA Cup replays, two-legged
+-- ties, abandoned-then-restaged fixtures). Identity anchors on competition
+-- edition + pairing + round + leg + replay_no + restage_no.
 CREATE UNIQUE INDEX IF NOT EXISTS ux_matches_natural ON matches (
     competition_id, season, home_club_id, away_club_id,
-    COALESCE(round, ''), COALESCE(leg, 0), replay_no
+    COALESCE(round, ''), COALESCE(leg, 0), replay_no, restage_no
 );
 
 CREATE INDEX IF NOT EXISTS ix_matches_date ON matches (match_date);
