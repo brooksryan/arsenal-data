@@ -26,7 +26,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from collect.collect_b002_wikipedia import split_templates, template_params
+from collect.collect_b002_wikipedia import (heading_chain, split_templates,
+                                            template_params)
 
 _AGE_RE = re.compile(
     r"\{\{\s*[Aa]ge\s*\|\s*(\d{4})\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2})"
@@ -34,27 +35,54 @@ _AGE_RE = re.compile(
 _LINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 _URL_RE = re.compile(r"\[(https?://\S+)")
 _FEE_AMOUNT_RE = re.compile(
-    r"(?P<cur>[£€$])\s*(?P<num>\d+(?:\.\d+)?)\s*(?P<mult>[MmKk]|million)?")
+    r"(?P<cur>[£€$])\s*(?P<num>\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*"
+    r"(?P<mult>[MmKk]|million)?")
 _TAG_RE = re.compile(r"<[^>]+>")
+_REF_RE = re.compile(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", re.DOTALL)
+_ROWSPAN_RE = re.compile(r'rowspan\s*=\s*"?(\d+)"?', re.IGNORECASE)
 
 _CUR = {"£": "GBP", "€": "EUR", "$": "USD"}
 _MULT = {"m": 1e6, "million": 1e6, "k": 1e3, None: 1e6}
 # NB: a bare '£3.4' never appears; suffix-less amounts are not assumed.
 
 
+def _scrub_templates(text: str) -> str:
+    """Remove ALL top-level {{...}} blocks (efn/small/flagicon annotations).
+    Safe for fee cells: no fee VALUE lives inside a template there."""
+    out, depth, i = [], 0, 0
+    while i < len(text):
+        two = text[i:i + 2]
+        if two == "{{":
+            depth += 1
+            i += 2
+            continue
+        if two == "}}" and depth:
+            depth -= 1
+            i += 2
+            continue
+        if depth == 0:
+            out.append(text[i])
+        i += 1
+    return "".join(out)
+
+
 def parse_wiki_fee(raw: str | None) -> dict:
     """Wikipedia fee cell -> {kind, amount, currency, raw}.
-    kind ∈ {'amount','undisclosed','free','swap_free','loan_na','none','unparsed'}."""
+    kind ∈ {'amount','undisclosed','free','swap_free','loan_na',
+    'end_of_contract','training_compensation','none','unparsed'}."""
     out = {"kind": "unparsed", "amount": None, "currency": None, "raw": raw}
     if raw is None:
         out["kind"] = "none"
         return out
-    txt = _TAG_RE.sub(" ", str(raw)).strip()
+    txt = _scrub_templates(_TAG_RE.sub(" ", _REF_RE.sub(" ", str(raw))))
+    txt = txt.replace("''", "").strip()
     low = " ".join(txt.lower().split())
     if low in ("", "-", "—"):
         out["kind"] = "none"
         return out
-    if low in ("u", "undisclosed", "undis."):
+    if low in ("u", "undisclosed", "undis.") or low.startswith("undisclosed"):
+        # 'Undisclosed (~£800,000)' stays undisclosed — the parenthetical is
+        # outlet speculation, preserved in raw for annotation, never a value
         out["kind"] = "undisclosed"
         return out
     if low in ("n/a", "na") or low.startswith("n/a ") or low.startswith("n/a("):
@@ -64,13 +92,27 @@ def parse_wiki_fee(raw: str | None) -> dict:
         # covers 'Free', 'Free<br>Swap', 'Released, free transfer'
         out["kind"] = "swap_free" if "swap" in low else "free"
         return out
+    if low in ("released", "contract terminated", "end of contract",
+               "retired", "mutual consent") or low.startswith("released"):
+        # fee-column vocabulary for no-fee departures (2018-21 class)
+        out["kind"] = "end_of_contract"
+        return out
+    if low.startswith("training compensation"):
+        out["kind"] = "training_compensation"   # mandated youth payment,
+        return out                              # amount unstated by source
+    if low.startswith("swap"):
+        out["kind"] = "swap"                    # player exchange, no cash fee
+        return out                              # stated (Mkhitaryan/Sánchez)
     m = _FEE_AMOUNT_RE.search(txt)
     if m:
+        num_raw = m.group("num")
         mult_key = m.group("mult").lower() if m.group("mult") else None
-        if mult_key is None and "." not in m.group("num") and float(m.group("num")) > 500:
-            # bare large integer without suffix — ambiguous units, stay loud
-            return out
-        out["amount"] = float(m.group("num")) * _MULT.get(mult_key, 1e6)
+        if "," in num_raw:                      # '£800,000' — exact units
+            out["amount"] = float(num_raw.replace(",", ""))
+        elif mult_key is None and "." not in num_raw and float(num_raw) > 500:
+            return out                          # bare big int, ambiguous — loud
+        else:
+            out["amount"] = float(num_raw) * _MULT.get(mult_key, 1e6)
         out["currency"] = _CUR[m.group("cur")]
         out["kind"] = "amount"
         return out
@@ -88,9 +130,10 @@ def _wikilink(raw: str | None) -> dict:
     return {"target": None, "display": plain or None}
 
 
-_MONTHS = {m: i + 1 for i, m in enumerate(
-    ["january", "february", "march", "april", "may", "june",
-     "july", "august", "september", "october", "november", "december"])}
+_MONTH_NAMES = ["january", "february", "march", "april", "may", "june",
+                "july", "august", "september", "october", "november", "december"]
+_MONTHS = {m: i + 1 for i, m in enumerate(_MONTH_NAMES)}
+_MONTHS.update({m[:3]: i + 1 for i, m in enumerate(_MONTH_NAMES)})  # 'Sep' class
 
 
 def _parse_date_cell(raw: str) -> str | None:
@@ -102,9 +145,11 @@ def _parse_date_cell(raw: str) -> str | None:
 
 
 def _split_depth0(text: str, seps: tuple[str, ...]) -> list[str]:
-    """Split on two-char separators only at depth 0 of {{ }} / [[ ]] —
-    '{{sort||GK}}' is ONE cell, not a split point."""
+    """Split on separators (1 or 2 chars) only at depth 0 of {{ }} / [[ ]] —
+    '{{sort||GK}}' is ONE cell, not a split point. Longer separators match
+    first, so '|' as a separator never splits inside a '||'."""
     parts, cur, dt, dl, i = [], [], 0, 0, 0
+    ordered = sorted(seps, key=len, reverse=True)
     while i < len(text):
         two = text[i:i + 2]
         if two == "{{":
@@ -115,24 +160,40 @@ def _split_depth0(text: str, seps: tuple[str, ...]) -> list[str]:
             dl += 1
         elif two == "]]":
             dl -= 1
-        if dt == 0 and dl == 0 and two in seps:
-            parts.append("".join(cur))
-            cur = []
-            i += 2
-            continue
+        if dt == 0 and dl == 0:
+            hit = next((s for s in ordered if text[i:i + len(s)] == s), None)
+            if hit:
+                # don't split a bare '|' that is half of a '||'
+                if not (hit == "|" and (text[i:i + 2] == "||"
+                                        or (i > 0 and text[i - 1] == "|"))):
+                    parts.append("".join(cur))
+                    cur = []
+                    i += len(hit)
+                    continue
         cur.append(text[i])
         i += 1
     parts.append("".join(cur))
     return parts
 
 
-def _split_table_cells(rowtext: str) -> list[str]:
-    """Cells of one wikitable row: lines starting with |/! plus inline
-    ||/!! separators (template/link-aware)."""
+def _strip_cell_attrs(cell: str) -> str:
+    """Wikitable cells may carry attribute prefixes:
+    'style="..." data-sort-value="X" | content' — keep the content."""
+    parts = _split_depth0(cell, ("|",))
+    if len(parts) > 1 and "=" in parts[0] and "[[" not in parts[0]:
+        return "|".join(parts[1:]).strip()
+    return cell
+
+
+def _split_table_cells_raw(rowtext: str) -> list[str]:
+    """Cells of one wikitable row, attribute prefixes RETAINED (rowspan
+    detection needs them). Caption lines ('|+ ...') are table metadata,
+    not cells — counting one shifted every column index by +1 (the
+    2014-15 dts-in-fee class)."""
     cells = []
     for line in rowtext.splitlines():
         line = line.strip()
-        if not line or line.startswith("|}"):
+        if not line or line.startswith("|}") or line.startswith("|+"):
             continue
         if line[0] in "|!":
             for part in _split_depth0(line[1:], ("||", "!!")):
@@ -140,81 +201,186 @@ def _split_table_cells(rowtext: str) -> list[str]:
     return cells
 
 
-def _parse_wikitables(wikitext: str) -> dict:
-    """Second format path: plain wikitables under '''In'''/'''Out''' markers
-    inside the Transfers section (2003-04..2005-06, 2007-08 class).
-    Columns located by header names, not position."""
-    records = {"in": [], "out": [], "problems": []}
-    sec = re.search(r"^=+\s*Transfers\s*=+\s*$", wikitext, re.MULTILINE | re.IGNORECASE)
-    if not sec:
-        return records
-    rest = wikitext[sec.end():]
-    nxt = re.search(r"^==[^=].*?==\s*$", rest, re.MULTILINE)
-    section = rest[:nxt.start()] if nxt else rest
+def _is_header_row(cells: list[str]) -> bool:
+    return any(re.fullmatch(r"(Player|Name)", c.strip()) or "Player" in c
+               for c in cells)
 
-    pos = 0
-    direction = None
-    for marker in re.finditer(r"'''(In|Out)'''|\{\|", section):
-        if marker.group(1):
-            direction = marker.group(1).lower()
+
+def _split_table_cells(rowtext: str) -> list[str]:
+    """Cells of one wikitable row, attribute prefixes stripped."""
+    return [_strip_cell_attrs(c) for c in _split_table_cells_raw(rowtext)]
+
+
+def _grid_rows(rows: list[str]) -> list[list[str]]:
+    """Data rows as a rowspan-resolved grid: a cell with rowspan=N repeats
+    into the next N-1 rows at the same column index. Without this, a merged
+    date cell shifts every later column (fee lands on Ref — the Guendouzi
+    class). Header rows (containing 'Player') are excluded."""
+    grid: list[list[str]] = []
+    carry: dict[int, tuple[int, str]] = {}
+    for row in rows:
+        raw = _split_table_cells_raw(row)
+        if not raw:
             continue
-        if direction is None:
+        stripped_probe = [_strip_cell_attrs(c) for c in raw]
+        if _is_header_row(stripped_probe):
+            carry = {}
             continue
-        # parse the table starting at marker.start()
-        end = section.find("|}", marker.start())
-        table = section[marker.start():end if end != -1 else len(section)]
+        out_row: list[str] = []
+        it = iter(raw)
+        col = 0
+        pending = dict(carry)
+        while True:
+            if col in pending:
+                remaining, val = pending.pop(col)
+                out_row.append(val)
+                if remaining > 1:
+                    carry[col] = (remaining - 1, val)
+                else:
+                    carry.pop(col, None)
+                col += 1
+                continue
+            nxt = next(it, None)
+            if nxt is None:
+                break
+            m = _ROWSPAN_RE.search(nxt)
+            val = _strip_cell_attrs(nxt)
+            if m and int(m.group(1)) > 1:
+                carry[col] = (int(m.group(1)) - 1, val)
+            out_row.append(val)
+            col += 1
+        if out_row:
+            grid.append(out_row)
+    return grid
+
+
+_DIR_IN_RE = re.compile(
+    r"\b(in|transfers? in|loans? in|loan returns?|arrivals|signings)\b", re.I)
+_DIR_OUT_RE = re.compile(
+    r"\b(out|transfers? out|loans? out|released|departures)\b", re.I)
+
+
+def _classify_direction(label: str) -> str | None:
+    if _DIR_OUT_RE.search(label):
+        return "out"
+    if _DIR_IN_RE.search(label):
+        return "in"
+    return None
+
+
+def _parse_wikitables(wikitext: str) -> dict:
+    """Wikitable path, all eras: walk EVERY wikitable in the article whose
+    header row carries Player + Transferred from/to columns; classify
+    direction from the nearest preceding heading or '''In'''/'''Out''' bold
+    marker; record the heading chain per record (lets review filter
+    first-team vs scholar sections). Columns located by header names."""
+    records = {"in": [], "out": [], "problems": []}
+
+    markers = [(m.start(), m.group(1)) for m in
+               re.finditer(r"'''(In|Out)'''", wikitext)]
+
+    for tm in re.finditer(r"^\{\|", wikitext, re.MULTILINE):
+        start = tm.start()
+        end = wikitext.find("\n|}", start)
+        table = wikitext[start:end if end != -1 else len(wikitext)]
         rows = re.split(r"^\|-.*$", table, flags=re.MULTILINE)
+
+        # locate header row + column map. Priority order matters: exact
+        # 'from'/'to' tests run before the date test so 'Date from'
+        # (2018-19 class) maps to date, not counterparty — while an
+        # Injuries table ('Player' + 'Date from', no counterparty) still
+        # yields no cpty and is skipped.
         header, col = [], {}
         for row in rows:
             cells = _split_table_cells(row)
-            if not cells:
+            if not cells or not _is_header_row(cells):
                 continue
-            if not header and any("Player" in c for c in cells):
-                header = [re.sub(r'scope="col"\s*\|', "", c).strip() for c in cells]
-                for i, h in enumerate(header):
-                    hl = h.lower()
-                    if "player" in hl:
-                        col["player"] = i
-                    elif "from" in hl or "to" in hl:
-                        col["cpty"] = i
-                    elif "fee" in hl:
-                        col["fee"] = i
-                    elif "date" in hl:
-                        col["date"] = i
-                    elif "ref" in hl:
-                        col["ref"] = i
-                continue
-            if not header or len(cells) < len(header) - 1:
+            cand_header = [re.sub(r'scope="(col|row)"\s*\|', "", c).strip()
+                           for c in cells]
+            cand_col: dict = {}
+            for i, h in enumerate(cand_header):
+                hl = re.sub(r"\{\{abbr\|([^|}]*)\|[^}]*\}\}", r"\1", h)
+                hl = " ".join(hl.lower().split())
+                if hl in ("player", "name") or "player" in hl:
+                    cand_col.setdefault("player", i)
+                elif hl in ("from", "to") or re.search(
+                        r"transferred (from|to)|previous club|new club", hl):
+                    cand_col.setdefault("cpty", i)
+                elif "fee" in hl:
+                    cand_col.setdefault("fee", i)
+                elif "date" in hl:
+                    cand_col.setdefault("date", i)
+                elif "ref" in hl:
+                    cand_col.setdefault("ref", i)
+                elif hl == "team":
+                    cand_col.setdefault("scope", i)
+            if "player" in cand_col and "cpty" in cand_col:
+                header, col = cand_header, cand_col
+                break
+        if "player" not in col or "cpty" not in col:
+            continue  # not a transfer table (squad stats, injuries, ...)
+
+        chain = heading_chain(wikitext, start)
+        chain_str = " / ".join(chain)
+        # direction priority: table caption ('|+ Transfers in', 2014-15
+        # class) > most specific classifying heading > nearest preceding
+        # '''In'''/'''Out''' bold marker.
+        caption_m = re.search(r"^\|\+\s*(.+)$", table, re.MULTILINE)
+        caption = caption_m.group(1).strip() if caption_m else None
+        direction = _classify_direction(caption) if caption else None
+        if direction is None:
+            for h in reversed(chain):
+                direction = _classify_direction(h)
+                if direction:
+                    break
+        if direction is None:
+            prior = [d for off, d in markers if off < start]
+            direction = prior[-1].lower() if prior else None
+        if caption:
+            chain_str = f"{chain_str} / {caption}"
+        if direction is None:
+            records["problems"].append({
+                "direction": "?", "error": "transfer table with no In/Out context",
+                "snippet": chain_str[:160]})
+            continue
+
+        for cells in _grid_rows(rows):
+            if len(cells) < max(col.values()) + 1 and len(cells) < len(header) - 1:
                 continue
             try:
                 player = _wikilink(cells[col["player"]])
                 if not player["display"]:
                     raise ValueError("no player name")
-                fee = parse_wiki_fee(cells[col["fee"]]) if "fee" in col else \
+                fee = parse_wiki_fee(cells[col["fee"]]) if "fee" in col \
+                    and col["fee"] < len(cells) else \
                     {"kind": "none", "amount": None, "currency": None, "raw": None}
                 if fee["kind"] == "unparsed":
                     raise ValueError(f"unparsed fee {cells[col['fee']]!r}")
-                feelow = (cells[col["fee"]] if "fee" in col else "").lower()
-                mtype = ("loan" if "loan" in feelow
+                feelow = (cells[col["fee"]] if "fee" in col
+                          and col["fee"] < len(cells) else "").lower()
+                low_chain = chain_str.lower()
+                mtype = ("loan" if "loan" in feelow or "loan" in low_chain
                          else "free transfer" if fee["kind"] in ("free", "swap_free")
                          else "transferred")
                 records[direction].append({
                     "player": player,
-                    "counterparty": _wikilink(cells[col["cpty"]]) if "cpty" in col
-                    else {"target": None, "display": None},
+                    "counterparty": _wikilink(cells[col["cpty"]])
+                    if col["cpty"] < len(cells) else {"target": None, "display": None},
                     "movement_type": mtype, "fee": fee,
                     "birth_date": None,
                     "transfer_date": _parse_date_cell(cells[col["date"]])
-                    if "date" in col else None,
+                    if "date" in col and col["date"] < len(cells) else None,
                     "window": None,
                     "citations": _URL_RE.findall(cells[col["ref"]])
                     if "ref" in col and col["ref"] < len(cells) else [],
+                    "section": chain_str,
+                    "scope": _wikilink(cells[col["scope"]])["display"]
+                    if "scope" in col and col["scope"] < len(cells) else None,
                 })
             except Exception as exc:  # noqa: BLE001
                 records["problems"].append({
                     "direction": direction, "error": str(exc),
-                    "snippet": " | ".join(cells[:6])[:200]})
-        pos = end
+                    "snippet": (chain_str + " :: " + " | ".join(cells[:6]))[:220]})
     return records
 
 
