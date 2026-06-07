@@ -29,7 +29,12 @@ from lib.common import RAW_DIR
 
 OUT_DIR = RAW_DIR / "B005-ars-fees"
 CEAPI_DIR = OUT_DIR / "ceapi"
-ARSENAL_TM_ID = "11"
+# Arsenal FAMILY verein ids: senior, Reserves, U18, Youth — academy players'
+# histories run through youth sides with their own ids (76/215 in the first
+# run were family-only; the senior-only rule misflagged them all). Arsenal
+# Tula (3729) deliberately EXCLUDED — the Russian club name-collides; zero
+# players confirm via Tula alone (verified offline).
+ARSENAL_FAMILY = {"11", "9249", "5679", "50683"}
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
       " (KHTML, like Gecko) Chrome/125.0 Safari/537.36")
 
@@ -45,9 +50,9 @@ def fetch_one(tm_id: str) -> dict:
 def confirm(payload: dict, expected_tm_id: str) -> dict:
     parsed = parse_history(payload)
     arsenal_events = [
-        e for e in parsed["events"]
-        if ARSENAL_TM_ID in (e["from_club"]["tm_club_id"],
-                             e["to_club"]["tm_club_id"])]
+        e for e in parsed["events"] + parsed["skipped"]
+        if {e["from_club"]["tm_club_id"],
+            e["to_club"]["tm_club_id"]} & ARSENAL_FAMILY]
     id_ok = parsed["tm_player_id"] in (expected_tm_id, None)
     return {"arsenal_events": len(arsenal_events),
             "total_events": len(parsed["events"]),
