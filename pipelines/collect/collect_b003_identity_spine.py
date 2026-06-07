@@ -133,7 +133,12 @@ def main() -> None:
             for w, p in sorted(matched.items()):
                 dob = p["date_of_birth"][:10] if p["date_of_birth"] else None
                 year = dob[:4] if dob else "x"
-                pid = f"{slugify(re.sub(r'\\s*\\(.*?\\)', '', w))}-{year}"
+                # strip Wikipedia-title disambiguators BEFORE slugging —
+                # '(footballer)' must never leak into an immutable PK
+                # (historian B003 flag; the original used a double-escaped
+                # regex inside an f-string and never matched)
+                base = re.sub(r"\s*\(.*?\)", "", w).strip()
+                pid = f"{slugify(base)}-{year}"
                 conn.execute(
                     "INSERT INTO players (player_id, full_name, birth_date, batch_id)"
                     " VALUES (?,?,?,?)", (pid, p["name"], dob, BATCH_ID))

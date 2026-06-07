@@ -69,21 +69,34 @@ def main() -> None:
                 notes = (batch["notes"] + " | " if batch["notes"] else "") + gates_note
                 create_batch(root, {**{k: batch[k] for k in batch.keys()}, "notes": notes})
 
-                for table, pk in (("clubs", "club_id"), ("competitions", "competition_id")):
+                # entities: merge with verify-identical semantics
+                for table, pk in (("clubs", "club_id"),
+                                  ("competitions", "competition_id"),
+                                  ("players", "player_id")):
                     for row in stg.execute(f"SELECT * FROM {table} WHERE batch_id = ?", (batch_id,)):
                         ensure_entity(root, table, pk, {k: row[k] for k in row.keys()})
+                # crosswalks: idempotent inserts (PKs enforce one-id-one-entity)
                 for row in stg.execute("SELECT * FROM club_aliases WHERE batch_id = ?", (batch_id,)):
                     root.execute("INSERT OR IGNORE INTO club_aliases"
                                  " (club_id, alias, source_id, batch_id) VALUES (?,?,?,?)",
                                  (row["club_id"], row["alias"], row["source_id"], row["batch_id"]))
+                for table in ("player_source_ids", "club_source_ids"):
+                    for row in stg.execute(f"SELECT * FROM {table} WHERE batch_id = ?", (batch_id,)):
+                        cols = row.keys()
+                        root.execute(
+                            f"INSERT INTO {table} ({', '.join(cols)})"
+                            f" VALUES ({', '.join('?' for _ in cols)})",
+                            tuple(row[c] for c in cols))
+                # facts: must be new rows
                 n = 0
-                for row in stg.execute("SELECT * FROM matches WHERE batch_id = ?", (batch_id,)):
-                    cols = row.keys()
-                    root.execute(
-                        f"INSERT INTO matches ({', '.join(cols)})"
-                        f" VALUES ({', '.join('?' for _ in cols)})",
-                        tuple(row[c] for c in cols))
-                    n += 1
+                for table in ("matches", "transfers"):
+                    for row in stg.execute(f"SELECT * FROM {table} WHERE batch_id = ?", (batch_id,)):
+                        cols = row.keys()
+                        root.execute(
+                            f"INSERT INTO {table} ({', '.join(cols)})"
+                            f" VALUES ({', '.join('?' for _ in cols)})",
+                            tuple(row[c] for c in cols))
+                        n += 1
 
         # Staging cleanup: entity rows introduced by this batch may still be
         # referenced by OTHER staged batches' rows (entities keep the first
@@ -91,14 +104,23 @@ def main() -> None:
         # still-referenced entity (and then this batch's registry row) stays
         # in staging until the last referencing batch commits.
         with stg:
-            stg.execute("DELETE FROM matches WHERE batch_id = ?", (batch_id,))
-            stg.execute("DELETE FROM club_aliases WHERE batch_id = ?", (batch_id,))
+            for t in ("transfers", "matches", "club_aliases",
+                      "player_source_ids", "club_source_ids"):
+                stg.execute(f"DELETE FROM {t} WHERE batch_id = ?", (batch_id,))
+            stg.execute(
+                "DELETE FROM players WHERE batch_id = ? AND player_id NOT IN ("
+                " SELECT player_id FROM transfers"
+                " UNION SELECT player_id FROM player_source_ids)", (batch_id,))
             stg.execute(
                 "DELETE FROM clubs WHERE batch_id = ? AND club_id NOT IN ("
                 " SELECT home_club_id FROM matches UNION SELECT away_club_id FROM matches"
                 " UNION SELECT shootout_winner_club_id FROM matches"
                 "   WHERE shootout_winner_club_id IS NOT NULL"
-                " UNION SELECT club_id FROM club_aliases)", (batch_id,))
+                " UNION SELECT club_id FROM club_aliases"
+                " UNION SELECT club_id FROM club_source_ids"
+                " UNION SELECT to_club_id FROM transfers"
+                " UNION SELECT from_club_id FROM transfers"
+                "   WHERE from_club_id IS NOT NULL)", (batch_id,))
             stg.execute(
                 "DELETE FROM competitions WHERE batch_id = ?"
                 " AND competition_id NOT IN (SELECT competition_id FROM matches)",
@@ -106,7 +128,9 @@ def main() -> None:
             still_referenced = any(
                 stg.execute(f"SELECT 1 FROM {t} WHERE batch_id = ? LIMIT 1",
                             (batch_id,)).fetchone()
-                for t in ("clubs", "competitions", "club_aliases", "matches"))
+                for t in ("clubs", "competitions", "club_aliases", "matches",
+                          "players", "player_source_ids", "club_source_ids",
+                          "transfers"))
             if still_referenced:
                 print(f"  staging: {batch_id} registry row retained"
                       " (entities still referenced by another staged batch)")
@@ -132,10 +156,16 @@ def main() -> None:
                 stg.execute(
                     "DELETE FROM competitions WHERE batch_id = ?"
                     " AND competition_id NOT IN (SELECT competition_id FROM matches)", (bid,))
+                stg.execute(
+                    "DELETE FROM players WHERE batch_id = ? AND player_id NOT IN ("
+                    " SELECT player_id FROM transfers"
+                    " UNION SELECT player_id FROM player_source_ids)", (bid,))
                 leftover = any(
                     stg.execute(f"SELECT 1 FROM {t} WHERE batch_id = ? LIMIT 1",
                                 (bid,)).fetchone()
-                    for t in ("clubs", "competitions", "club_aliases", "matches"))
+                    for t in ("clubs", "competitions", "club_aliases", "matches",
+                              "players", "player_source_ids", "club_source_ids",
+                              "transfers"))
                 if not leftover:
                     stg.execute("DELETE FROM collection_batches WHERE batch_id = ?", (bid,))
                     print(f"  staging: swept committed leftovers of {bid}")

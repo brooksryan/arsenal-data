@@ -41,10 +41,20 @@ def apply_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA_SQL.read_text())
 
 
+# Non-decomposable letters NFKD cannot fold — encode-ignore would DROP them
+# ('Łukasz' -> 'ukasz', caught by football-historian in B003 review).
+_SLUG_PREFOLD = str.maketrans({
+    "Ł": "L", "ł": "l", "Ø": "O", "ø": "o", "Đ": "D", "đ": "d",
+    "Ð": "D", "ð": "d", "Þ": "Th", "þ": "th", "ß": "ss",
+    "Æ": "AE", "æ": "ae", "Œ": "OE", "œ": "oe",
+})
+
+
 def slugify(name: str) -> str:
-    """ASCII slug for ids. Diacritics folded; this is an id-construction
-    convenience only — identity mapping itself goes through alias tables."""
-    norm = unicodedata.normalize("NFKD", name)
+    """ASCII slug for ids. Diacritics folded (incl. the non-decomposable
+    class via _SLUG_PREFOLD); this is an id-construction convenience only —
+    identity mapping itself goes through alias/crosswalk tables."""
+    norm = unicodedata.normalize("NFKD", name.translate(_SLUG_PREFOLD))
     ascii_ = norm.encode("ascii", "ignore").decode("ascii").lower()
     out = []
     prev_dash = False
