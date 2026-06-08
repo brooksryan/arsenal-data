@@ -338,16 +338,6 @@ def _parse_wikitables(wikitext: str) -> dict:
             direction = prior[-1].lower() if prior else None
         if caption:
             chain_str = f"{chain_str} / {caption}"
-
-        # Silent-drop guard (B005 lesson — the 2025-26 richer-format table
-        # dropped Gyökeres/Mosquera with no problem flag): count candidate
-        # data rows (a [[player link]] in the player column) and compare to
-        # records emitted for THIS table. A shortfall = grid walker skipped
-        # rows; surfaced loudly, never silent.
-        cand_player_rows = sum(
-            1 for cells in _grid_rows(rows)
-            if len(cells) > col["player"] and _LINK_RE.search(cells[col["player"]]))
-        emitted_before = len(records[direction or "in"]) + len(records["problems"])
         if direction is None:
             records["problems"].append({
                 "direction": "?", "error": "transfer table with no In/Out context",
@@ -356,6 +346,19 @@ def _parse_wikitables(wikitext: str) -> dict:
 
         for cells in _grid_rows(rows):
             if len(cells) < max(col.values()) + 1 and len(cells) < len(header) - 1:
+                # Silent-drop guard (B005 lesson): a row carrying a [[player
+                # link]] in the player column that the length guard skips is
+                # a genuine row-walk drop — surface it loudly. Group-divider
+                # rows (a club self-link, no person) and short non-data rows
+                # do NOT trip this because they lack a player-position link.
+                if (col["player"] < len(cells)
+                        and _LINK_RE.search(cells[col["player"]])):
+                    records["problems"].append({
+                        "direction": direction,
+                        "error": "SILENT-DROP guard: player-link row skipped by"
+                                 f" length guard ({len(cells)} cells <"
+                                 f" {max(col.values()) + 1} needed)",
+                        "snippet": (chain_str + " :: " + cells[col["player"]])[:200]})
                 continue
             try:
                 player = _wikilink(cells[col["player"]])
@@ -391,15 +394,6 @@ def _parse_wikitables(wikitext: str) -> dict:
                 records["problems"].append({
                     "direction": direction, "error": str(exc),
                     "snippet": (chain_str + " :: " + " | ".join(cells[:6]))[:220]})
-        emitted = (len(records[direction or "in"]) + len(records["problems"])
-                   - emitted_before)
-        if emitted < cand_player_rows:
-            records["problems"].append({
-                "direction": direction,
-                "error": f"SILENT-DROP guard: table has {cand_player_rows}"
-                         f" player-link rows but only {emitted} emitted —"
-                         f" grid walker skipped {cand_player_rows - emitted}",
-                "snippet": chain_str[:160]})
     return records
 
 
