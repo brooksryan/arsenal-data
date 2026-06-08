@@ -80,8 +80,23 @@ def main() -> None:
                     root.execute("INSERT OR IGNORE INTO club_aliases"
                                  " (club_id, alias, source_id, batch_id) VALUES (?,?,?,?)",
                                  (row["club_id"], row["alias"], row["source_id"], row["batch_id"]))
-                for table in ("player_source_ids", "club_source_ids"):
+                for table, ent in (("player_source_ids", "player_id"),
+                                   ("club_source_ids", "club_id")):
                     for row in stg.execute(f"SELECT * FROM {table} WHERE batch_id = ?", (batch_id,)):
+                        existing = root.execute(
+                            f"SELECT id_in_source FROM {table}"
+                            f" WHERE {ent} = ? AND source_id = ?",
+                            (row[ent], row["source_id"])).fetchone()
+                        if existing:
+                            # crosswalks recur across batches (overlapping
+                            # opponent sets): verify identical, never dupe
+                            if existing["id_in_source"] != row["id_in_source"]:
+                                raise SystemExit(
+                                    f"FATAL: {table} conflict for {row[ent]}"
+                                    f"/{row['source_id']}:"
+                                    f" {existing['id_in_source']!r} !="
+                                    f" {row['id_in_source']!r}")
+                            continue
                         cols = row.keys()
                         root.execute(
                             f"INSERT INTO {table} ({', '.join(cols)})"
