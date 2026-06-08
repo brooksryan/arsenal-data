@@ -39,7 +39,8 @@ YEAR_RE = re.compile(r"(\d{4})\s*$")   # one-off editions ('FA Community Shield 
 SCORE_RE = re.compile(
     r"^(?P<a>\d+):(?P<b>\d+)\s*"
     r"(?:\((?P<tuple>[\d:,\s]+)\))?\s*"
-    r"(?P<marker>pso|aet|annull\.?|dnp|abor\.?)?\s*$")
+    r"(?P<marker>pso|aet|annull\.?|dnp|abor\.?|WO|dec\.?)?\s*$")
+UNPLAYED_RE = re.compile(r"^-:-\s*(?P<marker>dnp|annull\.?|abor\.?)?\s*$")
 
 
 def parse_score(raw: str) -> dict | None:
@@ -47,13 +48,25 @@ def parse_score(raw: str) -> dict | None:
     final pair semantics: plain -> FT; 'aet' -> AET; 'pso' -> penalties.
     tuple elements (when present): [HT, FT, maybe-AET] — the third element's
     authenticity is decided downstream by format rules (phantom-ET class)."""
+    u = UNPLAYED_RE.match(raw.strip())
+    if u:
+        # '-:- dnp' (did not play) — no score exists; builder excludes
+        # with count, or flags for historian when inside a whitelisted comp
+        return {"final": None, "tuple": [], "marker": u.group("marker") or "dnp",
+                "raw": raw}
     m = SCORE_RE.match(raw.strip())
     if not m:
         return None
     final = (int(m.group("a")), int(m.group("b")))
     tup = [tuple(int(x) for x in part.strip().split(":"))
            for part in (m.group("tuple") or "").split(",") if ":" in part]
-    return {"final": final, "tuple": tup, "marker": m.group("marker"), "raw": raw}
+    marker = m.group("marker")
+    if marker:
+        # normalize awarded-class markers: 'WO' (walkover) and 'dec.'
+        # (decision) are awarded results per ADR-0001 result_type='awarded'
+        marker = {"WO": "awarded", "dec.": "awarded", "dec": "awarded"}.get(
+            marker, marker)
+    return {"final": final, "tuple": tup, "marker": marker, "raw": raw}
 
 
 def _layers_from(score: dict) -> dict:
@@ -159,8 +172,8 @@ def parse_snapshot(yaml_text: str, page_club_slug: str) -> dict:
             # win in the 2003-04 fixture file 'disagreed' unanimously
             # (19/19), under page-club-first all agree. The letter check
             # stays as the per-row guard against silent format drift.
-            if wdl:
-                decisive = layers["pens"] or layers["aet"] or layers["ft"]
+            decisive = layers["pens"] or layers["aet"] or layers["ft"]
+            if wdl and decisive:   # dnp rows carry no score to check
                 expect = ("W" if decisive[0] > decisive[1]
                           else "L" if decisive[0] < decisive[1] else "D")
                 if expect != wdl:
