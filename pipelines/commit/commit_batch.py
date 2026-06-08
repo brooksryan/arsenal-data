@@ -167,7 +167,11 @@ def main() -> None:
                     " SELECT home_club_id FROM matches UNION SELECT away_club_id FROM matches"
                     " UNION SELECT shootout_winner_club_id FROM matches"
                     "   WHERE shootout_winner_club_id IS NOT NULL"
-                    " UNION SELECT club_id FROM club_aliases)", (bid,))
+                    " UNION SELECT club_id FROM club_aliases"
+                    " UNION SELECT club_id FROM club_source_ids"
+                    " UNION SELECT to_club_id FROM transfers"
+                    " UNION SELECT from_club_id FROM transfers"
+                    "   WHERE from_club_id IS NOT NULL)", (bid,))
                 stg.execute(
                     "DELETE FROM competitions WHERE batch_id = ?"
                     " AND competition_id NOT IN (SELECT competition_id FROM matches)", (bid,))
