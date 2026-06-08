@@ -35,6 +35,15 @@
     },
     "fifa-club-world-cup": {
       "notes": "Single-match knockout rounds; ET+pens format. 2025 expanded edition included per R3."
+    },
+    "eng-promotion-playoffs": {
+      "two_legged_rounds": ["Semi-finals"],
+      "notes": "EFL play-off semi-finals two-legged; final single at Wembley (ET+pens)."
+    },
+    "uefa-intertoto-cup": {
+      "european": true,
+      "single_leg_rounds": [],
+      "notes": "All rounds two-legged incl. finals where they existed; the 2006 format had no final (R3 names the 2006 edition explicitly)."
     }
   }
 }

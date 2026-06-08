@@ -1450,6 +1450,176 @@
    "club_id": "arsenal",
    "canonical_name": null,
    "country": null
+  },
+  "te1204": {
+   "club_id": "fci-levadia-tallinn",
+   "canonical_name": "FCI Levadia Tallinn",
+   "country": "EST"
+  },
+  "te1218": {
+   "club_id": "lillestrom-sk",
+   "canonical_name": "Lillestrøm SK",
+   "country": "NOR"
+  },
+  "te1281": {
+   "club_id": "metalist-kharkiv",
+   "canonical_name": "Metalist Kharkiv",
+   "country": "UKR"
+  },
+  "te1331": {
+   "club_id": "nac-breda",
+   "canonical_name": "NAC Breda",
+   "country": "NED"
+  },
+  "te1402": {
+   "club_id": "odense-bk",
+   "canonical_name": "Odense BK",
+   "country": "DEN"
+  },
+  "te1453": {
+   "club_id": "panionios-gss",
+   "canonical_name": "Panionios GSS",
+   "country": "GRE"
+  },
+  "te1465": {
+   "club_id": "pfc-litex-lovech",
+   "canonical_name": "PFC Litex Lovech",
+   "country": "BUL"
+  },
+  "te1526": {
+   "club_id": "randers-fc",
+   "canonical_name": "Randers FC",
+   "country": "DEN"
+  },
+  "te1541": {
+   "club_id": "rcd-mallorca",
+   "canonical_name": "RCD Mallorca",
+   "country": "ESP"
+  },
+  "te1639": {
+   "club_id": "sc-freiburg",
+   "canonical_name": "SC Freiburg",
+   "country": "GER"
+  },
+  "te1644": {
+   "club_id": "sc-heerenveen",
+   "canonical_name": "SC Heerenveen",
+   "country": "NED"
+  },
+  "te168": {
+   "club_id": "atromitos-fc",
+   "canonical_name": "Atromitos FC",
+   "country": "GRE"
+  },
+  "te1828": {
+   "club_id": "stockport-county",
+   "canonical_name": "Stockport County",
+   "country": "ENG"
+  },
+  "te1877": {
+   "club_id": "sv-zulte-waregem",
+   "canonical_name": "SV Zulte Waregem",
+   "country": "BEL"
+  },
+  "te1921": {
+   "club_id": "torquay-united",
+   "canonical_name": "Torquay United",
+   "country": "ENG"
+  },
+  "te20088": {
+   "club_id": "fleetwood-town",
+   "canonical_name": "Fleetwood Town",
+   "country": "ENG"
+  },
+  "te2024": {
+   "club_id": "palermo-fc",
+   "canonical_name": "Palermo FC",
+   "country": "ITA"
+  },
+  "te20315": {
+   "club_id": "yeading",
+   "canonical_name": "Yeading",
+   "country": "ENG"
+  },
+  "te2043": {
+   "club_id": "valerenga-if",
+   "canonical_name": "Vålerenga IF",
+   "country": "NOR"
+  },
+  "te21667": {
+   "club_id": "bromley-fc",
+   "canonical_name": "Bromley FC",
+   "country": "ENG"
+  },
+  "te2186": {
+   "club_id": "hsk-zrinjski-mostar",
+   "canonical_name": "HŠK Zrinjski Mostar",
+   "country": "BIH"
+  },
+  "te2187": {
+   "club_id": "mfk-dubnica",
+   "canonical_name": "MFK Dubnica",
+   "country": "SVK"
+  },
+  "te240": {
+   "club_id": "bnei-sakhnin-fc",
+   "canonical_name": "Bnei Sakhnin FC",
+   "country": "ISR"
+  },
+  "te293": {
+   "club_id": "bury-fc",
+   "canonical_name": "Bury FC",
+   "country": "ENG"
+  },
+  "te432": {
+   "club_id": "cs-maritimo",
+   "canonical_name": "CS Marítimo",
+   "country": "POR"
+  },
+  "te448": {
+   "club_id": "dagenham-redbridge",
+   "canonical_name": "Dagenham & Redbridge",
+   "country": "ENG"
+  },
+  "te62": {
+   "club_id": "aek-athens",
+   "canonical_name": "AEK Athens",
+   "country": "GRE"
+  },
+  "te700": {
+   "club_id": "fc-sochaux",
+   "canonical_name": "FC Sochaux",
+   "country": "FRA"
+  },
+  "te739": {
+   "club_id": "fh-hafnarfjordur",
+   "canonical_name": "FH Hafnarfjörður",
+   "country": "ISL"
+  },
+  "te809": {
+   "club_id": "fk-ventspils",
+   "canonical_name": "FK Ventspils",
+   "country": "LVA"
+  },
+  "te899": {
+   "club_id": "go-ahead-eagles",
+   "canonical_name": "Go Ahead Eagles",
+   "country": "NED"
+  },
+  "te961": {
+   "club_id": "hartlepool-united",
+   "canonical_name": "Hartlepool United",
+   "country": "ENG"
+  },
+  "te973": {
+   "club_id": "hereford-united",
+   "canonical_name": "Hereford United",
+   "country": "ENG"
+  },
+  "te982": {
+   "club_id": "hibernian-fc",
+   "canonical_name": "Hibernian FC",
+   "country": "SCO"
   }
  }
 }

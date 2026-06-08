@@ -45,6 +45,7 @@ COMP_MAP = {
     "co6495": ("uefa-conference-league", "Qualifying"),
     "co1181": ("uefa-super-cup", None),
     "co1235": ("fifa-club-world-cup", None),
+    "co133": ("uefa-intertoto-cup", None),   # R3 names the 2006 edition
 }
 EXCLUDED_COS = {"co4135"}
 NEW_COMPETITIONS = {
@@ -65,6 +66,8 @@ NEW_COMPETITIONS = {
     "eng-promotion-playoffs": {"name": "EFL Promotion Play-offs",
                                "country": "ENG",
                                "comp_type": "promotion-playoff", "tier": None},
+    "uefa-intertoto-cup": {"name": "UEFA Intertoto Cup", "country": None,
+                           "comp_type": "european", "tier": None},
 }
 # Seam check (historian B007 lesson): a club-season league count under the
 # published fixture total is the WFN page-boundary-gap symptom (Brighton-Utd
