@@ -39,6 +39,13 @@
     }
   ],
   "fee_overrides": {
+    "martin-zubimendi-1999~arsenal~2025-07-06~permanent": {
+      "guaranteed_fee": 51000000, "guaranteed_fee_currency": "GBP",
+      "package_fee": 55800000, "package_fee_currency": "GBP",
+      "fee_status": "disclosed", "fee_source_id": "wikipedia",
+      "fee_source_detail": "revid 1358211929; article: €60m release clause + €5m instalment premium = €65m total (£55.8m); historian Q-001 figure ~£51m guaranteed / ~£55.8m package",
+      "dispute_note": "Q-001: TM baseline €70m was demoted to NULL (correct — unattributed), but the fee IS outlet-disclosed (only absent from the wiki table layer) — sourced to the article's release-clause figures per historian; closes the 25/26 reconciliation undershoot"
+    },
     "robin-van-persie-1983~manchester-united~2012-08-17~permanent": {
       "guaranteed_fee": 22500000, "guaranteed_fee_currency": "GBP",
       "package_fee": 24000000, "package_fee_currency": "GBP",

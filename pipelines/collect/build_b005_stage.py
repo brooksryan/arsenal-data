@@ -170,7 +170,11 @@ def main() -> None:
             t["fee_status"] = fix["fee_status"]
             t["fee_source_id"] = fix["fee_source_id"]
             t["fee_source_detail"] = fix["fee_source_detail"]
-            t["notes"] = "; ".join(filter(None, [t["notes"], fix.get("dispute_note")]))
+            # strip a prior demotion note — the override supersedes it and a
+            # stale "NOT promoted/NULL" line would contradict the new value
+            kept = [n for n in (t["notes"] or "").split("; ")
+                    if "NOT promoted" not in n and n]
+            t["notes"] = "; ".join(filter(None, kept + [fix.get("dispute_note")]))
             n_fee_overrides += 1
         # supplement events the parser dropped — full identity + fee
         for s in ov.get("supplement_events", []):
