@@ -1,0 +1,35 @@
+{
+  "batch_id": "B011-research-supplements",
+  "source_id": "espn",
+  "purpose_ref": "chart-intent-1;coverage-window-full-parity",
+  "source_detail": "Researched-facts supplements per football-historian B010 PL-2 (D-016): two COVID page-boundary gaps completing 2019-20 reconciliation to 38 — Genoa 1-3 Juventus, Serie A R29 (ESPN gameId 554296); Barcelona 2-2 Atletico Madrid, La Liga R33 (ESPN gameId 550285 + Goal.com + fcbarcelona.com MD33). Both 30.06.2020; WFN season pages end R28/R31 and resume R30/R33.",
+  "collected_by": "data-curator",
+  "rows": [
+    {
+      "competition_id": "ita-serie-a",
+      "season": "2019-20",
+      "round": "Round 29",
+      "match_date": "2020-06-30",
+      "home_club_id": "genoa-cfc",
+      "away_club_id": "juventus",
+      "ft_home": 1,
+      "ft_away": 3,
+      "result_type": "played",
+      "citation": "ESPN gameId 554296",
+      "note": "WFN COVID page-boundary gap — Serie A 2019-20 R29 absent from the season page; reconciles Juventus 2019-20 to 38"
+    },
+    {
+      "competition_id": "esp-primera-division",
+      "season": "2019-20",
+      "round": "Round 33",
+      "match_date": "2020-06-30",
+      "home_club_id": "fc-barcelona",
+      "away_club_id": "atletico-madrid",
+      "ft_home": 2,
+      "ft_away": 2,
+      "result_type": "played",
+      "citation": "ESPN gameId 550285 + Goal.com + fcbarcelona.com MD33",
+      "note": "WFN COVID page-boundary gap — La Liga 2019-20 R33 absent from the season page; a draw, reconciles both Barcelona and Atletico 2019-20 to 38 (D-016)"
+    }
+  ]
+}

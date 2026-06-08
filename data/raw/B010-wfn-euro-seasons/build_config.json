@@ -1,0 +1,20 @@
+{
+  "batch_id": "B010-wfn-euro-results",
+  "snapshot_dir": "data/raw/B010-wfn-euro-seasons",
+  "purpose_ref": "chart-intent-1;coverage-window-full-parity",
+  "source_detail": "European Cohort club-season all-matches pages, 207 snapshots in data/raw/B010-wfn-euro-seasons/",
+  "_note": "Reconstructed and persisted during the B010 PL-1 fix (was run inline originally). page slugs derived empirically as the dominant match-report slug per page (2300-2756 occurrences vs ~150 for the next), all == club_id. Regeneration verified faithful by diff vs the pre-fix staging snapshot.",
+  "_phantom_note": "phantom_aet_wfn_ids: per-row confirmed-phantom aet rulings by football-historian. ma1820395 = uefa-intertoto-cup 2004-05 Atletico-Villarreal leg2 (Q-002/D-015): WFN t3==FT pso padding, TM spielbericht 2232436 carries no n.V. marker, Intertoto used away-goals not the UCL ET set — no ET evidenced, aet stripped.",
+  "phantom_aet_wfn_ids": ["ma1820395"],
+  "pages": {
+    "te1052": {"slug": "inter", "club_id": "inter"},
+    "te1094": {"slug": "juventus", "club_id": "juventus"},
+    "te1457": {"slug": "paris-saint-germain", "club_id": "paris-saint-germain"},
+    "te1545": {"slug": "real-madrid", "club_id": "real-madrid"},
+    "te162": {"slug": "atletico-madrid", "club_id": "atletico-madrid"},
+    "te209": {"slug": "bayern-munich", "club_id": "bayern-munich"},
+    "te258": {"slug": "borussia-dortmund", "club_id": "borussia-dortmund"},
+    "te43": {"slug": "ac-milan", "club_id": "ac-milan"},
+    "te597": {"slug": "fc-barcelona", "club_id": "fc-barcelona"}
+  }
+}

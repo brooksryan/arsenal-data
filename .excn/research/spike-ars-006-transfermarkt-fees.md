@@ -17,9 +17,20 @@ layer (verdicts below, citations theirs). Working files: `.excn/tmp/spikes/`.
 Arsenal 2003–08 squad sample: 72 distinct players from Wikipedia squad-statistics tables
 (reconciles with stated totals, e.g. 34 used in 2003-04).
 
-- **players table: 44/72 = 61% present** (2003-04: 41% → 2007-08: 79%). Absences = pre-2012 retirees (Henry, Bergkamp, Vieira, Campbell, Pires, Lehmann, Edu, Lauren…).
-- **transfers table: unusable. 1/44 Arsenal arrivals present** (Mannone 2005) — and the asset fails even modern Arsenal: Özil, Aubameyang, Havertz, Rice, Saliba, Ødegaard, Gyökeres all absent. 40k rows global; upstream open bug "Massive data loss for the 2024/25 season" (dcaribou/transfermarkt-datasets#349).
-- Consequence (adopted by data-curator): CC0 dump struck as Transfer Event seed; survives as player-identity spine only (player_ids for the 61%, into player_source_ids per ADR-0002).
+- **players table: 42/72 = 58% present** (2003-04: 35%, 2004-05: 53%, 2005-06: 62%, 2006-07: 66%, 2007-08: 79%). Absences = pre-2012 retirees (Henry, Bergkamp, Vieira, Campbell, Pires, Lehmann, Edu, Lauren…).
+- **transfers table: unusable. 1/42 Arsenal arrivals present** (Mannone 2005) — and the asset fails even modern Arsenal: Özil, Aubameyang, Havertz, Rice, Saliba, Ødegaard, Gyökeres all absent. 40k rows global; upstream open bug "Massive data loss for the 2024/25 season" (dcaribou/transfermarkt-datasets#349).
+- Consequence (adopted by data-curator): CC0 dump struck as Transfer Event seed; survives as player-identity spine only (player_ids for the 58% present, into player_source_ids per ADR-0002).
+
+**Correction log (2026-06-07, surfaced by data-curator's B003 spine build; my recount confirms):**
+initially reported 44/72 = 61%. Two false positives in my matching: (1) "Patrick Vieira" matched
+the dump's only row of that name — tm:224852, born 1991, the NYCFC-era namesake; Arsenal's Vieira
+(b. 1976) is absent. (2) "Edu" matched a dump row by name, but no dump "Edu" is born 1978;
+Arsenal's Edu is absent. Lesson, stronger than my original mononym caveat: **a unique name match
+is still wrong when the real player is absent and a namesake is present — DOB verification is
+required on every match, not just ambiguous ones.** data-curator's collector now rejects
+matches with DOB implying age <14 at earliest squad season; full per-mapping audit at
+`data/raw/B003-ars-identity-spine-cc0/match_report.md`. football-historian is verifying the 42
+under B003's gate; further movement routes back here.
 
 ## The five fee cases — precedence resolutions + historian verdicts
 

@@ -56,6 +56,14 @@
     "esp-supercopa": {
       "two_legged_when_repeated": true,
       "notes": "Two-legged final through 2018, single-match four-team format from 2020. Repeated pairing = the two-legged final."
+    },
+    "ger-supercup": {
+      "straight_to_pens": true,
+      "notes": "DFL-Supercup (and DFB-Supercup predecessor): drawn at 90' goes straight to pens, no extra time across the window — same class as the Community Shield. B010 PL-1 (historian): WFN printed phantom ET (third pso tuple repeats FT) on the 2011/2015/2017 finals."
+    },
+    "ger-ligapokal": {
+      "straight_to_pens": true,
+      "notes": "DFB-Ligapokal (defunct after 2007): drawn matches go straight to pens, no extra time. B010 PL-1 (historian): WFN printed phantom ET (third pso tuple repeats FT) on the 2003 (Bayern–Hamburg) and 2006 (Bayern–Schalke) semi-finals."
     }
   }
 }

@@ -116,6 +116,11 @@ def main() -> None:
                        .read_text())["competitions"]
     wfn_clubs = json.loads((CONFIG_DIR / "wfn_club_map.json")
                            .read_text())["clubs"]
+    # per-row confirmed-phantom aet ids (historian rulings): a WFN pso 3-tuple
+    # whose third element repeats FT, in a NON-straight-to-pens competition,
+    # where the direct source record shows no extra time — stripped by wfn
+    # match-id so a rebuild reproduces the ruling (vs a competition-wide rule).
+    phantom_aet_ids = set(cfg.get("phantom_aet_wfn_ids", []))
 
     # ---- parse all pages ----
     fixtures, excl_friendlies, excl_dnp, dnp_whitelisted = [], 0, 0, []
@@ -239,6 +244,13 @@ def main() -> None:
             layers["aet"] = None
             notes.append(f"phantom-aet dropped per era-scoped format rule"
                          f" (no ET in this competition's round from {stp_from})")
+        # per-row confirmed-phantom aet (historian ruling, e.g. Q-002 Intertoto
+        # 2004-05 leg2): non-straight-to-pens comp, t3==FT padding, no ET in the
+        # direct source record (TM spielbericht carries no n.V. marker)
+        if x["wfn_match_id"] in phantom_aet_ids and layers.get("aet"):
+            layers["aet"] = None
+            notes.append("phantom-aet stripped per historian ruling"
+                         " (no ET evidenced; WFN t3==FT padding)")
         if comp_id == "uefa-europa-league" and len(season) == 7 \
                 and season <= UEFA_CUP_LAST_SEASON:
             notes.append("competition named UEFA Cup at fixture time;"

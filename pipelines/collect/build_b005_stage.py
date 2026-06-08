@@ -110,12 +110,19 @@ def main() -> None:
             fee_status = fee_plan["status"]
 
         notes = list(e["notes"])
-        # TM-baseline-only amounts are NOT promoted to charted guaranteed
-        # values (historian D-012; ADR-0004 + R10/R11 — the Walcott
-        # discipline): demote to NULL with not_stated status, keep the TM
-        # estimate in notes as a recoverable lower-bound reference. This
-        # honors my own "TM baselines never promoted" construction claim
-        # and auto-corrects the Zubimendi €70m overstatement.
+        # TM-baseline-only amounts are NOT promoted to charted values
+        # (historian D-012; ADR-0004 + R10/R11 — the Walcott discipline):
+        # demote to NULL with not_stated status, keep the TM estimate in
+        # notes as a recoverable lower-bound reference. This honors my own
+        # "TM baselines never promoted" construction claim and auto-corrects
+        # the Zubimendi €70m overstatement.
+        # Applies to BOTH the guaranteed baseline class AND the parallel
+        # loan-fee baseline class (B005 PL-1, historian): a TM-only loan_fee
+        # is the same un-attributed estimate as a TM-only guaranteed amount —
+        # carrying it as 'disclosed' would promote exactly the baseline the
+        # guaranteed path demotes, incoherent and against ADR-0004's
+        # mandatory-outlet condition. R16 already bounds loan-fee materiality
+        # (non-numerator), so NULL-demotion costs nothing that ships.
         if fee_plan.get("source") == "tm-baseline" and fee_plan.get("amount"):
             notes.append(f"TM baseline estimate {fee_plan['amount']:.0f}"
                          f" {fee_plan['currency']} NOT promoted to guaranteed"
@@ -123,6 +130,13 @@ def main() -> None:
             fee_status = "not_stated"
             fee_plan = {**fee_plan, "amount": None, "currency": None,
                         "source": None}
+        elif fee_plan.get("source") == "tm-baseline" and fee_plan.get("loan_fee"):
+            notes.append(f"TM baseline loan estimate {fee_plan['loan_fee']:.0f}"
+                         f" {fee_plan['loan_fee_currency']} NOT promoted"
+                         f" (no outlet disclosure — lower-bound coverage gap)")
+            fee_status = "not_stated"
+            fee_plan = {**fee_plan, "loan_fee": None,
+                        "loan_fee_currency": None, "source": None}
         if fee_plan.get("source") == "wikipedia":
             fee_src, fee_detail = "wikipedia", (
                 f"revid {fee_plan['revid']}"
@@ -163,10 +177,15 @@ def main() -> None:
             t = by_tid.get(tid)
             if t is None:
                 raise SystemExit(f"FATAL: fee_override targets missing event {tid}")
-            t["guaranteed_fee"] = fix["guaranteed_fee"]
-            t["guaranteed_fee_currency"] = fix["guaranteed_fee_currency"]
+            t["guaranteed_fee"] = fix.get("guaranteed_fee")
+            t["guaranteed_fee_currency"] = fix.get("guaranteed_fee_currency")
             t["package_fee"] = fix.get("package_fee")
             t["package_fee_currency"] = fix.get("package_fee_currency")
+            # loan-fee overrides (D-012 marquee keeps): an outlet-disclosed
+            # loan fee for a widely-reported deal is kept with its outlet
+            # fee_source_id, same as a guaranteed override
+            t["loan_fee"] = fix.get("loan_fee")
+            t["loan_fee_currency"] = fix.get("loan_fee_currency")
             t["fee_status"] = fix["fee_status"]
             t["fee_source_id"] = fix["fee_source_id"]
             t["fee_source_detail"] = fix["fee_source_detail"]
