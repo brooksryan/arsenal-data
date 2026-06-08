@@ -32,7 +32,7 @@ SOURCE_ID = "worldfootball-net"
 COMP_MAP = {
     "co91": ("eng-premier-league", None),
     "co20": ("eng-championship", None),
-    "co108": ("eng-league-one", None),
+    "co63": ("eng-league-one", None),
     "co1367": ("eng-promotion-playoffs", None),
     "co41": ("eng-fa-cup", None),
     "co61": ("eng-league-cup", None),

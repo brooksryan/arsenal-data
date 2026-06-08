@@ -120,7 +120,10 @@ def parse_snapshot(yaml_text: str, page_club_slug: str) -> dict:
                  if (c := CELL_RE.match(ln))]
         # competition header row: one columnheader + competition link
         if comp_m and not DATE_RE.match(cells[0] if cells else ""):
-            season_m = SEASON_RE.search(blk["text"])
+            # season label may sit mid-string ('England Playoffs 2012/2013
+            # Championship') — try trailing first, then anywhere
+            season_m = (SEASON_RE.search(blk["text"])
+                        or re.search(r"(\d{4})/(\d{4})", blk["text"]))
             year_m = YEAR_RE.search(blk["text"])
             current_comp = {
                 "name": blk["text"],
