@@ -1,0 +1,650 @@
+{
+ "_comment": "WFN te-id -> club entity. club_id null-canonical entries reuse existing root entities. Countries curated (historian verifies entities at the B006 gate); domestic default ENG with Welsh exceptions.",
+ "clubs": {
+  "te1052": {
+   "club_id": "inter",
+   "canonical_name": "Inter",
+   "country": "ITA"
+  },
+  "te1235": {
+   "club_id": "lokomotiv-moscow",
+   "canonical_name": "Lokomotiv Moscow",
+   "country": "RUS"
+  },
+  "te486": {
+   "club_id": "dynamo-kyiv",
+   "canonical_name": "Dynamo Kyiv",
+   "country": "UKR"
+  },
+  "te355": {
+   "club_id": "celta-de-vigo",
+   "canonical_name": "Celta de Vigo",
+   "country": "ESP"
+  },
+  "te373": {
+   "club_id": "chelsea",
+   "canonical_name": null,
+   "country": null
+  },
+  "te573": {
+   "club_id": "everton",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1291": {
+   "club_id": "middlesbrough",
+   "canonical_name": null,
+   "country": null
+  },
+  "te151": {
+   "club_id": "aston-villa",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1267": {
+   "club_id": "manchester-city",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1491": {
+   "club_id": "portsmouth",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1268": {
+   "club_id": "manchester-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1355": {
+   "club_id": "newcastle-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1226": {
+   "club_id": "liverpool",
+   "canonical_name": null,
+   "country": null
+  },
+  "te371": {
+   "club_id": "charlton-athletic",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1197": {
+   "club_id": "leeds-united",
+   "canonical_name": "Leeds United",
+   "country": "ENG"
+  },
+  "te1924": {
+   "club_id": "tottenham-hotspur",
+   "canonical_name": null,
+   "country": null
+  },
+  "te227": {
+   "club_id": "birmingham-city",
+   "canonical_name": "Birmingham City",
+   "country": "ENG"
+  },
+  "te847": {
+   "club_id": "fulham",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1199": {
+   "club_id": "leicester-city",
+   "canonical_name": "Leicester City",
+   "country": "ENG"
+  },
+  "te237": {
+   "club_id": "blackburn-rovers",
+   "canonical_name": null,
+   "country": null
+  },
+  "te250": {
+   "club_id": "bolton-wanderers",
+   "canonical_name": null,
+   "country": null
+  },
+  "te2151": {
+   "club_id": "wolverhampton-wanderers",
+   "canonical_name": "Wolverhampton Wanderers",
+   "country": "ENG"
+  },
+  "te1753": {
+   "club_id": "southampton",
+   "canonical_name": "Southampton FC",
+   "country": "ENG"
+  },
+  "te1587": {
+   "club_id": "rotherham-united",
+   "canonical_name": "Rotherham United",
+   "country": "ENG"
+  },
+  "te2136": {
+   "club_id": "west-bromwich-albion",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1502": {
+   "club_id": "psv-eindhoven",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1578": {
+   "club_id": "rosenborg-bk",
+   "canonical_name": "Rosenborg BK",
+   "country": "NOR"
+  },
+  "te1451": {
+   "club_id": "panathinaikos-a-o",
+   "canonical_name": "Panathinaikos A.O.",
+   "country": "GRE"
+  },
+  "te209": {
+   "club_id": "bayern-munich",
+   "canonical_name": "Bayern Munich",
+   "country": "GER"
+  },
+  "te1388": {
+   "club_id": "norwich-city",
+   "canonical_name": "Norwich City",
+   "country": "ENG"
+  },
+  "te429": {
+   "club_id": "crystal-palace",
+   "canonical_name": "Crystal Palace",
+   "country": "ENG"
+  },
+  "te1829": {
+   "club_id": "stoke-city",
+   "canonical_name": "Stoke City",
+   "country": "ENG"
+  },
+  "te1691": {
+   "club_id": "sheffield-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "te704": {
+   "club_id": "thun-berner-oberland",
+   "canonical_name": "FC Thun Berner Oberland",
+   "country": "SUI"
+  },
+  "te64": {
+   "club_id": "aajax",
+   "canonical_name": "AFC Ajax",
+   "country": "NED"
+  },
+  "te1761": {
+   "club_id": "sparta-prague",
+   "canonical_name": "Sparta Prague",
+   "country": "CZE"
+  },
+  "te1545": {
+   "club_id": "real-madrid",
+   "canonical_name": "Real Madrid",
+   "country": "ESP"
+  },
+  "te1094": {
+   "club_id": "juventus",
+   "canonical_name": "Juventus",
+   "country": "ITA"
+  },
+  "te2102": {
+   "club_id": "villarreal-cf",
+   "canonical_name": "Villarreal CF",
+   "country": "ESP"
+  },
+  "te597": {
+   "club_id": "barcelona",
+   "canonical_name": "FC Barcelona",
+   "country": "ESP"
+  },
+  "te2137": {
+   "club_id": "west-ham-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1844": {
+   "club_id": "sunderland",
+   "canonical_name": "Sunderland AFC",
+   "country": "ENG"
+  },
+  "te2145": {
+   "club_id": "wigan-athletic",
+   "canonical_name": null,
+   "country": null
+  },
+  "te317": {
+   "club_id": "cardiff-city",
+   "canonical_name": "Cardiff City",
+   "country": "WAL"
+  },
+  "te1542": {
+   "club_id": "reading",
+   "canonical_name": null,
+   "country": null
+  },
+  "te498": {
+   "club_id": "doncaster-rovers",
+   "canonical_name": "Doncaster Rovers",
+   "country": "ENG"
+  },
+  "te943": {
+   "club_id": "hamburger-sv",
+   "canonical_name": null,
+   "country": null
+  },
+  "te686": {
+   "club_id": "porto",
+   "canonical_name": null,
+   "country": null
+  },
+  "te439": {
+   "club_id": "cska-moscow",
+   "canonical_name": null,
+   "country": null
+  },
+  "te489": {
+   "club_id": "dinamo-zagreb",
+   "canonical_name": null,
+   "country": null
+  },
+  "te2130": {
+   "club_id": "watford",
+   "canonical_name": null,
+   "country": null
+  },
+  "te1681": {
+   "club_id": "sevilla",
+   "canonical_name": "Sevilla FC",
+   "country": "ESP"
+  },
+  "te1821": {
+   "club_id": "fcsb",
+   "canonical_name": "FCSB",
+   "country": "ROU"
+  },
+  "te1736": {
+   "club_id": "slavia-praha",
+   "canonical_name": "Slavia Praha",
+   "country": "CZE"
+  },
+  "te43": {
+   "club_id": "ac-milan",
+   "canonical_name": "AC Milan",
+   "country": "ITA"
+  },
+  "te476": {
+   "club_id": "derby-county",
+   "canonical_name": "Derby County",
+   "country": "ENG"
+  },
+  "te290": {
+   "club_id": "burnley",
+   "canonical_name": "Burnley FC",
+   "country": "ENG"
+  },
+  "te735": {
+   "club_id": "fenerbahce",
+   "canonical_name": "Fenerbahçe",
+   "country": "TUR"
+  },
+  "te138": {
+   "club_id": "as-roma",
+   "canonical_name": "AS Roma",
+   "country": "ITA"
+  },
+  "te1965": {
+   "club_id": "twente",
+   "canonical_name": "FC Twente",
+   "country": "ENG"
+  },
+  "te1005": {
+   "club_id": "hull-city",
+   "canonical_name": "Hull City",
+   "country": "ENG"
+  },
+  "te1474": {
+   "club_id": "plymouth-argyle",
+   "canonical_name": "Plymouth Argyle",
+   "country": "ENG"
+  },
+  "te1818": {
+   "club_id": "standard-liege",
+   "canonical_name": "Standard Liège",
+   "country": "BEL"
+  },
+  "te1418": {
+   "club_id": "olympiacos",
+   "canonical_name": "Olympiacos FC",
+   "country": "GRE"
+  },
+  "te181": {
+   "club_id": "az-alkmaar",
+   "canonical_name": "AZ Alkmaar",
+   "country": "NED"
+  },
+  "te356": {
+   "club_id": "celtic",
+   "canonical_name": "Celtic FC",
+   "country": "ENG"
+  },
+  "te1773": {
+   "club_id": "s-c-braga",
+   "canonical_name": "S.C. Braga",
+   "country": "POR"
+  },
+  "te1460": {
+   "club_id": "partizan",
+   "canonical_name": "Partizan",
+   "country": "SRB"
+  },
+  "te1688": {
+   "club_id": "shakhtar-donetsk",
+   "canonical_name": "Shakhtar Donetsk",
+   "country": "UKR"
+  },
+  "te238": {
+   "club_id": "blackpool",
+   "canonical_name": "Blackpool FC",
+   "country": "ENG"
+  },
+  "te1004": {
+   "club_id": "huddersfield-town",
+   "canonical_name": "Huddersfield Town",
+   "country": "ENG"
+  },
+  "te1210": {
+   "club_id": "leyton-orient",
+   "canonical_name": "Leyton Orient",
+   "country": "ENG"
+  },
+  "te1058": {
+   "club_id": "ipswich-town",
+   "canonical_name": "Ipswich Town",
+   "country": "ENG"
+  },
+  "te258": {
+   "club_id": "borussia-dortmund",
+   "canonical_name": "Borussia Dortmund",
+   "country": "GER"
+  },
+  "te1421": {
+   "club_id": "olympique-de-marseille",
+   "canonical_name": "Olympique de Marseille",
+   "country": "FRA"
+  },
+  "te1983": {
+   "club_id": "udinese-calcio",
+   "canonical_name": "Udinese Calcio",
+   "country": "ENG"
+  },
+  "te1879": {
+   "club_id": "swansea-city",
+   "canonical_name": "Swansea City",
+   "country": "WAL"
+  },
+  "te1507": {
+   "club_id": "queens-park-rangers",
+   "canonical_name": "Queens Park Rangers",
+   "country": "ENG"
+  },
+  "te1696": {
+   "club_id": "shrewsbury-town",
+   "canonical_name": "Shrewsbury Town",
+   "country": "ENG"
+  },
+  "te1314": {
+   "club_id": "montpellier-hsc",
+   "canonical_name": "Montpellier HSC",
+   "country": "FRA"
+  },
+  "te694": {
+   "club_id": "schalke-04",
+   "canonical_name": "FC Schalke 04",
+   "country": "GER"
+  },
+  "te276": {
+   "club_id": "brighton-hove-albion",
+   "canonical_name": "Brighton & Hove Albion",
+   "country": "ENG"
+  },
+  "te419": {
+   "club_id": "coventry-city",
+   "canonical_name": "Coventry City",
+   "country": "ENG"
+  },
+  "te267": {
+   "club_id": "bradford-city",
+   "canonical_name": "Bradford City",
+   "country": "ENG"
+  },
+  "te1794": {
+   "club_id": "ssc-napoli",
+   "canonical_name": "SSC Napoli",
+   "country": "ITA"
+  },
+  "te853": {
+   "club_id": "galatasaray",
+   "canonical_name": "Galatasaray",
+   "country": "TUR"
+  },
+  "te1591": {
+   "club_id": "rsc-anderlecht",
+   "canonical_name": "RSC Anderlecht",
+   "country": "BEL"
+  },
+  "te136": {
+   "club_id": "as-monaco",
+   "canonical_name": "AS Monaco",
+   "country": "FRA"
+  },
+  "te221": {
+   "club_id": "besiktas",
+   "canonical_name": "Beşiktaş",
+   "country": "ENG"
+  },
+  "te65": {
+   "club_id": "abournemouth",
+   "canonical_name": "AFC Bournemouth",
+   "country": "ENG"
+  },
+  "te1692": {
+   "club_id": "sheffield-wednesday",
+   "canonical_name": "Sheffield Wednesday",
+   "country": "ENG"
+  },
+  "te1457": {
+   "club_id": "paris-saint-germain",
+   "canonical_name": "Paris Saint-Germain",
+   "country": "FRA"
+  },
+  "te598": {
+   "club_id": "basel-1893",
+   "canonical_name": "FC Basel 1893",
+   "country": "SUI"
+  },
+  "te37760": {
+   "club_id": "pludogorets-razgrad",
+   "canonical_name": "PFC Ludogorets Razgrad",
+   "country": "BUL"
+  },
+  "te1497": {
+   "club_id": "preston-north-end",
+   "canonical_name": "Preston North End",
+   "country": "ENG"
+  },
+  "te18022": {
+   "club_id": "sutton-united",
+   "canonical_name": "Sutton United",
+   "country": "ENG"
+  },
+  "te1220": {
+   "club_id": "lincoln-city",
+   "canonical_name": "Lincoln City",
+   "country": "ENG"
+  },
+  "te1391": {
+   "club_id": "nottingham-forest",
+   "canonical_name": "Nottingham Forest",
+   "country": "ENG"
+  },
+  "te9": {
+   "club_id": "1-koln",
+   "canonical_name": "1. FC Köln",
+   "country": "GER"
+  },
+  "te204": {
+   "club_id": "bate-borisov",
+   "canonical_name": "BATE Borisov",
+   "country": "BLR"
+  },
+  "te428": {
+   "club_id": "crvena-zvezda",
+   "canonical_name": "Crvena Zvezda",
+   "country": "SRB"
+  },
+  "te1440": {
+   "club_id": "ostersunds-fk",
+   "canonical_name": "Östersunds FK",
+   "country": "SWE"
+  },
+  "te162": {
+   "club_id": "atletico-madrid",
+   "canonical_name": "Atlético Madrid",
+   "country": "ESP"
+  },
+  "te2114": {
+   "club_id": "vorskla-poltava",
+   "canonical_name": "Vorskla Poltava",
+   "country": "UKR"
+  },
+  "te18670": {
+   "club_id": "qarabag-fk",
+   "canonical_name": "Qarabağ FK",
+   "country": "AZE"
+  },
+  "te1776": {
+   "club_id": "sporting-cp",
+   "canonical_name": "Sporting CP",
+   "country": "POR"
+  },
+  "te1811": {
+   "club_id": "stade-rennais",
+   "canonical_name": "Stade Rennais",
+   "country": "FRA"
+  },
+  "te2041": {
+   "club_id": "valencia-cf",
+   "canonical_name": "Valencia CF",
+   "country": "ESP"
+  },
+  "te274": {
+   "club_id": "brentford",
+   "canonical_name": "Brentford FC",
+   "country": "ENG"
+  },
+  "te530": {
+   "club_id": "eintracht-frankfurt",
+   "canonical_name": "Eintracht Frankfurt",
+   "country": "GER"
+  },
+  "te2109": {
+   "club_id": "vitoria-guimaraes",
+   "canonical_name": "Vitória Guimarães",
+   "country": "POR"
+  },
+  "te1531": {
+   "club_id": "rapid-vienna",
+   "canonical_name": "Rapid Vienna",
+   "country": "AUT"
+  },
+  "te509": {
+   "club_id": "dundalk",
+   "canonical_name": "Dundalk FC",
+   "country": "IRL"
+  },
+  "te1309": {
+   "club_id": "molde-fk",
+   "canonical_name": "Molde FK",
+   "country": "NOR"
+  },
+  "te1731": {
+   "club_id": "sl-benfica",
+   "canonical_name": "SL Benfica",
+   "country": "POR"
+  },
+  "te18484": {
+   "club_id": "awimbledon",
+   "canonical_name": "AFC Wimbledon",
+   "country": "ENG"
+  },
+  "te728": {
+   "club_id": "zurich",
+   "canonical_name": "FC Zürich",
+   "country": "SUI"
+  },
+  "te749": {
+   "club_id": "fk-bodo-glimt",
+   "canonical_name": "FK Bodø/Glimt",
+   "country": "NOR"
+  },
+  "te1445": {
+   "club_id": "oxford-united",
+   "canonical_name": "Oxford United",
+   "country": "ENG"
+  },
+  "te1539": {
+   "club_id": "rc-lens",
+   "canonical_name": "RC Lens",
+   "country": "FRA"
+  },
+  "te1249": {
+   "club_id": "luton-town",
+   "canonical_name": "Luton Town",
+   "country": "ENG"
+  },
+  "te155": {
+   "club_id": "atalanta",
+   "canonical_name": "Atalanta",
+   "country": "ITA"
+  },
+  "te627": {
+   "club_id": "girona",
+   "canonical_name": "Girona FC",
+   "country": "ESP"
+  },
+  "te156": {
+   "club_id": "athletic-club",
+   "canonical_name": "Athletic Club",
+   "country": "ESP"
+  },
+  "te396": {
+   "club_id": "club-brugge-kv",
+   "canonical_name": "Club Brugge KV",
+   "country": "BEL"
+  },
+  "te17544": {
+   "club_id": "fk-kairat",
+   "canonical_name": "FK Kairat",
+   "country": "KAZ"
+  },
+  "te205": {
+   "club_id": "bayer-leverkusen",
+   "canonical_name": "Bayer Leverkusen",
+   "country": "GER"
+  },
+  "te1270": {
+   "club_id": "mansfield-town",
+   "canonical_name": "Mansfield Town",
+   "country": "ENG"
+  },
+  "te1489": {
+   "club_id": "port-vale",
+   "canonical_name": "Port Vale FC",
+   "country": "ENG"
+  }
+ }
+}

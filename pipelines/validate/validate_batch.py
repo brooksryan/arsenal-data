@@ -63,12 +63,47 @@ def main() -> None:
         if m["ft_home"] is not None and m["aet_home"] is not None:
             if m["aet_home"] < m["ft_home"] or m["aet_away"] < m["ft_away"]:
                 fails.append(f"{mid}: aet score below ft score")
-        # 4. shootout requires level teams at end of play
+        # 4. shootout requires level teams at end of play — OR a level
+        # AGGREGATE across a two-legged tie (Roma 2009 / Porto 2024 class:
+        # the deciding leg ends 1-0, the tie is level, pens follow).
         if m["pens_home"] is not None:
             level = (m["aet_home"] == m["aet_away"]) if m["aet_home"] is not None \
                 else (m["ft_home"] == m["ft_away"]) if m["ft_home"] is not None else None
             if level is False:
-                fails.append(f"{mid}: shootout on a non-level match")
+                other = None
+                for db in (conn, root):
+                    if db is None:
+                        continue
+                    other = db.execute(
+                        "SELECT * FROM matches WHERE competition_id=? AND season=?"
+                        " AND COALESCE(round,'')=? AND home_club_id=? AND away_club_id=?",
+                        (m["competition_id"], m["season"], m["round"] or "",
+                         m["away_club_id"], m["home_club_id"])).fetchone()
+                    if other:
+                        break
+                if other:
+                    def decisive(r, h, a):
+                        # MATCH score for aggregates: aet else ft — pens
+                        # never enter aggregate arithmetic
+                        for hh, aa in ((r[f"aet_{h}"], r[f"aet_{a}"]),
+                                       (r[f"ft_{h}"], r[f"ft_{a}"])):
+                            if hh is not None:
+                                return hh, aa
+                        return 0, 0
+                    this_h, this_a = decisive(m, "home", "away")
+                    # other leg: this match's home was away there
+                    o_h, o_a = decisive(other, "home", "away")
+                    agg_this = this_h + o_a
+                    agg_opp = this_a + o_h
+                    if agg_this != agg_opp:
+                        fails.append(f"{mid}: shootout but aggregate"
+                                     f" {agg_this}-{agg_opp} not level")
+                    else:
+                        warns.append(f"{mid}: shootout after level aggregate"
+                                     " (two-legged tie) — historian: confirm")
+                else:
+                    fails.append(f"{mid}: shootout on a non-level match,"
+                                 " no reverse leg found")
             if m["pens_home"] == m["pens_away"]:
                 fails.append(f"{mid}: tied shootout score")
             # 5. shootout winner consistency

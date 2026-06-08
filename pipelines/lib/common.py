@@ -70,8 +70,18 @@ def slugify(name: str) -> str:
 
 def match_id(competition_id: str, season: str, home: str, away: str,
              leg: int | None = None, replay_no: int = 0,
-             restage_no: int = 0) -> str:
+             restage_no: int = 0, round_: str | None = None) -> str:
+    """Opaque PK, deterministic from the natural key. round_ is a key
+    component (ux_matches_natural includes it) and MUST be passed when the
+    source provides it — a 2024-25-format European season can pair the same
+    clubs at the same venue in league phase AND a knockout round (Arsenal
+    vs PSG 2024-25: league phase home + semi-final home leg), colliding
+    without it. Earlier batches staged round-less ids (their sources gave
+    no round); id formats are opaque and may differ across batches — the
+    natural-key index is the actual guard."""
     mid = f"{competition_id}~{season}~{home}~{away}"
+    if round_:
+        mid += f"~{slugify(round_)}"
     if leg:
         mid += f"~leg{leg}"
     if replay_no:
