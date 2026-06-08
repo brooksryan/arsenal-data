@@ -138,17 +138,73 @@ def ensure_source(conn: sqlite3.Connection, source: dict) -> None:
 def clear_staged_batch(conn: sqlite3.Connection, batch_id: str) -> None:
     """Remove an UNCOMMITTED batch from staging so a collector can re-stage
     (parser iteration). Root is never touched; committed batches are gone
-    from staging anyway. FK order: fact tables before entity tables before
-    the batch row; transfer-side tables guarded (adopted at different
-    times)."""
+    from staging anyway. REFERENCE-AWARE: when multiple batches are staged
+    at once they may share entity rows (an opponent club used by two
+    clubs' batches) — entity rows still referenced by ANOTHER staged
+    batch's facts are retained, only their own batch_id's facts and
+    unreferenced entities are removed. Same lifecycle as the committer's
+    staging cleanup."""
     existing = {r["name"] for r in conn.execute(
         "SELECT name FROM sqlite_master WHERE type = 'table'")}
-    for table in ("transfers", "player_source_ids", "players",
-                  "club_source_ids", "matches", "club_aliases",
-                  "clubs", "competitions"):
+    # facts + crosswalks: always this batch's own
+    for table in ("transfers", "matches", "player_source_ids",
+                  "club_source_ids", "club_aliases"):
         if table in existing:
             conn.execute(f"DELETE FROM {table} WHERE batch_id = ?", (batch_id,))
-    conn.execute("DELETE FROM collection_batches WHERE batch_id = ?", (batch_id,))
+    # players: drop only if no remaining fact/crosswalk references them
+    if "players" in existing:
+        conn.execute(
+            "DELETE FROM players WHERE batch_id = ? AND player_id NOT IN ("
+            " SELECT player_id FROM transfers"
+            " UNION SELECT player_id FROM player_source_ids)", (batch_id,))
+    # clubs: drop only if unreferenced by any remaining match/crosswalk/transfer
+    conn.execute(
+        "DELETE FROM clubs WHERE batch_id = ? AND club_id NOT IN ("
+        " SELECT home_club_id FROM matches UNION SELECT away_club_id FROM matches"
+        " UNION SELECT shootout_winner_club_id FROM matches"
+        "   WHERE shootout_winner_club_id IS NOT NULL"
+        " UNION SELECT club_id FROM club_aliases"
+        " UNION SELECT club_id FROM club_source_ids"
+        + (" UNION SELECT to_club_id FROM transfers"
+           " UNION SELECT from_club_id FROM transfers"
+           "   WHERE from_club_id IS NOT NULL" if "transfers" in existing else "")
+        + ")", (batch_id,))
+    conn.execute(
+        "DELETE FROM competitions WHERE batch_id = ?"
+        " AND competition_id NOT IN (SELECT competition_id FROM matches)",
+        (batch_id,))
+    # Retained entities still carry this batch_id but are referenced only by
+    # OTHER staged batches (shared opponents). Their "introducing batch"
+    # provenance transfers to a referencing batch so this batch's registry
+    # row can be cleanly dropped and re-created on re-stage.
+    others = [r["batch_id"] for r in conn.execute(
+        "SELECT batch_id FROM collection_batches WHERE batch_id <> ?",
+        (batch_id,))]
+    for ent, pk, ref_sql in (
+        ("clubs", "club_id",
+         "SELECT home_club_id AS club_id FROM matches WHERE batch_id=:b"
+         " UNION SELECT away_club_id AS club_id FROM matches WHERE batch_id=:b"),
+        ("competitions", "competition_id",
+         "SELECT competition_id FROM matches WHERE batch_id=:b"),
+    ):
+        for row in conn.execute(
+                f"SELECT {pk} FROM {ent} WHERE batch_id = ?", (batch_id,)).fetchall():
+            for ob in others:
+                if conn.execute(
+                        f"SELECT 1 FROM ({ref_sql}) WHERE {pk}=:v LIMIT 1",
+                        {"b": ob, "v": row[pk]}).fetchone():
+                    conn.execute(f"UPDATE {ent} SET batch_id=? WHERE {pk}=?",
+                                 (ob, row[pk]))
+                    break
+    leftover = any(
+        conn.execute(f"SELECT 1 FROM {t} WHERE batch_id = ? LIMIT 1",
+                     (batch_id,)).fetchone()
+        for t in ("transfers", "matches", "players", "club_source_ids",
+                  "club_aliases", "clubs", "competitions")
+        if t in existing)
+    if not leftover:
+        conn.execute("DELETE FROM collection_batches WHERE batch_id = ?",
+                     (batch_id,))
 
 
 def create_batch(conn: sqlite3.Connection, batch: dict) -> None:

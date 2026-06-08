@@ -110,6 +110,19 @@ def main() -> None:
             fee_status = fee_plan["status"]
 
         notes = list(e["notes"])
+        # TM-baseline-only amounts are NOT promoted to charted guaranteed
+        # values (historian D-012; ADR-0004 + R10/R11 — the Walcott
+        # discipline): demote to NULL with not_stated status, keep the TM
+        # estimate in notes as a recoverable lower-bound reference. This
+        # honors my own "TM baselines never promoted" construction claim
+        # and auto-corrects the Zubimendi €70m overstatement.
+        if fee_plan.get("source") == "tm-baseline" and fee_plan.get("amount"):
+            notes.append(f"TM baseline estimate {fee_plan['amount']:.0f}"
+                         f" {fee_plan['currency']} NOT promoted to guaranteed"
+                         f" (no outlet disclosure — lower-bound coverage gap)")
+            fee_status = "not_stated"
+            fee_plan = {**fee_plan, "amount": None, "currency": None,
+                        "source": None}
         if fee_plan.get("source") == "wikipedia":
             fee_src, fee_detail = "wikipedia", (
                 f"revid {fee_plan['revid']}"
@@ -138,6 +151,51 @@ def main() -> None:
             "fee_source_id": fee_src, "fee_source_detail": fee_detail,
             "notes": "; ".join(notes) or None,
         })
+
+    # ---- curated overrides (historian B005 punch list) ----
+    ov_path = CONFIG_DIR / "b005_overrides.json"
+    n_supplements = n_fee_overrides = 0
+    if ov_path.exists():
+        ov = json.loads(ov_path.read_text())
+        # fee value corrections on existing events
+        by_tid = {t["transfer_id"]: t for t in staged_t}
+        for tid, fix in ov.get("fee_overrides", {}).items():
+            t = by_tid.get(tid)
+            if t is None:
+                raise SystemExit(f"FATAL: fee_override targets missing event {tid}")
+            t["guaranteed_fee"] = fix["guaranteed_fee"]
+            t["guaranteed_fee_currency"] = fix["guaranteed_fee_currency"]
+            t["package_fee"] = fix.get("package_fee")
+            t["package_fee_currency"] = fix.get("package_fee_currency")
+            t["fee_status"] = fix["fee_status"]
+            t["fee_source_id"] = fix["fee_source_id"]
+            t["fee_source_detail"] = fix["fee_source_detail"]
+            t["notes"] = "; ".join(filter(None, [t["notes"], fix.get("dispute_note")]))
+            n_fee_overrides += 1
+        # supplement events the parser dropped — full identity + fee
+        for s in ov.get("supplement_events", []):
+            new_players[s["player_id"]] = {
+                "full_name": s["full_name"], "birth_date": s["birth_date"],
+                "tm_id": s["tm_id"]}
+            tid = f"{s['player_id']}~{s['to_club_id']}~{s['agreement_date']}~{s['transfer_type']}"
+            staged_t.append({
+                "transfer_id": tid, "player_id": s["player_id"],
+                "from_club_id": s["from_club_id"], "to_club_id": s["to_club_id"],
+                "agreement_date": s["agreement_date"],
+                "source_season_label": s["season_label"],
+                "transfer_type": s["transfer_type"],
+                "guaranteed_fee": s["guaranteed_fee"],
+                "guaranteed_fee_currency": s["guaranteed_fee_currency"],
+                "package_fee": s["package_fee"],
+                "package_fee_currency": s["package_fee_currency"],
+                "loan_fee": None, "loan_fee_currency": None,
+                "fee_status": s["fee_status"],
+                "linked_tm": None, "tm_transfer_id": None,
+                "tpo": 0, "payee": None, "accounting_valuation": 0,
+                "fee_source_id": s["fee_source_id"],
+                "fee_source_detail": s["fee_source_detail"],
+                "notes": s["notes"]})
+            n_supplements += 1
 
     # linked_transfer_id resolution (tm_transfer_id -> our transfer_id)
     by_tmid = {t["tm_transfer_id"]: t["transfer_id"] for t in staged_t
@@ -219,7 +277,10 @@ def main() -> None:
     report = [f"# {BATCH_ID} build report",
               f"staged-transfers={len(staged_t)} new-players={len(new_players)}"
               f" linked-pairs={linked} held-prewindow={held_prewindow}"
-              f" skipped={len(skipped)}",
+              f" skipped={len(skipped)} supplements={n_supplements}"
+              f" fee-overrides={n_fee_overrides}"
+              f" tm-baselines-demoted-to-null="
+              f"{sum(1 for t in staged_t if t['fee_status']=='not_stated' and 'NOT promoted' in (t['notes'] or ''))}",
               "", "## skipped (coverage gaps — DOB pass shrinks these)"]
     report.extend(f"- {s}" for s in skipped[:40])
     (OUT / "stage_report.md").write_text("\n".join(report))
