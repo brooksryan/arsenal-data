@@ -112,7 +112,7 @@
    "country": "ENG"
   },
   "te1753": {
-   "club_id": "southampton",
+   "club_id": "southampton-fc",
    "canonical_name": "Southampton FC",
    "country": "ENG"
   },
@@ -167,12 +167,12 @@
    "country": null
   },
   "te704": {
-   "club_id": "thun-berner-oberland",
+   "club_id": "fc-thun-berner-oberland",
    "canonical_name": "FC Thun Berner Oberland",
    "country": "SUI"
   },
   "te64": {
-   "club_id": "aajax",
+   "club_id": "afc-ajax",
    "canonical_name": "AFC Ajax",
    "country": "NED"
   },
@@ -197,7 +197,7 @@
    "country": "ESP"
   },
   "te597": {
-   "club_id": "barcelona",
+   "club_id": "fc-barcelona",
    "canonical_name": "FC Barcelona",
    "country": "ESP"
   },
@@ -207,7 +207,7 @@
    "country": null
   },
   "te1844": {
-   "club_id": "sunderland",
+   "club_id": "sunderland-afc",
    "canonical_name": "Sunderland AFC",
    "country": "ENG"
   },
@@ -257,7 +257,7 @@
    "country": null
   },
   "te1681": {
-   "club_id": "sevilla",
+   "club_id": "sevilla-fc",
    "canonical_name": "Sevilla FC",
    "country": "ESP"
   },
@@ -282,7 +282,7 @@
    "country": "ENG"
   },
   "te290": {
-   "club_id": "burnley",
+   "club_id": "burnley-fc",
    "canonical_name": "Burnley FC",
    "country": "ENG"
   },
@@ -297,9 +297,9 @@
    "country": "ITA"
   },
   "te1965": {
-   "club_id": "twente",
+   "club_id": "fc-twente",
    "canonical_name": "FC Twente",
-   "country": "ENG"
+   "country": "NED"
   },
   "te1005": {
    "club_id": "hull-city",
@@ -317,7 +317,7 @@
    "country": "BEL"
   },
   "te1418": {
-   "club_id": "olympiacos",
+   "club_id": "olympiacos-fc",
    "canonical_name": "Olympiacos FC",
    "country": "GRE"
   },
@@ -327,9 +327,9 @@
    "country": "NED"
   },
   "te356": {
-   "club_id": "celtic",
+   "club_id": "celtic-fc",
    "canonical_name": "Celtic FC",
-   "country": "ENG"
+   "country": "SCO"
   },
   "te1773": {
    "club_id": "s-c-braga",
@@ -347,7 +347,7 @@
    "country": "UKR"
   },
   "te238": {
-   "club_id": "blackpool",
+   "club_id": "blackpool-fc",
    "canonical_name": "Blackpool FC",
    "country": "ENG"
   },
@@ -379,7 +379,7 @@
   "te1983": {
    "club_id": "udinese-calcio",
    "canonical_name": "Udinese Calcio",
-   "country": "ENG"
+   "country": "ITA"
   },
   "te1879": {
    "club_id": "swansea-city",
@@ -402,7 +402,7 @@
    "country": "FRA"
   },
   "te694": {
-   "club_id": "schalke-04",
+   "club_id": "fc-schalke-04",
    "canonical_name": "FC Schalke 04",
    "country": "GER"
   },
@@ -444,10 +444,10 @@
   "te221": {
    "club_id": "besiktas",
    "canonical_name": "Beşiktaş",
-   "country": "ENG"
+   "country": "TUR"
   },
   "te65": {
-   "club_id": "abournemouth",
+   "club_id": "afc-bournemouth",
    "canonical_name": "AFC Bournemouth",
    "country": "ENG"
   },
@@ -462,12 +462,12 @@
    "country": "FRA"
   },
   "te598": {
-   "club_id": "basel-1893",
+   "club_id": "fc-basel-1893",
    "canonical_name": "FC Basel 1893",
    "country": "SUI"
   },
   "te37760": {
-   "club_id": "pludogorets-razgrad",
+   "club_id": "pfc-ludogorets-razgrad",
    "canonical_name": "PFC Ludogorets Razgrad",
    "country": "BUL"
   },
@@ -492,7 +492,7 @@
    "country": "ENG"
   },
   "te9": {
-   "club_id": "1-koln",
+   "club_id": "1-fc-koln",
    "canonical_name": "1. FC Köln",
    "country": "GER"
   },
@@ -542,7 +542,7 @@
    "country": "ESP"
   },
   "te274": {
-   "club_id": "brentford",
+   "club_id": "brentford-fc",
    "canonical_name": "Brentford FC",
    "country": "ENG"
   },
@@ -562,7 +562,7 @@
    "country": "AUT"
   },
   "te509": {
-   "club_id": "dundalk",
+   "club_id": "dundalk-fc",
    "canonical_name": "Dundalk FC",
    "country": "IRL"
   },
@@ -577,12 +577,12 @@
    "country": "POR"
   },
   "te18484": {
-   "club_id": "awimbledon",
+   "club_id": "afc-wimbledon",
    "canonical_name": "AFC Wimbledon",
    "country": "ENG"
   },
   "te728": {
-   "club_id": "zurich",
+   "club_id": "fc-zurich",
    "canonical_name": "FC Zürich",
    "country": "SUI"
   },
@@ -612,7 +612,7 @@
    "country": "ITA"
   },
   "te627": {
-   "club_id": "girona",
+   "club_id": "girona-fc",
    "canonical_name": "Girona FC",
    "country": "ESP"
   },
@@ -642,7 +642,7 @@
    "country": "ENG"
   },
   "te1489": {
-   "club_id": "port-vale",
+   "club_id": "port-vale-fc",
    "canonical_name": "Port Vale FC",
    "country": "ENG"
   }

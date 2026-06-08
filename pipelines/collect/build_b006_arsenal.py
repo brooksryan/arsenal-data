@@ -171,34 +171,80 @@ def main() -> None:
             "notes": notes, "wfn_te": te,
         })
 
-    # ---- repeated-pairing resolution (replays / legs) ----
+    # ---- leg / replay derivation (historian-ratified WITH guards) ----
+    # Two-legged ties and FA Cup replays both SWAP VENUES, so grouping uses
+    # the UNORDERED pairing (the ordered-pairing version was dead code —
+    # historian's B006 punch list item 1). Scope strictly by competition_id,
+    # never by round label: WFN labels FA Cup R5 'Round of 16', identical
+    # to the UEFA knockout label (the Hull 2015-16 replay-pair hazard).
+    import re as _re
+    FA_REPLAY_LAST_SEASON = "2023-24"   # replays abolished from 2024-25
     bykey: dict = {}
     for m in staged:
+        pairing = tuple(sorted((m["home"], m["away"])))
         bykey.setdefault((m["competition_id"], m["season"],
-                          m["round"], m["home"], m["away"]), []).append(m)
-    for key, group in bykey.items():
+                          m["round"], pairing), []).append(m)
+    for (comp_id, season, round_, pairing), group in bykey.items():
         if len(group) == 1:
             continue
-        comp_id, _, round_, _, _ = key
         crule = rules.get(comp_id, {})
         group.sort(key=lambda m: m["date"])
-        two_legged = (round_ in (crule.get("two_legged_rounds") or [])
-                      or (crule.get("european")
-                          and round_ not in (crule.get("single_leg_rounds") or [])
-                          and not (round_ or "").startswith("Group")))
+        round_l = round_ or ""
+        is_group_or_league_phase = (round_l.startswith("Group")
+                                    or _re.fullmatch(r"Round \d+", round_l))
+        if is_group_or_league_phase:
+            continue   # H+A group/league meetings: distinct fixtures, no derivation
         if crule.get("replays"):
+            if round_l in ("Semi-finals", "Final"):
+                raise SystemExit(f"FATAL: repeated SF/Final pairing in {comp_id}"
+                                 f" {season} — replays never apply there")
+            if len(season) == 7 and season > FA_REPLAY_LAST_SEASON:
+                raise SystemExit(f"FATAL: replay-shaped repeat in {comp_id}"
+                                 f" {season} — after replay abolition")
             for i, m in enumerate(group[1:], start=1):
                 m["replay_no"] = i
                 m["result_type"] = "replay"
-                m["notes"].append("replay derived: same pairing+round, later date")
-        elif two_legged:
+                m["notes"].append("replay derived: same cup round + pairing,"
+                                  " later date (competition law)")
+        elif (round_l in (crule.get("two_legged_rounds") or [])
+              or (crule.get("european")
+                  and round_l not in (crule.get("single_leg_rounds") or []))):
+            if len(group) != 2:
+                raise SystemExit(f"FATAL: {len(group)} fixtures in two-legged"
+                                 f" round {comp_id} {season} {round_l} {pairing}")
             for i, m in enumerate(group, start=1):
                 m["leg"] = i
-                m["notes"].append("leg derived from date order (two-legged round)")
+                m["notes"].append("leg derived from date order"
+                                  " (two-legged round, competition law)")
         else:
-            raise SystemExit(f"FATAL: repeated pairing not covered by rules: {key}")
-    # legs across swapped venues (the normal case) get no leg number — the
-    # natural key never needed it and WFN does not state legs.
+            raise SystemExit(f"FATAL: repeated pairing not covered by rules:"
+                             f" {(comp_id, season, round_, pairing)}")
+
+    # ---- match_id grammar (aligned with B001/B002 per historian) ----
+    # Bare grammar (no round component) wherever unique after derivations;
+    # rows colliding on the bare id (cup-rematch class: same pairing, same
+    # venue, different rounds, no leg/replay) BOTH get the round suffix.
+    # Deterministic from the full batch, not insertion order.
+    from collections import Counter
+    def _bare(m):
+        return match_id(m["competition_id"], m["season"], m["home"],
+                        m["away"], m.get("leg"), m.get("replay_no", 0))
+    bare_counts = Counter(_bare(m) for m in staged)
+    for m in staged:
+        b = _bare(m)
+        m["mid"] = b if bare_counts[b] == 1 else match_id(
+            m["competition_id"], m["season"], m["home"], m["away"],
+            m.get("leg"), m.get("replay_no", 0), 0, m["round"])
+
+    # ---- per-opponent annotations (historian punch list item 4b) ----
+    TE_ANNOTATIONS = {
+        "te1821": "opponent named Steaua București at fixture time; WFN"
+                  " retro-applies the FCSB brand (identity contested — see"
+                  " dispute record)",
+    }
+    for m in staged:
+        if m["wfn_te"] in TE_ANNOTATIONS:
+            m["notes"].append(TE_ANNOTATIONS[m["wfn_te"]])
 
     # ---- stage ----
     stg = connect(STAGING_DB)
@@ -261,9 +307,7 @@ def main() -> None:
             shootout_winner = None
             if pens:
                 shootout_winner = m["home"] if pens[0] > pens[1] else m["away"]
-            mid = match_id(m["competition_id"], m["season"], m["home"],
-                           m["away"], m.get("leg"), m.get("replay_no", 0),
-                           0, m["round"])
+            mid = m["mid"]
             stg.execute(
                 "INSERT INTO matches (match_id, competition_id, season, round,"
                 " stage, leg, replay_no, restage_no, match_date, home_club_id,"
