@@ -645,6 +645,811 @@
    "club_id": "port-vale-fc",
    "canonical_name": "Port Vale FC",
    "country": "ENG"
+  },
+  "te1014": {
+   "club_id": "if-elfsborg",
+   "canonical_name": "IF Elfsborg",
+   "country": "SWE"
+  },
+  "te104311": {
+   "club_id": "ns-mura",
+   "canonical_name": "NŠ Mura",
+   "country": "SVN"
+  },
+  "te106": {
+   "club_id": "anorthosis-famagusta",
+   "canonical_name": "Anorthosis Famagusta",
+   "country": "CYP"
+  },
+  "te1097": {
+   "club_id": "kaa-gent",
+   "canonical_name": "KAA Gent",
+   "country": "BEL"
+  },
+  "te110": {
+   "club_id": "apoel-nikosia",
+   "canonical_name": "APOEL Nikosia",
+   "country": "CYP"
+  },
+  "te110014": {
+   "club_id": "salford-city",
+   "canonical_name": "Salford City",
+   "country": "ENG"
+  },
+  "te1153": {
+   "club_id": "krc-genk",
+   "canonical_name": "KRC Genk",
+   "country": "BEL"
+  },
+  "te1186": {
+   "club_id": "lask",
+   "canonical_name": "LASK",
+   "country": "AUT"
+  },
+  "te1187": {
+   "club_id": "lazio-roma",
+   "canonical_name": "Lazio Roma",
+   "country": "ITA"
+  },
+  "te1189": {
+   "club_id": "ldu-quito",
+   "canonical_name": "LDU Quito",
+   "country": "ECU"
+  },
+  "te1194": {
+   "club_id": "lech-poznan",
+   "canonical_name": "Lech Poznań",
+   "country": "POL"
+  },
+  "te1198": {
+   "club_id": "legia-warszawa",
+   "canonical_name": "Legia Warszawa",
+   "country": "POL"
+  },
+  "te1208": {
+   "club_id": "levski-sofia",
+   "canonical_name": "Levski Sofia",
+   "country": "BUL"
+  },
+  "te122": {
+   "club_id": "aris-saloniki",
+   "canonical_name": "Aris Saloniki",
+   "country": "GRE"
+  },
+  "te1236": {
+   "club_id": "lokomotiv-plovdiv",
+   "canonical_name": "Lokomotiv Plovdiv",
+   "country": "BUL"
+  },
+  "te1254": {
+   "club_id": "maccabi-haifa",
+   "canonical_name": "Maccabi Haifa",
+   "country": "ISR"
+  },
+  "te1258": {
+   "club_id": "maccabi-tel-aviv",
+   "canonical_name": "Maccabi Tel Aviv",
+   "country": "ISR"
+  },
+  "te1259": {
+   "club_id": "macclesfield-fc",
+   "canonical_name": "Macclesfield FC",
+   "country": "ENG"
+  },
+  "te1266": {
+   "club_id": "malmo-ff",
+   "canonical_name": "Malmö FF",
+   "country": "SWE"
+  },
+  "te12921": {
+   "club_id": "dinamo-tbilisi",
+   "canonical_name": "Dinamo Tbilisi",
+   "country": "GEO"
+  },
+  "te12928": {
+   "club_id": "fc-sheriff",
+   "canonical_name": "FC Sheriff",
+   "country": "MDA"
+  },
+  "te12937": {
+   "club_id": "eb-streymur",
+   "canonical_name": "EB/Streymur",
+   "country": "FRO"
+  },
+  "te1294": {
+   "club_id": "millwall-fc",
+   "canonical_name": "Millwall FC",
+   "country": "ENG"
+  },
+  "te1295": {
+   "club_id": "milton-keynes-dons",
+   "canonical_name": "Milton Keynes Dons",
+   "country": "ENG"
+  },
+  "te131257": {
+   "club_id": "los-angeles-fc",
+   "canonical_name": "Los Angeles FC",
+   "country": "USA"
+  },
+  "te1316": {
+   "club_id": "morecambe-fc",
+   "canonical_name": "Morecambe FC",
+   "country": "ENG"
+  },
+  "te1321": {
+   "club_id": "msk-zilina",
+   "canonical_name": "MŠK Žilina",
+   "country": "SVK"
+  },
+  "te1347": {
+   "club_id": "n-e-c",
+   "canonical_name": "N.E.C.",
+   "country": "NED"
+  },
+  "te1359": {
+   "club_id": "newport-county",
+   "canonical_name": "Newport County",
+   "country": "WAL"
+  },
+  "te1374": {
+   "club_id": "nk-maribor",
+   "canonical_name": "NK Maribor",
+   "country": "SVN"
+  },
+  "te13828": {
+   "club_id": "anzhi-makhachkala",
+   "canonical_name": "Anzhi Makhachkala",
+   "country": "RUS"
+  },
+  "te1386": {
+   "club_id": "northampton-town",
+   "canonical_name": "Northampton Town",
+   "country": "ENG"
+  },
+  "te139": {
+   "club_id": "as-saint-etienne",
+   "canonical_name": "AS Saint-Étienne",
+   "country": "FRA"
+  },
+  "te13914": {
+   "club_id": "pafos-fc",
+   "canonical_name": "Pafos FC",
+   "country": "CYP"
+  },
+  "te13915": {
+   "club_id": "ael-limassol",
+   "canonical_name": "AEL Limassol",
+   "country": "CYP"
+  },
+  "te1392": {
+   "club_id": "notts-county",
+   "canonical_name": "Notts County",
+   "country": "ENG"
+  },
+  "te1412": {
+   "club_id": "oldham-athletic",
+   "canonical_name": "Oldham Athletic",
+   "country": "ENG"
+  },
+  "te1420": {
+   "club_id": "olympique-lyonnais",
+   "canonical_name": "Olympique Lyonnais",
+   "country": "FRA"
+  },
+  "te1424": {
+   "club_id": "omonia-nikosia",
+   "canonical_name": "Omonia Nikosia",
+   "country": "CYP"
+  },
+  "te1435": {
+   "club_id": "lille-osc",
+   "canonical_name": "Lille OSC",
+   "country": "FRA"
+  },
+  "te1442": {
+   "club_id": "otelul-galati",
+   "canonical_name": "Oţelul Galaţi",
+   "country": "ROU"
+  },
+  "te1446": {
+   "club_id": "pacos-de-ferreira",
+   "canonical_name": "Paços de Ferreira",
+   "country": "POR"
+  },
+  "te1454": {
+   "club_id": "paok-saloniki",
+   "canonical_name": "PAOK Saloniki",
+   "country": "GRE"
+  },
+  "te1463": {
+   "club_id": "peterborough-united",
+   "canonical_name": "Peterborough United",
+   "country": "ENG"
+  },
+  "te1482": {
+   "club_id": "fc-timisoara",
+   "canonical_name": "FC Timişoara",
+   "country": "ROU"
+  },
+  "te150": {
+   "club_id": "asteras-tripolis",
+   "canonical_name": "Asteras Tripolis",
+   "country": "GRE"
+  },
+  "te1512": {
+   "club_id": "fk-rabotnicki",
+   "canonical_name": "FK Rabotnički",
+   "country": "MKD"
+  },
+  "te1517": {
+   "club_id": "racing-santander",
+   "canonical_name": "Racing Santander",
+   "country": "ESP"
+  },
+  "te1536": {
+   "club_id": "rb-salzburg",
+   "canonical_name": "RB Salzburg",
+   "country": "AUT"
+  },
+  "te1543": {
+   "club_id": "real-betis",
+   "canonical_name": "Real Betis",
+   "country": "ESP"
+  },
+  "te1550": {
+   "club_id": "real-sociedad",
+   "canonical_name": "Real Sociedad",
+   "country": "ESP"
+  },
+  "te1572": {
+   "club_id": "rochdale-afc",
+   "canonical_name": "Rochdale AFC",
+   "country": "ENG"
+  },
+  "te157745": {
+   "club_id": "fc-noah",
+   "canonical_name": "FC Noah",
+   "country": "ARM"
+  },
+  "te1590": {
+   "club_id": "royal-antwerp-fc",
+   "canonical_name": "Royal Antwerp FC",
+   "country": "BEL"
+  },
+  "te1594": {
+   "club_id": "rubin-kazan",
+   "canonical_name": "Rubin Kazan",
+   "country": "RUS"
+  },
+  "te1625": {
+   "club_id": "sao-paulo-fc",
+   "canonical_name": "São Paulo FC",
+   "country": "BRA"
+  },
+  "te1665": {
+   "club_id": "scunthorpe-united",
+   "canonical_name": "Scunthorpe United",
+   "country": "ENG"
+  },
+  "te1671": {
+   "club_id": "palmeiras",
+   "canonical_name": "Palmeiras",
+   "country": "BRA"
+  },
+  "te1678": {
+   "club_id": "servette-fc",
+   "canonical_name": "Servette FC",
+   "country": "SUI"
+  },
+  "te1690": {
+   "club_id": "shamrock-rovers",
+   "canonical_name": "Shamrock Rovers",
+   "country": "IRL"
+  },
+  "te17373": {
+   "club_id": "corinthians-sp",
+   "canonical_name": "Corinthians SP",
+   "country": "BRA"
+  },
+  "te1742": {
+   "club_id": "slovan-bratislava",
+   "canonical_name": "Slovan Bratislava",
+   "country": "SVK"
+  },
+  "te17420": {
+   "club_id": "ferencvarosi-tc",
+   "canonical_name": "Ferencvárosi TC",
+   "country": "HUN"
+  },
+  "te17431": {
+   "club_id": "olimpija-ljubljana",
+   "canonical_name": "Olimpija Ljubljana",
+   "country": "SVN"
+  },
+  "te17460": {
+   "club_id": "wydad-ac",
+   "canonical_name": "Wydad AC",
+   "country": "MAR"
+  },
+  "te1754": {
+   "club_id": "southend-united",
+   "canonical_name": "Southend United",
+   "country": "ENG"
+  },
+  "te17601": {
+   "club_id": "marine-afc",
+   "canonical_name": "Marine AFC",
+   "country": "ENG"
+  },
+  "te1764": {
+   "club_id": "spartak-moskva",
+   "canonical_name": "Spartak Moskva",
+   "country": "RUS"
+  },
+  "te17693": {
+   "club_id": "esperance-de-tunis",
+   "canonical_name": "Espérance de Tunis",
+   "country": "TUN"
+  },
+  "te17739": {
+   "club_id": "deportivo-saprissa",
+   "canonical_name": "Deportivo Saprissa",
+   "country": "CRC"
+  },
+  "te17745": {
+   "club_id": "al-hilal",
+   "canonical_name": "Al Hilal",
+   "country": "KSA"
+  },
+  "te1780": {
+   "club_id": "sporting-lokeren",
+   "canonical_name": "Sporting Lokeren",
+   "country": "BEL"
+  },
+  "te17802": {
+   "club_id": "al-ain-fc",
+   "canonical_name": "Al Ain FC",
+   "country": "UAE"
+  },
+  "te17958": {
+   "club_id": "tamworth-fc",
+   "canonical_name": "Tamworth FC",
+   "country": "ENG"
+  },
+  "te1825": {
+   "club_id": "stevenage-fc",
+   "canonical_name": "Stevenage FC",
+   "country": "ENG"
+  },
+  "te18615": {
+   "club_id": "kf-shkendija-79",
+   "canonical_name": "KF Shkëndija 79",
+   "country": "MKD"
+  },
+  "te18767": {
+   "club_id": "scarborough-fc",
+   "canonical_name": "Scarborough FC",
+   "country": "ENG"
+  },
+  "te1881": {
+   "club_id": "swindon-town",
+   "canonical_name": "Swindon Town",
+   "country": "ENG"
+  },
+  "te1910": {
+   "club_id": "the-new-saints",
+   "canonical_name": "The New Saints",
+   "country": "WAL"
+  },
+  "te1925": {
+   "club_id": "toulouse-fc",
+   "canonical_name": "Toulouse FC",
+   "country": "FRA"
+  },
+  "te1928": {
+   "club_id": "trabzonspor",
+   "canonical_name": "Trabzonspor",
+   "country": "TUR"
+  },
+  "te1929": {
+   "club_id": "tranmere-rovers",
+   "canonical_name": "Tranmere Rovers",
+   "country": "ENG"
+  },
+  "te1937": {
+   "club_id": "tromso-il",
+   "canonical_name": "Tromsø IL",
+   "country": "NOR"
+  },
+  "te19679": {
+   "club_id": "crawley-town",
+   "canonical_name": "Crawley Town",
+   "country": "ENG"
+  },
+  "te199": {
+   "club_id": "barnet-fc",
+   "canonical_name": "Barnet FC",
+   "country": "ENG"
+  },
+  "te1997": {
+   "club_id": "union-saint-gilloise",
+   "canonical_name": "Union Saint-Gilloise",
+   "country": "BEL"
+  },
+  "te200": {
+   "club_id": "barnsley-fc",
+   "canonical_name": "Barnsley FC",
+   "country": "ENG"
+  },
+  "te2012": {
+   "club_id": "urawa-red-diamonds",
+   "canonical_name": "Urawa Red Diamonds",
+   "country": "JPN"
+  },
+  "te202": {
+   "club_id": "barrow-afc",
+   "canonical_name": "Barrow AFC",
+   "country": "ENG"
+  },
+  "te2076": {
+   "club_id": "vfb-stuttgart",
+   "canonical_name": "VfB Stuttgart",
+   "country": "GER"
+  },
+  "te2086": {
+   "club_id": "vfl-wolfsburg",
+   "canonical_name": "VfL Wolfsburg",
+   "country": "GER"
+  },
+  "te2099": {
+   "club_id": "viktoria-plzen",
+   "canonical_name": "Viktoria Plzeň",
+   "country": "CZE"
+  },
+  "te2108": {
+   "club_id": "vitesse",
+   "canonical_name": "Vitesse",
+   "country": "NED"
+  },
+  "te2127": {
+   "club_id": "walsall-fc",
+   "canonical_name": "Walsall FC",
+   "country": "ENG"
+  },
+  "te2134": {
+   "club_id": "werder-bremen",
+   "canonical_name": "Werder Bremen",
+   "country": "GER"
+  },
+  "te2147": {
+   "club_id": "wisla-krakow",
+   "canonical_name": "Wisła Kraków",
+   "country": "POL"
+  },
+  "te2154": {
+   "club_id": "wrexham-afc",
+   "canonical_name": "Wrexham AFC",
+   "country": "WAL"
+  },
+  "te2161": {
+   "club_id": "wycombe-wanderers",
+   "canonical_name": "Wycombe Wanderers",
+   "country": "ENG"
+  },
+  "te2165": {
+   "club_id": "yeovil-town",
+   "canonical_name": "Yeovil Town",
+   "country": "ENG"
+  },
+  "te2179": {
+   "club_id": "zenit-st-petersburg",
+   "canonical_name": "Zenit St. Petersburg",
+   "country": "RUS"
+  },
+  "te2185": {
+   "club_id": "zorya-lugansk",
+   "canonical_name": "Zorya Lugansk",
+   "country": "UKR"
+  },
+  "te24": {
+   "club_id": "1899-hoffenheim",
+   "canonical_name": "1899 Hoffenheim",
+   "country": "GER"
+  },
+  "te249": {
+   "club_id": "bologna-fc",
+   "canonical_name": "Bologna FC",
+   "country": "ITA"
+  },
+  "te253": {
+   "club_id": "bor-monchengladbach",
+   "canonical_name": "Bor. Mönchengladbach",
+   "country": "GER"
+  },
+  "te26": {
+   "club_id": "aalborg-bk",
+   "canonical_name": "Aalborg BK",
+   "country": "DEN"
+  },
+  "te277": {
+   "club_id": "bristol-city",
+   "canonical_name": "Bristol City",
+   "country": "ENG"
+  },
+  "te278": {
+   "club_id": "bristol-rovers",
+   "canonical_name": "Bristol Rovers",
+   "country": "ENG"
+  },
+  "te283": {
+   "club_id": "bsc-young-boys",
+   "canonical_name": "BSC Young Boys",
+   "country": "SUI"
+  },
+  "te28951": {
+   "club_id": "fk-astana",
+   "canonical_name": "FK Astana",
+   "country": "KAZ"
+  },
+  "te29009": {
+   "club_id": "wolfsberger-ac",
+   "canonical_name": "Wolfsberger AC",
+   "country": "AUT"
+  },
+  "te291": {
+   "club_id": "bursaspor",
+   "canonical_name": "Bursaspor",
+   "country": "TUR"
+  },
+  "te292": {
+   "club_id": "burton-albion",
+   "canonical_name": "Burton Albion",
+   "country": "ENG"
+  },
+  "te295": {
+   "club_id": "istanbul-basaksehir",
+   "canonical_name": "İstanbul Başakşehir",
+   "country": "TUR"
+  },
+  "te29508": {
+   "club_id": "fk-krasnodar",
+   "canonical_name": "FK Krasnodar",
+   "country": "RUS"
+  },
+  "te29680": {
+   "club_id": "rb-leipzig",
+   "canonical_name": "RB Leipzig",
+   "country": "GER"
+  },
+  "te314": {
+   "club_id": "cambridge-united",
+   "canonical_name": "Cambridge United",
+   "country": "ENG"
+  },
+  "te318": {
+   "club_id": "carlisle-united",
+   "canonical_name": "Carlisle United",
+   "country": "ENG"
+  },
+  "te363": {
+   "club_id": "cf-monterrey",
+   "canonical_name": "CF Monterrey",
+   "country": "MEX"
+  },
+  "te367": {
+   "club_id": "cfr-cluj",
+   "canonical_name": "CFR Cluj",
+   "country": "ROU"
+  },
+  "te374": {
+   "club_id": "cheltenham-town",
+   "canonical_name": "Cheltenham Town",
+   "country": "ENG"
+  },
+  "te380": {
+   "club_id": "chesterfield-fc",
+   "canonical_name": "Chesterfield FC",
+   "country": "ENG"
+  },
+  "te403": {
+   "club_id": "colchester-united",
+   "canonical_name": "Colchester United",
+   "country": "ENG"
+  },
+  "te422": {
+   "club_id": "crewe-alexandra",
+   "canonical_name": "Crewe Alexandra",
+   "country": "ENG"
+  },
+  "te440": {
+   "club_id": "cska-sofia",
+   "canonical_name": "CSKA Sofia",
+   "country": "BUL"
+  },
+  "te456": {
+   "club_id": "debreceni-vsc",
+   "canonical_name": "Debreceni VSC",
+   "country": "HUN"
+  },
+  "te469": {
+   "club_id": "deportivo-la-coruna",
+   "canonical_name": "Deportivo La Coruña",
+   "country": "ESP"
+  },
+  "te47": {
+   "club_id": "accrington-stanley",
+   "canonical_name": "Accrington Stanley",
+   "country": "ENG"
+  },
+  "te48": {
+   "club_id": "acf-fiorentina",
+   "canonical_name": "ACF Fiorentina",
+   "country": "ITA"
+  },
+  "te485": {
+   "club_id": "fc-dinamo-bucuresti",
+   "canonical_name": "FC Dinamo Bucureşti",
+   "country": "ROU"
+  },
+  "te493": {
+   "club_id": "djurgardens-if",
+   "canonical_name": "Djurgårdens IF",
+   "country": "SWE"
+  },
+  "te495": {
+   "club_id": "dnipro-dnipropetrovsk",
+   "canonical_name": "Dnipro Dnipropetrovsk",
+   "country": "UKR"
+  },
+  "te5": {
+   "club_id": "1-fc-heidenheim-1846",
+   "canonical_name": "1. FC Heidenheim 1846",
+   "country": "GER"
+  },
+  "te579": {
+   "club_id": "exeter-city",
+   "canonical_name": "Exeter City",
+   "country": "ENG"
+  },
+  "te588": {
+   "club_id": "fbk-kaunas",
+   "canonical_name": "FBK Kaunas",
+   "country": "LTU"
+  },
+  "te594": {
+   "club_id": "fc-augsburg",
+   "canonical_name": "FC Augsburg",
+   "country": "GER"
+  },
+  "te622": {
+   "club_id": "fehervar-fc",
+   "canonical_name": "Fehérvár FC",
+   "country": "HUN"
+  },
+  "te651": {
+   "club_id": "fc-copenhagen",
+   "canonical_name": "FC Copenhagen",
+   "country": "DEN"
+  },
+  "te674": {
+   "club_id": "fc-midtjylland",
+   "canonical_name": "FC Midtjylland",
+   "country": "DEN"
+  },
+  "te678": {
+   "club_id": "fc-nordsjaelland",
+   "canonical_name": "FC Nordsjælland",
+   "country": "DEN"
+  },
+  "te699": {
+   "club_id": "fc-sion",
+   "canonical_name": "FC Sion",
+   "country": "SUI"
+  },
+  "te710": {
+   "club_id": "fc-unirea",
+   "canonical_name": "FC Unirea",
+   "country": "ROU"
+  },
+  "te711": {
+   "club_id": "fc-utrecht",
+   "canonical_name": "FC Utrecht",
+   "country": "NED"
+  },
+  "te736": {
+   "club_id": "feyenoord",
+   "canonical_name": "Feyenoord",
+   "country": "NED"
+  },
+  "te759": {
+   "club_id": "fk-gomel",
+   "canonical_name": "FK Gomel",
+   "country": "BLR"
+  },
+  "te791": {
+   "club_id": "fk-rostov",
+   "canonical_name": "FK Rostov",
+   "country": "RUS"
+  },
+  "te816": {
+   "club_id": "flamengo-rj",
+   "canonical_name": "Flamengo RJ",
+   "country": "BRA"
+  },
+  "te820": {
+   "club_id": "fluminense-rj",
+   "canonical_name": "Fluminense RJ",
+   "country": "BRA"
+  },
+  "te85": {
+   "club_id": "aldershot-town",
+   "canonical_name": "Aldershot Town",
+   "country": "ENG"
+  },
+  "te855": {
+   "club_id": "gamba-osaka",
+   "canonical_name": "Gamba Osaka",
+   "country": "JPN"
+  },
+  "te880": {
+   "club_id": "getafe-cf",
+   "canonical_name": "Getafe CF",
+   "country": "ESP"
+  },
+  "te885": {
+   "club_id": "gillingham-fc",
+   "canonical_name": "Gillingham FC",
+   "country": "ENG"
+  },
+  "te888": {
+   "club_id": "girondins-de-bordeaux",
+   "canonical_name": "Girondins de Bordeaux",
+   "country": "FRA"
+  },
+  "te893": {
+   "club_id": "rangers-fc",
+   "canonical_name": "Rangers FC",
+   "country": "SCO"
+  },
+  "te907": {
+   "club_id": "granada-cf",
+   "canonical_name": "Granada CF",
+   "country": "ESP"
+  },
+  "te911": {
+   "club_id": "grazer-ak",
+   "canonical_name": "Grazer AK",
+   "country": "AUT"
+  },
+  "te920": {
+   "club_id": "grimsby-town",
+   "canonical_name": "Grimsby Town",
+   "country": "ENG"
+  },
+  "te922": {
+   "club_id": "groclin-dyskobolia",
+   "canonical_name": "Groclin Dyskobolia",
+   "country": "POL"
+  },
+  "te956": {
+   "club_id": "hapoel-tel-aviv",
+   "canonical_name": "Hapoel Tel Aviv",
+   "country": "ISR"
+  },
+  "te962": {
+   "club_id": "havant-waterlooville",
+   "canonical_name": "Havant & Waterlooville",
+   "country": "ENG"
+  },
+  "te965": {
+   "club_id": "heart-of-midlothian",
+   "canonical_name": "Heart of Midlothian",
+   "country": "SCO"
+  },
+  "te127": {
+   "club_id": "arsenal",
+   "canonical_name": null,
+   "country": null
   }
  }
 }

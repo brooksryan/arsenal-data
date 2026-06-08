@@ -21,7 +21,18 @@
     "uefa-europa-league": {
       "european": true,
       "single_leg_rounds": ["Final"],
-      "notes": "Knockouts two-legged except the final."
+      "notes": "Knockouts two-legged except the final. WFN retro-labels pre-2009 UEFA Cup seasons under this competition (co132) — anachronism annotated at build, historian-reviewed."
+    },
+    "uefa-conference-league": {
+      "european": true,
+      "single_leg_rounds": ["Final"],
+      "notes": "Knockouts two-legged except the final; qualifying rounds (co6495) two-legged."
+    },
+    "uefa-super-cup": {
+      "notes": "Single match; ET then pens where drawn (2013 Bayern-Chelsea went to ET) — NOT straight-to-pens."
+    },
+    "fifa-club-world-cup": {
+      "notes": "Single-match knockout rounds; ET+pens format. 2025 expanded edition included per R3."
     }
   }
 }
