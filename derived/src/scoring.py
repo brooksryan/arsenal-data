@@ -26,9 +26,16 @@ def score_match(row):
       - effective score = AET layer when present, else FT layer.
         ft_* may be NULL on ET matches (root keeps the 90' gap when the
         source states only the 120' score) — the aet layer suffices.
-      - pens present → the match is a draw by construction; decided_by='shootout'.
-        pens may exist WITHOUT aet (Community Shield: straight to pens at 90');
-        extra time is never inferred from pens-presence.
+      - pens present AND the match score LEVEL → the shootout decided the
+        MATCH: a draw, decided_by='shootout'. pens may exist WITHOUT aet
+        (Community Shield: straight to pens at 90'); extra time is never
+        inferred from pens-presence.
+      - pens present but the match score DECISIVE (Roma 2009 / Porto 2024
+        leg-2 shape: the leg ended 1-0, the shootout decided the level
+        AGGREGATE) → the match scores W/L off its own layers; decided_by
+        stays full_time/extra_time. Tie progression never enters the score
+        (R4); the tie shootout stays visible via shootout_winner_club_id
+        riding along on the scored row.
       - result_type='awarded' → decided_by='awarded' (scores as the awarded result)
     """
     if row["result_type"] == "abandoned":
@@ -46,8 +53,9 @@ def score_match(row):
         # provide is a dispute for data-curator, never an inference here.
         return None
 
-    if row["pens_home"] is not None and row["pens_away"] is not None:
-        decided_by = "shootout"
+    if row["pens_home"] is not None and row["pens_away"] is not None and hs == aw:
+        decided_by = "shootout"  # level match -> the shootout decided IT;
+        # decisive match + pens = tie-level shootout, label untouched
     if row["result_type"] == "awarded":
         decided_by = "awarded"
 

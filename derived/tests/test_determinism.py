@@ -9,7 +9,11 @@ import pandas as pd
 
 from derived.src import build
 
-TABLES = ["drv_club_match_scored", "drv_performance_running"]
+TABLES = [
+    "drv_club_match_scored",
+    "drv_performance_running",
+    "drv_performance_league_trailing",
+]
 
 
 def _dump(conn, table):

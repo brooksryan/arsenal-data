@@ -1,0 +1,395 @@
+{
+  "_meta": {
+    "purpose": "Golden-case fixtures for transfer-side derivation semantics (R9 Transfer Season, R11 spell-scoping, ADR-0002 event grain) \u2014 ARS-005/ARS-008 prep. TEST FIXTURES in the derived layer's test area; NOT root data, no provenance rows. Expected values HAND-COMPUTED from the ruling text, never by the code under test. Fee figures are widely-reported approximations adequate for semantics tests; root collection will source exact figures under the dispute-precedence order.",
+    "author": "analyst",
+    "date": "2026-06-07",
+    "rulings": [
+      "R5",
+      "R6",
+      "R7",
+      "R9",
+      "R11",
+      "ADR-0002"
+    ],
+    "schema_confirmations": [
+      "per-fee currency pairs: guaranteed/package/loan_fee_currency (R8, dual-reported layers can differ)",
+      "fee_status CHECK enforces sourced-0: free/academy rows carry no nonzero guaranteed_fee",
+      "source_season_label = as-sourced cross-check only; banned as assign_transfer_season input",
+      "loan_fee excluded from lineup cost (R11); chart-4 net-spend treatment OPEN with team-lead, carried visibly",
+      "tpo/payee/accounting_valuation/fee_source_id/fee_source_detail not consumed in fee arithmetic"
+    ]
+  },
+  "transfer_season_cases": [
+    {
+      "agreement_date": "2025-06-20",
+      "expected": "2025-26",
+      "why": "R9's named example class: June 2025 CWC-window signing (Wirtz->Liverpool) funds the FOLLOWING season \u2014 the one month where containment and funding disagree"
+    },
+    {
+      "agreement_date": "2023-01-31",
+      "expected": "2022-23",
+      "why": "winter deadline day (Enzo Fernandez->Chelsea) funds the season under way"
+    },
+    {
+      "agreement_date": "2016-03-03",
+      "expected": "2015-16",
+      "why": "out-of-window date falls to the containing July 1-June 30 season (synthetic date, rule boundary test)"
+    },
+    {
+      "agreement_date": "2025-07-01",
+      "expected": "2025-26",
+      "why": "season opening day, containing season"
+    },
+    {
+      "agreement_date": "2025-05-31",
+      "expected": "2024-25",
+      "why": "late-May date contains AND funds the running season"
+    },
+    {
+      "agreement_date": "2017-08-31",
+      "expected": "2017-18",
+      "why": "summer deadline day, containing = funding"
+    },
+    {
+      "agreement_date": "2012-08-15",
+      "expected": "2012-13",
+      "why": "mid-August summer signing"
+    },
+    {
+      "agreement_date": "2018-06-01",
+      "expected": "2018-19",
+      "why": "June 1 boundary: first day that rolls forward"
+    },
+    {
+      "agreement_date": null,
+      "expected": null,
+      "why": "date-less event has NO Transfer Season (gaps stay gaps); source_season_label never substitutes"
+    }
+  ],
+  "events": [
+    {
+      "transfer_id": "T01",
+      "player_id": "van-persie",
+      "from_club_id": "arsenal",
+      "to_club_id": "manchester-united",
+      "agreement_date": "2012-08-15",
+      "transfer_type": "permanent",
+      "guaranteed_fee": 24.0,
+      "package_fee": 24.0,
+      "fee_status": "disclosed",
+      "linked_transfer_id": null,
+      "notes": "ARS-005 named golden case: intra-cohort deal = ONE event row consumed by both clubs' directional views.",
+      "guaranteed_fee_currency": "GBP",
+      "package_fee_currency": "GBP",
+      "loan_fee": null,
+      "loan_fee_currency": null,
+      "source_season_label": null
+    },
+    {
+      "transfer_id": "T02",
+      "player_id": "lukaku",
+      "from_club_id": "anderlecht",
+      "to_club_id": "chelsea",
+      "agreement_date": "2011-08-12",
+      "transfer_type": "permanent",
+      "guaranteed_fee": 17.0,
+      "package_fee": 17.0,
+      "fee_status": "disclosed",
+      "linked_transfer_id": null,
+      "notes": "Spell A into Chelsea.",
+      "guaranteed_fee_currency": "GBP",
+      "package_fee_currency": "GBP",
+      "loan_fee": null,
+      "loan_fee_currency": null,
+      "source_season_label": null
+    },
+    {
+      "transfer_id": "T03",
+      "player_id": "lukaku",
+      "from_club_id": "chelsea",
+      "to_club_id": "everton",
+      "agreement_date": "2014-07-30",
+      "transfer_type": "permanent",
+      "guaranteed_fee": 28.0,
+      "package_fee": 28.0,
+      "fee_status": "disclosed",
+      "linked_transfer_id": null,
+      "notes": "Out-event: ends spell A; Chelsea-side this is fee_received only.",
+      "guaranteed_fee_currency": "GBP",
+      "package_fee_currency": "GBP",
+      "loan_fee": null,
+      "loan_fee_currency": null,
+      "source_season_label": null
+    },
+    {
+      "transfer_id": "T04",
+      "player_id": "lukaku",
+      "from_club_id": "inter-milan",
+      "to_club_id": "chelsea",
+      "agreement_date": "2021-08-12",
+      "transfer_type": "permanent",
+      "guaranteed_fee": 97.5,
+      "package_fee": 97.5,
+      "fee_status": "disclosed",
+      "linked_transfer_id": null,
+      "notes": "RE-SIGNING (spell B): the PRD's re-signed golden case \u2014 XI cost uses the NEWEST spell's fee.",
+      "guaranteed_fee_currency": "GBP",
+      "package_fee_currency": "GBP",
+      "loan_fee": null,
+      "loan_fee_currency": null,
+      "source_season_label": null
+    },
+    {
+      "transfer_id": "T05",
+      "player_id": "mbappe",
+      "from_club_id": "monaco",
+      "to_club_id": "paris-saint-germain",
+      "agreement_date": "2017-08-31",
+      "transfer_type": "loan-with-obligation",
+      "guaranteed_fee": null,
+      "package_fee": null,
+      "fee_status": "not_stated",
+      "linked_transfer_id": "T06",
+      "notes": "Mbappe structure leg 1 (R7): loan 2017-18 \u2014 flagged loanee, contributes 0 to lineup cost while it governs.",
+      "guaranteed_fee_currency": null,
+      "package_fee_currency": null,
+      "loan_fee": null,
+      "loan_fee_currency": null,
+      "source_season_label": null
+    },
+    {
+      "transfer_id": "T06",
+      "player_id": "mbappe",
+      "from_club_id": "monaco",
+      "to_club_id": "paris-saint-germain",
+      "agreement_date": "2018-07-01",
+      "transfer_type": "permanent",
+      "guaranteed_fee": 145.0,
+      "package_fee": 180.0,
+      "fee_status": "disclosed",
+      "linked_transfer_id": "T05",
+      "notes": "Mbappe structure leg 2: permanent fee dated at CONVERSION -> Transfer Season 2018-19 (R7); guaranteed-vs-package defaults to guaranteed (R6).",
+      "guaranteed_fee_currency": "EUR",
+      "package_fee_currency": "EUR",
+      "loan_fee": null,
+      "loan_fee_currency": null,
+      "source_season_label": null
+    },
+    {
+      "transfer_id": "T07",
+      "player_id": "saka",
+      "from_club_id": "arsenal",
+      "to_club_id": "arsenal",
+      "agreement_date": "2018-07-01",
+      "transfer_type": "academy-promotion",
+      "guaranteed_fee": null,
+      "package_fee": null,
+      "fee_status": "academy",
+      "linked_transfer_id": null,
+      "notes": "Academy graduate: a SOURCED 0, not a gap. Ratified DDL convention: from = to club for academy promotions (the type carries the meaning); directional views must not read this as a receipt.",
+      "guaranteed_fee_currency": null,
+      "package_fee_currency": null,
+      "loan_fee": null,
+      "loan_fee_currency": null,
+      "source_season_label": null
+    },
+    {
+      "transfer_id": "T08",
+      "player_id": "willian",
+      "from_club_id": "chelsea",
+      "to_club_id": "arsenal",
+      "agreement_date": "2020-08-14",
+      "transfer_type": "end-of-contract",
+      "guaranteed_fee": null,
+      "package_fee": null,
+      "fee_status": "free",
+      "linked_transfer_id": null,
+      "notes": "Free transfer: a sourced 0; prior clubs' fees irrelevant by definition.",
+      "guaranteed_fee_currency": null,
+      "package_fee_currency": null,
+      "loan_fee": null,
+      "loan_fee_currency": null,
+      "source_season_label": null
+    },
+    {
+      "transfer_id": "T09",
+      "player_id": "martinelli",
+      "from_club_id": "ituano",
+      "to_club_id": "arsenal",
+      "agreement_date": "2019-07-02",
+      "transfer_type": "permanent",
+      "guaranteed_fee": null,
+      "package_fee": null,
+      "fee_status": "undisclosed",
+      "linked_transfer_id": null,
+      "notes": "Undisclosed fee -> null; any total containing it is a stated LOWER BOUND with coverage flag.",
+      "guaranteed_fee_currency": null,
+      "package_fee_currency": null,
+      "loan_fee": null,
+      "loan_fee_currency": null,
+      "source_season_label": null
+    },
+    {
+      "transfer_id": "T10",
+      "player_id": "suker",
+      "from_club_id": "real-madrid",
+      "to_club_id": "arsenal",
+      "agreement_date": null,
+      "transfer_type": "permanent",
+      "guaranteed_fee": 3.5,
+      "package_fee": null,
+      "guaranteed_fee_currency": "GBP",
+      "package_fee_currency": null,
+      "loan_fee": null,
+      "loan_fee_currency": null,
+      "source_season_label": "1999-00",
+      "linked_transfer_id": null,
+      "notes": "DATE-LESS event class: source gives only a season label. source_season_label carries identity, NEVER feeds assign_transfer_season (Transfer Season = null until the date is researched); unusable for spell ordering -> undated_events coverage gap.",
+      "fee_status": "disclosed"
+    }
+  ],
+  "expected_spell_fees": [
+    {
+      "case": "re-signing uses spell A fee before spell B",
+      "player_id": "lukaku",
+      "club_id": "chelsea",
+      "on_date": "2013-05-01",
+      "fee": 17.0,
+      "fee_status": "disclosed",
+      "is_loan": false,
+      "source_event_id": "T02"
+    },
+    {
+      "case": "re-signing uses NEWEST spell fee after re-entry",
+      "player_id": "lukaku",
+      "club_id": "chelsea",
+      "on_date": "2021-09-01",
+      "fee": 97.5,
+      "fee_status": "disclosed",
+      "is_loan": false,
+      "source_event_id": "T04"
+    },
+    {
+      "case": "out-event does not alter the player's into-club fee history",
+      "player_id": "lukaku",
+      "club_id": "chelsea",
+      "on_date": "2015-05-01",
+      "fee": 17.0,
+      "fee_status": "disclosed",
+      "is_loan": false,
+      "source_event_id": "T02"
+    },
+    {
+      "case": "loan-with-obligation governs as flagged 0 before conversion",
+      "player_id": "mbappe",
+      "club_id": "paris-saint-germain",
+      "on_date": "2018-03-01",
+      "fee": 0.0,
+      "is_loan": true,
+      "source_event_id": "T05"
+    },
+    {
+      "case": "conversion date flips loanee to permanent guaranteed fee",
+      "player_id": "mbappe",
+      "club_id": "paris-saint-germain",
+      "on_date": "2018-09-01",
+      "fee": 145.0,
+      "fee_status": "disclosed",
+      "is_loan": false,
+      "source_event_id": "T06"
+    },
+    {
+      "case": "academy graduate is a sourced 0",
+      "player_id": "saka",
+      "club_id": "arsenal",
+      "on_date": "2021-01-01",
+      "fee": 0.0,
+      "fee_status": "academy",
+      "is_loan": false,
+      "source_event_id": "T07"
+    },
+    {
+      "case": "free transfer is a sourced 0",
+      "player_id": "willian",
+      "club_id": "arsenal",
+      "on_date": "2020-09-12",
+      "fee": 0.0,
+      "fee_status": "free",
+      "is_loan": false,
+      "source_event_id": "T08"
+    },
+    {
+      "case": "undisclosed fee is null (lower bound), never 0",
+      "player_id": "martinelli",
+      "club_id": "arsenal",
+      "on_date": "2019-09-01",
+      "fee": null,
+      "fee_status": "undisclosed",
+      "is_loan": false,
+      "source_event_id": "T09"
+    },
+    {
+      "case": "no event into club on date = coverage gap, not zero",
+      "player_id": "van-persie",
+      "club_id": "arsenal",
+      "on_date": "2006-08-19",
+      "fee": null,
+      "fee_status": "no_event",
+      "is_loan": false,
+      "source_event_id": null
+    },
+    {
+      "case": "date-less event surfaces as undated_events gap, never ordered by label",
+      "player_id": "suker",
+      "club_id": "arsenal",
+      "on_date": "1999-11-01",
+      "fee": null,
+      "fee_status": "undated_events",
+      "is_loan": false,
+      "source_event_id": null
+    }
+  ],
+  "expected_directional": {
+    "club_id_a": "manchester-united",
+    "club_id_b": "arsenal",
+    "event_id": "T01",
+    "a_paid_ids": [
+      "T01"
+    ],
+    "a_received_ids": [],
+    "b_paid_ids": [
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "b_received_ids": [
+      "T01"
+    ],
+    "why": "ARS-005 acceptance: van Persie 2012 is one event row; MUN sees it in Fee Paid, ARS in Fee Received \u2014 no double entry to drift. T10 (date-less Suker event) still appears in Arsenal's paid view: directional membership needs only to_club_id, not a date."
+  },
+  "transfer_table_club": "arsenal",
+  "expected_player_spell_fee": {
+    "club_id": "arsenal",
+    "row_count": 4,
+    "excluded_out_event_ids": ["T01"],
+    "why_excluded": "T01 van Persie is OUT of arsenal (from=arsenal); a spell-start requires to==arsenal",
+    "rows": [
+      {"spell_transfer_id": "T07", "player_id": "saka", "transfer_season": "2018-19", "transfer_type": "academy-promotion", "fee_status": "academy", "guaranteed_fee": null, "guaranteed_fee_value": 0.0, "why": "academy spell-start (from=to=arsenal but to==arsenal so it IS a spell): sourced 0"},
+      {"spell_transfer_id": "T09", "player_id": "martinelli", "transfer_season": "2019-20", "transfer_type": "permanent", "fee_status": "undisclosed", "guaranteed_fee": null, "guaranteed_fee_value": null, "why": "undisclosed permanent: fee_value NULL (lower bound), never 0"},
+      {"spell_transfer_id": "T08", "player_id": "willian", "transfer_season": "2020-21", "transfer_type": "end-of-contract", "fee_status": "free", "guaranteed_fee": null, "guaranteed_fee_value": 0.0, "why": "free EOC arrival: a permanent-type spell-start, sourced 0"},
+      {"spell_transfer_id": "T10", "player_id": "suker", "transfer_season": null, "transfer_type": "permanent", "fee_status": "disclosed", "guaranteed_fee": 3.5, "guaranteed_fee_value": 3.5, "why": "DATE-LESS disclosed spell: transfer_season NULL (gaps stay gaps), fee_value still 3.5; carried here but EXCLUDED from drv_club_season_transfers"}
+    ]
+  },
+  "expected_club_season_transfers": {
+    "club_id": "arsenal",
+    "row_count": 4,
+    "date_less_excluded": {"spell_transfer_id": "T10", "guaranteed_fee": 3.5, "why": "date-less -> no Transfer Season -> not in any season row; sum of fee_paid_guaranteed across all seasons stays 0.0"},
+    "rows": [
+      {"transfer_season": "2012-13", "arrivals_count": 0, "departures_count": 1, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 24.0, "net_spend_guaranteed": -24.0, "currency": "GBP", "fee_paid_is_lower_bound": false, "fee_received_is_lower_bound": false, "arrivals_undisclosed_count": 0, "departures_undisclosed_count": 0, "why": "van Persie sale (T01): received 24.0 GBP, net -24.0; academy self-move T07 is NOT a receipt"},
+      {"transfer_season": "2018-19", "arrivals_count": 1, "departures_count": 0, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 0.0, "net_spend_guaranteed": 0.0, "currency": null, "fee_paid_is_lower_bound": false, "fee_received_is_lower_bound": false, "arrivals_undisclosed_count": 0, "departures_undisclosed_count": 0, "why": "Saka academy arrival: sourced 0, no currency"},
+      {"transfer_season": "2019-20", "arrivals_count": 1, "departures_count": 0, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 0.0, "net_spend_guaranteed": 0.0, "currency": null, "fee_paid_is_lower_bound": true, "fee_received_is_lower_bound": false, "arrivals_undisclosed_count": 1, "departures_undisclosed_count": 0, "why": "Martinelli undisclosed permanent: fee not summed, season flagged a lower bound"},
+      {"transfer_season": "2020-21", "arrivals_count": 1, "departures_count": 0, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 0.0, "net_spend_guaranteed": 0.0, "currency": null, "fee_paid_is_lower_bound": false, "fee_received_is_lower_bound": false, "arrivals_undisclosed_count": 0, "departures_undisclosed_count": 0, "why": "Willian free arrival: sourced 0"}
+    ]
+  }
+}

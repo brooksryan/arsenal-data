@@ -128,6 +128,17 @@ def test_root_fixture_db_is_never_written(root_conn, golden):
     assert after_rows == before_rows
 
 
+def test_cohort_slug_drift_fails_loudly(root_conn, golden):
+    """Zero-row guard: a cohort slug that resolves to NO root matches raises,
+    rather than silently publishing a short series (the placeholder-slug catch,
+    e.g. 'barcelona' vs root's 'fc-barcelona'). The check is at the matches
+    level, so this is slug drift, not an R2 pre-start exclusion."""
+    derived_conn = sqlite3.connect(":memory:")
+    drifted = golden["cohort_club_ids"] + ["fc-barcelona-typo"]
+    with pytest.raises(ValueError, match="ZERO root matches"):
+        build.build_all(root_conn, derived_conn, drifted)
+
+
 def test_derived_tables_land_in_derived_db_only(root_conn, golden):
     derived_conn, _ = _build(root_conn, golden)
     names = {

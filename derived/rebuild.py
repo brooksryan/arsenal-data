@@ -22,7 +22,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from derived.src import build, cohort, scoring  # noqa: E402
+from derived.src import build, cohort, scoring, transfers  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = REPO / "data" / "root.sqlite"
@@ -46,6 +46,29 @@ def _meta_rows(scope_name):
                 "adjustment": scoring.ADJUSTMENT_NAME,
                 "scope": scope_name,
             },
+            {
+                "table_name": "drv_performance_league_trailing",
+                "grain": (
+                    "one row = cohort club x LEAGUE match in league-only "
+                    "sequence from 2006-07"
+                ),
+                "adjustment": build.LEAGUE_TRAILING_ADJUSTMENT,
+                "scope": scope_name,
+            },
+            # Transfer tables are Arsenal-scoped (ARS-005, B005) regardless of the
+            # match-side cohort scope — their scope label is fixed.
+            {
+                "table_name": "drv_player_spell_fee",
+                "grain": "one row = permanent spell-start Transfer Event into the club",
+                "adjustment": transfers.SPELL_FEE_ADJUSTMENT,
+                "scope": build.TRANSFER_CLUB,
+            },
+            {
+                "table_name": "drv_club_season_transfers",
+                "grain": "one row = club x Transfer Season (RAW directional summary)",
+                "adjustment": transfers.CLUB_SEASON_ADJUSTMENT,
+                "scope": build.TRANSFER_CLUB,
+            },
         ]
     )
 
@@ -56,16 +79,21 @@ def rebuild(root_path, derived_path, scope_name, check=False):
 
     derived_conn = sqlite3.connect(derived_path)
     tables = build.build_all(root_conn, derived_conn, cohort_ids)
+    transfer_tables = build.build_transfer_tables(root_conn, derived_conn)
+    all_tables = {**tables, **transfer_tables}
     build._write_table(derived_conn, "drv_meta", _meta_rows(scope_name))
 
     print(f"scope={scope_name} root={root_path} -> derived={derived_path}")
     for name, df in tables.items():
         print(f"  {name}: {len(df)} rows, {df['club_id'].nunique()} clubs")
+    for name, df in transfer_tables.items():
+        print(f"  {name}: {len(df)} rows ({build.TRANSFER_CLUB})")
 
     if check:
         check_conn = sqlite3.connect(":memory:")
-        tables2 = build.build_all(root_conn, check_conn, cohort_ids)
-        for name in tables:
+        build.build_all(root_conn, check_conn, cohort_ids)
+        build.build_transfer_tables(root_conn, check_conn)
+        for name in all_tables:
             written = pd.read_sql(f"SELECT * FROM {name}", derived_conn)
             recomputed = pd.read_sql(f"SELECT * FROM {name}", check_conn)
             pd.testing.assert_frame_equal(written, recomputed)
@@ -73,7 +101,7 @@ def rebuild(root_path, derived_path, scope_name, check=False):
 
     derived_conn.close()
     root_conn.close()
-    return tables
+    return all_tables
 
 
 if __name__ == "__main__":
