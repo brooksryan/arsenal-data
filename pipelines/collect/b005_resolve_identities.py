@@ -31,7 +31,7 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lib.common import RAW_DIR, ROOT_DB, connect
+from lib.common import CONFIG_DIR, RAW_DIR, ROOT_DB, connect
 
 SPIKES = Path(__file__).resolve().parents[2] / ".excn/tmp/spikes"
 ENUM = RAW_DIR / "B004-ars-enumeration-wiki" / "enumeration.json"
@@ -145,9 +145,74 @@ def main() -> None:
         if not v["fee_bearing"] and v["status"] in ("ambiguous", "absent"):
             report.append(f"- {k} ({v['status']}, earliest {v['earliest_year']})")
     (OUT_DIR / "resolution_report.md").write_text("\n".join(report))
+
+    # ---- D-019 LOUD identity-drop guard (root-cause fix) ----
+    # The analog of the wiki silent-drop guard, ONE STAGE EARLIER: a
+    # wiki-enumerated movement whose player fails identity resolution must be
+    # surfaced LOUDLY and — for fee-bearing in-window signings — HARD-GATE,
+    # never silently excluded from the fetch/stage population. This is the
+    # class that dropped Gabriel Magalhães + 11 other paid arrivals (D-019):
+    # CC0-gated resolution returns 'absent', the player is never fetched, and
+    # the staging step never sees the movement at all. Before ARS-008 reuses
+    # this path cohort-wide, the drop must be impossible to miss.
+    WINDOW_LO, WINDOW_HI = "2003-07-01", "2026-06-01"
+    disp_status = {}
+    for wn, v in resolution.items():
+        for nm in v.get("wiki_names", [wn]):
+            disp_status[nm] = v["status"]
+
+    def _in_window(m) -> bool:
+        d = m.get("transfer_date")
+        if d and len(d) >= 10:
+            return WINDOW_LO <= d[:10] <= WINDOW_HI
+        return True  # date-less enumerated movement: its season is in-window
+
+    ov_path = CONFIG_DIR / "b005_overrides.json"
+    _ov = json.loads(ov_path.read_text()) if ov_path.exists() else {}
+    waivers = set(_ov.get("identity_waivers", []))         # unresolvable (no wiki article)
+    oowe = set(_ov.get("out_of_window_excluded", []))      # resolvable but out-of-window (D-013)
+    dropped = []
+    for season, data in enum.items():
+        for direction in ("in", "out"):
+            for m in data[direction]:
+                if not _in_window(m):
+                    continue
+                if m["player"]["display"] in oowe:
+                    continue   # D-013: agreed in-window, player joins out-of-window — NOT a drop
+                if disp_status.get(m["player"]["display"]) in ("absent", "ambiguous"):
+                    dropped.append({
+                        "season": season, "direction": direction,
+                        "player_display": m["player"]["display"],
+                        "wiki_target": m["player"].get("target"),
+                        "movement_type": m.get("movement_type"),
+                        "fee_kind": m["fee"]["kind"], "fee_raw": m["fee"].get("raw"),
+                        "counterparty": (m.get("counterparty") or {}).get("display"),
+                        "transfer_date": m.get("transfer_date"),
+                        "status": disp_status.get(m["player"]["display"])})
+    (OUT_DIR / "unresolved_in_window.json").write_text(
+        json.dumps(dropped, indent=1, ensure_ascii=False))
+
+    fee_bearing = [d for d in dropped
+                   if d["fee_kind"] in ("amount", "undisclosed")
+                   and d["player_display"] not in waivers]
+
     print(f"distinct players: {len(resolution)}; counts: {counts}")
     print(f"fee-bearing unresolved: {len(fee_unresolved)}")
+    print(f"D-019 GUARD: {len(dropped)} in-window enumerated movements UNRESOLVED"
+          f" -> {OUT_DIR / 'unresolved_in_window.json'};"
+          f" {len(fee_bearing)} fee-bearing & unwaived", file=sys.stderr)
     print(f"report -> {OUT_DIR / 'resolution_report.md'}")
+    if fee_bearing:
+        lines = "\n".join(
+            f"  - [{d['season']}] {d['player_display']} -> {d['wiki_target']}"
+            f" ({d['fee_kind']}, {d['movement_type']})" for d in fee_bearing)
+        raise SystemExit(
+            f"FATAL (D-019 identity silent-drop guard): {len(fee_bearing)} fee-bearing"
+            f" in-window Arsenal Transfer Events failed identity resolution and would"
+            f" be SILENTLY DROPPED from the fetch/stage population. Resolve each via"
+            f" direct-TM (name+DOB, not CC0-gated) or add its player_display to"
+            f" b005_overrides 'identity_waivers' with a reason. Never drop silently."
+            f"\n{lines}")
 
 
 if __name__ == "__main__":
