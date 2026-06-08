@@ -31,6 +31,9 @@ from lib.common import (CONFIG_DIR, RAW_DIR, ROOT_DB, STAGING_DB,
 SOURCE_ID = "worldfootball-net"
 COMP_MAP = {
     "co91": ("eng-premier-league", None),
+    "co20": ("eng-championship", None),
+    "co108": ("eng-league-one", None),
+    "co1367": ("eng-promotion-playoffs", None),
     "co41": ("eng-fa-cup", None),
     "co61": ("eng-league-cup", None),
     "co39": ("eng-community-shield", None),
@@ -55,7 +58,19 @@ NEW_COMPETITIONS = {
                        "comp_type": "super-cup", "tier": None},
     "fifa-club-world-cup": {"name": "FIFA Club World Cup", "country": None,
                             "comp_type": "club-world-cup", "tier": None},
+    "eng-championship": {"name": "EFL Championship", "country": "ENG",
+                         "comp_type": "league", "tier": 2},
+    "eng-league-one": {"name": "EFL League One", "country": "ENG",
+                       "comp_type": "league", "tier": 3},
+    "eng-promotion-playoffs": {"name": "EFL Promotion Play-offs",
+                               "country": "ENG",
+                               "comp_type": "promotion-playoff", "tier": None},
 }
+# Seam check (historian B007 lesson): a club-season league count under the
+# published fixture total is the WFN page-boundary-gap symptom (Brighton-Utd
+# Round 32 lived in the seam between two season pages).
+LEAGUE_EXPECTED = {"eng-premier-league": 38, "eng-championship": 46,
+                   "eng-league-one": 46}
 UEFA_CUP_LAST_SEASON = "2008-09"
 FA_REPLAY_LAST_SEASON = "2023-24"
 
@@ -109,6 +124,19 @@ def main() -> None:
             fixtures.append(x)
     if problems:
         raise SystemExit(f"FATAL: unresolved parse problems: {problems[:5]}")
+
+    # ---- seam check: per-club league-season counts vs published totals ----
+    season_counts: dict = {}
+    for x in fixtures:
+        comp_id, _ = COMP_MAP[x["competition"]["wfn_co_id"]]
+        if comp_id in LEAGUE_EXPECTED and x["score_marker"] != "dnp":
+            k = (x["_page_club_id"], comp_id, x["competition"]["season"])
+            season_counts[k] = season_counts.get(k, 0) + 1
+    seam_suspects = [
+        f"{club} {comp} {season}: {n} rows vs expected"
+        f" {LEAGUE_EXPECTED[comp]} — page-seam gap suspected"
+        for (club, comp, season), n in sorted(season_counts.items())
+        if n != LEAGUE_EXPECTED[comp]]
 
     # ---- intra-cohort dedup + cross-validation by wfn ma-id ----
     by_ma: dict = {}
@@ -354,6 +382,10 @@ def main() -> None:
               f" friendlies-excluded={excl_friendlies} dnp-excluded={excl_dnp}",
               f"legs={n_legs} replays={n_replays} round-suffixed-ids={suffixed}",
               f"per page club: {dict(per_club)}", ""]
+    if seam_suspects:
+        report.append("## SEAM SUSPECTS (league counts vs published — "
+                      "historian + supplement candidates)")
+        report.extend(f"- {s}" for s in seam_suspects)
     if disputes:
         report.append("## DISPUTES (historian)")
         report.extend(f"- {d}" for d in disputes)
