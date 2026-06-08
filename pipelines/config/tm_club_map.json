@@ -1,0 +1,1500 @@
+{
+ "_comment": "TM verein id -> club entity for B005 transfer counterparties. null-canonical = reuse existing root entity. Youth/reserve sides are their own entities per the alignment ruling. Countries curated; historian sweeps at the gate.",
+ "clubs": {
+  "1010": {
+   "club_id": "watford",
+   "canonical_name": null,
+   "country": null
+  },
+  "1020": {
+   "club_id": "portsmouth",
+   "canonical_name": null,
+   "country": null
+  },
+  "1025": {
+   "club_id": "bologna-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "1028": {
+   "club_id": "millwall-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "1032": {
+   "club_id": "reading",
+   "canonical_name": null,
+   "country": null
+  },
+  "10331": {
+   "club_id": "fc-porto-b",
+   "canonical_name": "FC Porto B",
+   "country": "POR"
+  },
+  "1034": {
+   "club_id": "grimsby-town",
+   "canonical_name": null,
+   "country": null
+  },
+  "1035": {
+   "club_id": "sheffield-wednesday",
+   "canonical_name": null,
+   "country": null
+  },
+  "1039": {
+   "club_id": "queens-park-rangers",
+   "canonical_name": null,
+   "country": null
+  },
+  "1041": {
+   "club_id": "olympique-lyonnais",
+   "canonical_name": null,
+   "country": null
+  },
+  "1042": {
+   "club_id": "crewe-alexandra",
+   "canonical_name": null,
+   "country": null
+  },
+  "1045": {
+   "club_id": "notts-county",
+   "canonical_name": null,
+   "country": null
+  },
+  "1049": {
+   "club_id": "valencia-cf",
+   "canonical_name": null,
+   "country": null
+  },
+  "1050": {
+   "club_id": "villarreal-cf",
+   "canonical_name": null,
+   "country": null
+  },
+  "1060": {
+   "club_id": "colchester-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "1071": {
+   "club_id": "wigan-athletic",
+   "canonical_name": null,
+   "country": null
+  },
+  "107690": {
+   "club_id": "as-monaco-u17",
+   "canonical_name": "AS Monaco U17",
+   "country": "FRA"
+  },
+  "1078": {
+   "club_id": "oldham-athletic",
+   "canonical_name": null,
+   "country": null
+  },
+  "1082": {
+   "club_id": "lille-osc",
+   "canonical_name": null,
+   "country": null
+  },
+  "10824": {
+   "club_id": "rc-lens-u19",
+   "canonical_name": "RC Lens U19",
+   "country": "FRA"
+  },
+  "1088": {
+   "club_id": "rochdale-afc",
+   "canonical_name": null,
+   "country": null
+  },
+  "114": {
+   "club_id": "besiktas",
+   "canonical_name": null,
+   "country": null
+  },
+  "1148": {
+   "club_id": "brentford-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "1181": {
+   "club_id": "blackpool-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "1194": {
+   "club_id": "rotherham-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "1198": {
+   "club_id": "lincoln-city",
+   "canonical_name": null,
+   "country": null
+  },
+  "11994": {
+   "club_id": "reading-u18",
+   "canonical_name": "Reading U18",
+   "country": "ENG"
+  },
+  "12": {
+   "club_id": "as-roma",
+   "canonical_name": null,
+   "country": null
+  },
+  "1219": {
+   "club_id": "chesterfield-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "1237": {
+   "club_id": "brighton-hove-albion",
+   "canonical_name": null,
+   "country": null
+  },
+  "124": {
+   "club_id": "rangers-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "13": {
+   "club_id": "atletico-madrid",
+   "canonical_name": null,
+   "country": null
+  },
+  "1302": {
+   "club_id": "northampton-town",
+   "canonical_name": null,
+   "country": null
+  },
+  "131": {
+   "club_id": "fc-barcelona",
+   "canonical_name": null,
+   "country": null
+  },
+  "141": {
+   "club_id": "galatasaray",
+   "canonical_name": null,
+   "country": null
+  },
+  "14321": {
+   "club_id": "barca-u16",
+   "canonical_name": "Barça U16",
+   "country": "ESP"
+  },
+  "1464": {
+   "club_id": "b-dortmund-u19",
+   "canonical_name": "B. Dortmund U19",
+   "country": "GER"
+  },
+  "14651": {
+   "club_id": "brist-rov-u18",
+   "canonical_name": "Brist. Rov. U18",
+   "country": "ENG"
+  },
+  "148": {
+   "club_id": "tottenham-hotspur",
+   "canonical_name": null,
+   "country": null
+  },
+  "150": {
+   "club_id": "real-betis",
+   "canonical_name": null,
+   "country": null
+  },
+  "16": {
+   "club_id": "borussia-dortmund",
+   "canonical_name": null,
+   "country": null
+  },
+  "162": {
+   "club_id": "as-monaco",
+   "canonical_name": null,
+   "country": null
+  },
+  "164": {
+   "club_id": "blackburn-rovers",
+   "canonical_name": null,
+   "country": null
+  },
+  "167": {
+   "club_id": "fc-augsburg",
+   "canonical_name": null,
+   "country": null
+  },
+  "16795": {
+   "club_id": "granada-cf",
+   "canonical_name": null,
+   "country": null
+  },
+  "180": {
+   "club_id": "southampton-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "190": {
+   "club_id": "fc-copenhagen",
+   "canonical_name": null,
+   "country": null
+  },
+  "197": {
+   "club_id": "sparta-prague",
+   "canonical_name": null,
+   "country": null
+  },
+  "20116": {
+   "club_id": "leeds-united-u23",
+   "canonical_name": "Leeds United U23",
+   "country": "ENG"
+  },
+  "22": {
+   "club_id": "derby-county",
+   "canonical_name": null,
+   "country": null
+  },
+  "2262": {
+   "club_id": "plymouth-argyle",
+   "canonical_name": null,
+   "country": null
+  },
+  "234": {
+   "club_id": "feyenoord",
+   "canonical_name": null,
+   "country": null
+  },
+  "23826": {
+   "club_id": "rb-leipzig",
+   "canonical_name": null,
+   "country": null
+  },
+  "24214": {
+   "club_id": "fc-burnley-u23",
+   "canonical_name": "FC Burnley U23",
+   "country": "ENG"
+  },
+  "244": {
+   "club_id": "olympique-de-marseille",
+   "canonical_name": null,
+   "country": null
+  },
+  "2454": {
+   "club_id": "doncaster-rovers",
+   "canonical_name": null,
+   "country": null
+  },
+  "2455": {
+   "club_id": "bristol-rovers",
+   "canonical_name": null,
+   "country": null
+  },
+  "255": {
+   "club_id": "legia-warszawa",
+   "canonical_name": null,
+   "country": null
+  },
+  "2671": {
+   "club_id": "pas-giannina",
+   "canonical_name": "PAS Giannina",
+   "country": "GRE"
+  },
+  "2793": {
+   "club_id": "southend-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "281": {
+   "club_id": "manchester-city",
+   "canonical_name": null,
+   "country": null
+  },
+  "289": {
+   "club_id": "sunderland-afc",
+   "canonical_name": null,
+   "country": null
+  },
+  "29": {
+   "club_id": "everton",
+   "canonical_name": null,
+   "country": null
+  },
+  "3": {
+   "club_id": "1-fc-koln",
+   "canonical_name": null,
+   "country": null
+  },
+  "3008": {
+   "club_id": "hull-city",
+   "canonical_name": null,
+   "country": null
+  },
+  "3054": {
+   "club_id": "shrewsbury-town",
+   "canonical_name": null,
+   "country": null
+  },
+  "31": {
+   "club_id": "liverpool",
+   "canonical_name": null,
+   "country": null
+  },
+  "317": {
+   "club_id": "fc-twente",
+   "canonical_name": null,
+   "country": null
+  },
+  "321": {
+   "club_id": "fc-sion",
+   "canonical_name": null,
+   "country": null
+  },
+  "33": {
+   "club_id": "fc-schalke-04",
+   "canonical_name": null,
+   "country": null
+  },
+  "336": {
+   "club_id": "sporting-cp",
+   "canonical_name": null,
+   "country": null
+  },
+  "33614": {
+   "club_id": "norwich-city-u23",
+   "canonical_name": "Norwich City U23",
+   "country": "ENG"
+  },
+  "337": {
+   "club_id": "birmingham-city",
+   "canonical_name": null,
+   "country": null
+  },
+  "3371": {
+   "club_id": "cheltenham-town",
+   "canonical_name": null,
+   "country": null
+  },
+  "349": {
+   "club_id": "barnsley-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "350": {
+   "club_id": "sheffield-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "352": {
+   "club_id": "swindon-town",
+   "canonical_name": null,
+   "country": null
+  },
+  "355": {
+   "club_id": "bolton-wanderers",
+   "canonical_name": null,
+   "country": null
+  },
+  "358": {
+   "club_id": "charlton-athletic",
+   "canonical_name": null,
+   "country": null
+  },
+  "36": {
+   "club_id": "fenerbahce",
+   "canonical_name": null,
+   "country": null
+  },
+  "368": {
+   "club_id": "sevilla-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "3684": {
+   "club_id": "stevenage-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "3697": {
+   "club_id": "morecambe-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "371": {
+   "club_id": "celtic-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "379": {
+   "club_id": "west-ham-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "37993": {
+   "club_id": "watford-u23",
+   "canonical_name": "Watford U23",
+   "country": "ENG"
+  },
+  "39341": {
+   "club_id": "leicester-u23",
+   "canonical_name": "Leicester U23",
+   "country": "ENG"
+  },
+  "399": {
+   "club_id": "leeds-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "40": {
+   "club_id": "girondins-de-bordeaux",
+   "canonical_name": null,
+   "country": null
+  },
+  "405": {
+   "club_id": "aston-villa",
+   "canonical_name": null,
+   "country": null
+  },
+  "41": {
+   "club_id": "hamburger-sv",
+   "canonical_name": null,
+   "country": null
+  },
+  "410": {
+   "club_id": "udinese-calcio",
+   "canonical_name": null,
+   "country": null
+  },
+  "41101": {
+   "club_id": "juventus-u23",
+   "canonical_name": "Juventus U23",
+   "country": "ITA"
+  },
+  "415": {
+   "club_id": "toulouse-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "418": {
+   "club_id": "real-madrid",
+   "canonical_name": null,
+   "country": null
+  },
+  "419": {
+   "club_id": "dinamo-zagreb",
+   "canonical_name": null,
+   "country": null
+  },
+  "430": {
+   "club_id": "acf-fiorentina",
+   "canonical_name": null,
+   "country": null
+  },
+  "449": {
+   "club_id": "trabzonspor",
+   "canonical_name": null,
+   "country": null
+  },
+  "46": {
+   "club_id": "inter",
+   "canonical_name": null,
+   "country": null
+  },
+  "466": {
+   "club_id": "preston-north-end",
+   "canonical_name": null,
+   "country": null
+  },
+  "4720": {
+   "club_id": "deportivo-saprissa",
+   "canonical_name": null,
+   "country": null
+  },
+  "499": {
+   "club_id": "vitesse",
+   "canonical_name": null,
+   "country": null
+  },
+  "5": {
+   "club_id": "ac-milan",
+   "canonical_name": null,
+   "country": null
+  },
+  "506": {
+   "club_id": "juventus",
+   "canonical_name": null,
+   "country": null
+  },
+  "512": {
+   "club_id": "stoke-city",
+   "canonical_name": null,
+   "country": null
+  },
+  "51645": {
+   "club_id": "ajax-u17",
+   "canonical_name": "Ajax U17",
+   "country": "NED"
+  },
+  "51654": {
+   "club_id": "feyenoord-u17",
+   "canonical_name": "Feyenoord U17",
+   "country": "NED"
+  },
+  "52068": {
+   "club_id": "ajax-u18",
+   "canonical_name": "Ajax U18",
+   "country": "NED"
+  },
+  "53035": {
+   "club_id": "reading-yth",
+   "canonical_name": "Reading Yth.",
+   "country": "ENG"
+  },
+  "54704": {
+   "club_id": "brentford-b",
+   "canonical_name": "Brentford B",
+   "country": "ENG"
+  },
+  "58": {
+   "club_id": "rsc-anderlecht",
+   "canonical_name": null,
+   "country": null
+  },
+  "603": {
+   "club_id": "cardiff-city",
+   "canonical_name": null,
+   "country": null
+  },
+  "61": {
+   "club_id": "servette-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "610": {
+   "club_id": "afc-ajax",
+   "canonical_name": null,
+   "country": null
+  },
+  "618": {
+   "club_id": "as-saint-etienne",
+   "canonical_name": null,
+   "country": null
+  },
+  "6182": {
+   "club_id": "valencia-b",
+   "canonical_name": "Valencia B",
+   "country": "ESP"
+  },
+  "6195": {
+   "club_id": "ssc-napoli",
+   "canonical_name": null,
+   "country": null
+  },
+  "631": {
+   "club_id": "chelsea",
+   "canonical_name": null,
+   "country": null
+  },
+  "641": {
+   "club_id": "middlesbrough",
+   "canonical_name": null,
+   "country": null
+  },
+  "660": {
+   "club_id": "shakhtar-donetsk",
+   "canonical_name": null,
+   "country": null
+  },
+  "669": {
+   "club_id": "partizan",
+   "canonical_name": null,
+   "country": null
+  },
+  "67280": {
+   "club_id": "celtic-u18",
+   "canonical_name": "Celtic U18",
+   "country": "SCO"
+  },
+  "677": {
+   "club_id": "ipswich-town",
+   "canonical_name": null,
+   "country": null
+  },
+  "681": {
+   "club_id": "real-sociedad",
+   "canonical_name": null,
+   "country": null
+  },
+  "683": {
+   "club_id": "olympiacos-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "6898": {
+   "club_id": "norwich-u18",
+   "canonical_name": "Norwich U18",
+   "country": "ENG"
+  },
+  "6942": {
+   "club_id": "fulham-u18",
+   "canonical_name": "Fulham U18",
+   "country": "ENG"
+  },
+  "6951": {
+   "club_id": "west-brom-u18",
+   "canonical_name": "West Brom U18",
+   "country": "ENG"
+  },
+  "703": {
+   "club_id": "nottingham-forest",
+   "canonical_name": null,
+   "country": null
+  },
+  "720": {
+   "club_id": "porto",
+   "canonical_name": null,
+   "country": null
+  },
+  "762": {
+   "club_id": "newcastle-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "79": {
+   "club_id": "vfb-stuttgart",
+   "canonical_name": null,
+   "country": null
+  },
+  "7917": {
+   "club_id": "malmo-ff-u19",
+   "canonical_name": "Malmö FF U19",
+   "country": "SWE"
+  },
+  "86": {
+   "club_id": "werder-bremen",
+   "canonical_name": null,
+   "country": null
+  },
+  "873": {
+   "club_id": "crystal-palace",
+   "canonical_name": null,
+   "country": null
+  },
+  "88222": {
+   "club_id": "rc-lens-u17",
+   "canonical_name": "RC Lens U17",
+   "country": "FRA"
+  },
+  "899": {
+   "club_id": "walsall-fc",
+   "canonical_name": null,
+   "country": null
+  },
+  "9250": {
+   "club_id": "chelsea-u21",
+   "canonical_name": "Chelsea U21",
+   "country": "ENG"
+  },
+  "9261": {
+   "club_id": "everton-u23",
+   "canonical_name": "Everton U23",
+   "country": "ENG"
+  },
+  "9267": {
+   "club_id": "west-ham-u21",
+   "canonical_name": "West Ham U21",
+   "country": "ENG"
+  },
+  "931": {
+   "club_id": "fulham",
+   "canonical_name": null,
+   "country": null
+  },
+  "940": {
+   "club_id": "celta-de-vigo",
+   "canonical_name": null,
+   "country": null
+  },
+  "964": {
+   "club_id": "zenit-st-petersburg",
+   "canonical_name": null,
+   "country": null
+  },
+  "969": {
+   "club_id": "montpellier-hsc",
+   "canonical_name": null,
+   "country": null
+  },
+  "972": {
+   "club_id": "yeovil-town",
+   "canonical_name": null,
+   "country": null
+  },
+  "984": {
+   "club_id": "west-bromwich-albion",
+   "canonical_name": null,
+   "country": null
+  },
+  "985": {
+   "club_id": "manchester-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "989": {
+   "club_id": "afc-bournemouth",
+   "canonical_name": null,
+   "country": null
+  },
+  "990": {
+   "club_id": "coventry-city",
+   "canonical_name": null,
+   "country": null
+  },
+  "9955": {
+   "club_id": "west-ham-u18",
+   "canonical_name": "West Ham U18",
+   "country": "ENG"
+  },
+  "1003": {
+   "club_id": "leicester-city",
+   "canonical_name": null,
+   "country": null
+  },
+  "1031": {
+   "club_id": "luton-town",
+   "canonical_name": null,
+   "country": null
+  },
+  "1072": {
+   "club_id": "peterborough-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "1073": {
+   "club_id": "ksk-beveren",
+   "canonical_name": "KSK Beveren",
+   "country": "BEL"
+  },
+  "1084": {
+   "club_id": "malaga-cf",
+   "canonical_name": "Málaga CF",
+   "country": "ESP"
+  },
+  "1087": {
+   "club_id": "ud-salamanca",
+   "canonical_name": "UD Salamanca",
+   "country": "ESP"
+  },
+  "1091": {
+   "club_id": "paok-saloniki",
+   "canonical_name": null,
+   "country": null
+  },
+  "1110": {
+   "club_id": "huddersfield-town",
+   "canonical_name": null,
+   "country": null
+  },
+  "11141": {
+   "club_id": "toronto-fc",
+   "canonical_name": "Toronto FC",
+   "country": "CAN"
+  },
+  "1123": {
+   "club_id": "norwich-city",
+   "canonical_name": null,
+   "country": null
+  },
+  "11259": {
+   "club_id": "cd-alcoyano",
+   "canonical_name": "CD Alcoyano",
+   "country": "ESP"
+  },
+  "11282": {
+   "club_id": "alanyaspor",
+   "canonical_name": "Alanyaspor",
+   "country": "TUR"
+  },
+  "11300": {
+   "club_id": "ac-arles-avignon",
+   "canonical_name": "AC Arles-Avignon",
+   "country": "FRA"
+  },
+  "1158": {
+   "club_id": "fc-lorient",
+   "canonical_name": "FC Lorient",
+   "country": "FRA"
+  },
+  "1191": {
+   "club_id": "falkirk-fc",
+   "canonical_name": "Falkirk FC",
+   "country": "SCO"
+  },
+  "11998": {
+   "club_id": "atalanta-u19",
+   "canonical_name": "Atalanta U19",
+   "country": "ITA"
+  },
+  "12124": {
+   "club_id": "aston-villa-u21",
+   "canonical_name": "Aston Villa U21",
+   "country": "ENG"
+  },
+  "122": {
+   "club_id": "sk-sturm-graz",
+   "canonical_name": "SK Sturm Graz",
+   "country": "AUT"
+  },
+  "12762": {
+   "club_id": "chateauroux-u19",
+   "canonical_name": "Châteauroux U19",
+   "country": "FRA"
+  },
+  "12797": {
+   "club_id": "sunderland-u18",
+   "canonical_name": "Sunderland U18",
+   "country": "ENG"
+  },
+  "1292": {
+   "club_id": "etoile-carouge-fc",
+   "canonical_name": "Étoile Carouge FC",
+   "country": "SUI"
+  },
+  "13241": {
+   "club_id": "ud-ibiza",
+   "canonical_name": "UD Ibiza",
+   "country": "ESP"
+  },
+  "14": {
+   "club_id": "fk-austria-wien",
+   "canonical_name": "FK Austria Wien",
+   "country": "AUT"
+  },
+  "1420": {
+   "club_id": "angers-sco",
+   "canonical_name": "Angers SCO",
+   "country": "FRA"
+  },
+  "1421": {
+   "club_id": "stade-de-reims",
+   "canonical_name": "Stade de Reims",
+   "country": "FRA"
+  },
+  "14211": {
+   "club_id": "fc-sion-u18",
+   "canonical_name": "FC Sion U18",
+   "country": "SUI"
+  },
+  "1426": {
+   "club_id": "vvv-venlo",
+   "canonical_name": "VVV-Venlo",
+   "country": "NED"
+  },
+  "14646": {
+   "club_id": "gillingham-u18",
+   "canonical_name": "Gillingham U18",
+   "country": "ENG"
+  },
+  "14700": {
+   "club_id": "cd-guadalajara-u20",
+   "canonical_name": "CD Guadalajara U20",
+   "country": "MEX"
+  },
+  "15": {
+   "club_id": "bayer-leverkusen",
+   "canonical_name": null,
+   "country": null
+  },
+  "1519": {
+   "club_id": "dundee-united",
+   "canonical_name": "Dundee United",
+   "country": "SCO"
+  },
+  "15665": {
+   "club_id": "hjk-u19",
+   "canonical_name": "HJK U19",
+   "country": "FIN"
+  },
+  "16154": {
+   "club_id": "shelbourne-academy",
+   "canonical_name": "Shelbourne Academy",
+   "country": "IRL"
+  },
+  "16192": {
+   "club_id": "notts-county-u18",
+   "canonical_name": "Notts County U18",
+   "country": "ENG"
+  },
+  "1622": {
+   "club_id": "fc-viktoria-koln",
+   "canonical_name": "FC Viktoria Köln",
+   "country": "GER"
+  },
+  "171": {
+   "club_id": "real-murcia",
+   "canonical_name": "Real Murcia",
+   "country": "ESP"
+  },
+  "17596": {
+   "club_id": "utrecht-u21",
+   "canonical_name": "Utrecht U21",
+   "country": "NED"
+  },
+  "18687": {
+   "club_id": "atletico-baleares",
+   "canonical_name": "Atlético Baleares",
+   "country": "ESP"
+  },
+  "21084": {
+   "club_id": "vfb-stuttgart-u17",
+   "canonical_name": "VfB Stuttgart U17",
+   "country": "GER"
+  },
+  "2282": {
+   "club_id": "club-brugge-kv",
+   "canonical_name": null,
+   "country": null
+  },
+  "2288": {
+   "club_id": "swansea-city",
+   "canonical_name": null,
+   "country": null
+  },
+  "2300": {
+   "club_id": "jagiellonia-bialystok",
+   "canonical_name": "Jagiellonia Białystok",
+   "country": "POL"
+  },
+  "232": {
+   "club_id": "spartak-moskva",
+   "canonical_name": null,
+   "country": null
+  },
+  "235": {
+   "club_id": "rkc-waalwijk",
+   "canonical_name": "RKC Waalwijk",
+   "country": "NED"
+  },
+  "237": {
+   "club_id": "rcd-mallorca",
+   "canonical_name": "RCD Mallorca",
+   "country": "ESP"
+  },
+  "2462": {
+   "club_id": "fluminense-rj",
+   "canonical_name": null,
+   "country": null
+  },
+  "2497": {
+   "club_id": "real-oviedo",
+   "canonical_name": "Real Oviedo",
+   "country": "ESP"
+  },
+  "252": {
+   "club_id": "genoa-cfc",
+   "canonical_name": "Genoa CFC",
+   "country": "ITA"
+  },
+  "2524": {
+   "club_id": "al-jazira-club",
+   "canonical_name": "Al Jazira Club",
+   "country": "UAE"
+  },
+  "25659": {
+   "club_id": "chukyo-high-school",
+   "canonical_name": "Chukyo High School",
+   "country": "JPN"
+  },
+  "257": {
+   "club_id": "fc-st-gallen",
+   "canonical_name": "FC St. Gallen",
+   "country": "SUI"
+  },
+  "25804": {
+   "club_id": "parma-youth",
+   "canonical_name": "Parma Youth",
+   "country": "ITA"
+  },
+  "26": {
+   "club_id": "fc-basel-1893",
+   "canonical_name": null,
+   "country": null
+  },
+  "2697": {
+   "club_id": "sanfrecce-hiroshima",
+   "canonical_name": "Sanfrecce Hiroshima",
+   "country": "JPN"
+  },
+  "2727": {
+   "club_id": "oud-heverlee-leuven",
+   "canonical_name": "Oud-Heverlee Leuven",
+   "country": "BEL"
+  },
+  "2759": {
+   "club_id": "ross-county-fc",
+   "canonical_name": "Ross County FC",
+   "country": "SCO"
+  },
+  "2761": {
+   "club_id": "fk-haugesund",
+   "canonical_name": "FK Haugesund",
+   "country": "NOR"
+  },
+  "2805": {
+   "club_id": "wycombe-wanderers",
+   "canonical_name": null,
+   "country": null
+  },
+  "28780": {
+   "club_id": "fc-nomme-united",
+   "canonical_name": "FC Nõmme United",
+   "country": "EST"
+  },
+  "290": {
+   "club_id": "aj-auxerre",
+   "canonical_name": "AJ Auxerre",
+   "country": "FRA"
+  },
+  "294": {
+   "club_id": "sl-benfica",
+   "canonical_name": null,
+   "country": null
+  },
+  "2964": {
+   "club_id": "scunthorpe-united",
+   "canonical_name": null,
+   "country": null
+  },
+  "2969": {
+   "club_id": "dijon-fco",
+   "canonical_name": "Dijon FCO",
+   "country": "FRA"
+  },
+  "29842": {
+   "club_id": "concord-rangers",
+   "canonical_name": "Concord Rangers",
+   "country": "ENG"
+  },
+  "3039": {
+   "club_id": "ifk-eskilstuna",
+   "canonical_name": "IFK Eskilstuna",
+   "country": "SWE"
+  },
+  "31297": {
+   "club_id": "skf-sered",
+   "canonical_name": "ŠKF Sereď",
+   "country": "SVK"
+  },
+  "3161": {
+   "club_id": "tours-fc",
+   "canonical_name": "Tours FC",
+   "country": "FRA"
+  },
+  "32338": {
+   "club_id": "fc-zurich-u16",
+   "canonical_name": "FC Zürich U16",
+   "country": "SUI"
+  },
+  "32580": {
+   "club_id": "fulham-youth",
+   "canonical_name": "Fulham Youth",
+   "country": "ENG"
+  },
+  "3302": {
+   "club_id": "ud-almeria",
+   "canonical_name": "UD Almería",
+   "country": "ESP"
+  },
+  "331": {
+   "club_id": "ca-osasuna",
+   "canonical_name": "CA Osasuna",
+   "country": "ESP"
+  },
+  "33616": {
+   "club_id": "swansea-u21",
+   "canonical_name": "Swansea U21",
+   "country": "WAL"
+  },
+  "3368": {
+   "club_id": "levante-ud",
+   "canonical_name": "Levante UD",
+   "country": "ESP"
+  },
+  "35": {
+   "club_id": "fc-st-pauli",
+   "canonical_name": "FC St. Pauli",
+   "country": "GER"
+  },
+  "3522": {
+   "club_id": "spezia-calcio",
+   "canonical_name": "Spezia Calcio",
+   "country": "ITA"
+  },
+  "35246": {
+   "club_id": "belasica-strumica",
+   "canonical_name": "Belasica Strumica",
+   "country": "MKD"
+  },
+  "353": {
+   "club_id": "lillestrom-sk",
+   "canonical_name": "Lillestrøm SK",
+   "country": "NOR"
+  },
+  "36590": {
+   "club_id": "acs-poli-timisoara",
+   "canonical_name": "ACS Poli Timișoara",
+   "country": "ROU"
+  },
+  "366": {
+   "club_id": "real-valladolid",
+   "canonical_name": "Real Valladolid",
+   "country": "ESP"
+  },
+  "3688": {
+   "club_id": "accrington-stanley",
+   "canonical_name": null,
+   "country": null
+  },
+  "3724": {
+   "club_id": "hednesford-town",
+   "canonical_name": "Hednesford Town",
+   "country": "ENG"
+  },
+  "384": {
+   "club_id": "mvv-maastricht",
+   "canonical_name": "MVV Maastricht",
+   "country": "NED"
+  },
+  "3891": {
+   "club_id": "asec-mimosas",
+   "canonical_name": "ASEC Mimosas",
+   "country": "CIV"
+  },
+  "39336": {
+   "club_id": "brighton-u23",
+   "canonical_name": "Brighton U23",
+   "country": "ENG"
+  },
+  "39337": {
+   "club_id": "derby-u23",
+   "canonical_name": "Derby U23",
+   "country": "ENG"
+  },
+  "398": {
+   "club_id": "lazio-roma",
+   "canonical_name": null,
+   "country": null
+  },
+  "4": {
+   "club_id": "1-fc-nurnberg",
+   "canonical_name": "1. FC Nürnberg",
+   "country": "GER"
+  },
+  "4032": {
+   "club_id": "sd-ponferradina",
+   "canonical_name": "SD Ponferradina",
+   "country": "ESP"
+  },
+  "404": {
+   "club_id": "fc-den-bosch",
+   "canonical_name": "FC Den Bosch",
+   "country": "NED"
+  },
+  "417": {
+   "club_id": "ogc-nice",
+   "canonical_name": "OGC Nice",
+   "country": "FRA"
+  },
+  "41737": {
+   "club_id": "walter-johnson-high-school",
+   "canonical_name": "Walter Johnson High School",
+   "country": "USA"
+  },
+  "42": {
+   "club_id": "hannover-96",
+   "canonical_name": "Hannover 96",
+   "country": "GER"
+  },
+  "4284": {
+   "club_id": "sporting-kansas-city",
+   "canonical_name": "Sporting Kansas City",
+   "country": "USA"
+  },
+  "43659": {
+   "club_id": "clairefontaine-u17",
+   "canonical_name": "Clairefontaine U17",
+   "country": "FRA"
+  },
+  "43843": {
+   "club_id": "nec-u17",
+   "canonical_name": "NEC U17",
+   "country": "NED"
+  },
+  "44": {
+   "club_id": "hertha-bsc",
+   "canonical_name": "Hertha BSC",
+   "country": "GER"
+  },
+  "44796": {
+   "club_id": "dinamo-zagreb-ii",
+   "canonical_name": "Dinamo Zagreb II",
+   "country": "CRO"
+  },
+  "45": {
+   "club_id": "hertha-bsc-ii",
+   "canonical_name": "Hertha BSC II",
+   "country": "GER"
+  },
+  "45618": {
+   "club_id": "benfica-u17",
+   "canonical_name": "Benfica U17",
+   "country": "POR"
+  },
+  "465": {
+   "club_id": "st-mirren-fc",
+   "canonical_name": "St Mirren FC",
+   "country": "SCO"
+  },
+  "468": {
+   "club_id": "sparta-rotterdam",
+   "canonical_name": "Sparta Rotterdam",
+   "country": "NED"
+  },
+  "475": {
+   "club_id": "sint-truidense-vv",
+   "canonical_name": "Sint-Truidense VV",
+   "country": "BEL"
+  },
+  "4773": {
+   "club_id": "ituano-fc",
+   "canonical_name": "Ituano FC",
+   "country": "BRA"
+  },
+  "48365": {
+   "club_id": "sporting-cp-u17",
+   "canonical_name": "Sporting CP U17",
+   "country": "POR"
+  },
+  "50672": {
+   "club_id": "manchester-united-youth",
+   "canonical_name": "Manchester United Youth",
+   "country": "ENG"
+  },
+  "50677": {
+   "club_id": "chelsea-youth",
+   "canonical_name": "Chelsea Youth",
+   "country": "ENG"
+  },
+  "51377": {
+   "club_id": "giorgione-juniores",
+   "canonical_name": "Giorgione Juniores",
+   "country": "ITA"
+  },
+  "51646": {
+   "club_id": "az-u17",
+   "canonical_name": "AZ U17",
+   "country": "NED"
+  },
+  "52880": {
+   "club_id": "fc-kobenhavn-youth",
+   "canonical_name": "FC København Youth",
+   "country": "DEN"
+  },
+  "52906": {
+   "club_id": "luton-academy",
+   "canonical_name": "Luton Academy",
+   "country": "ENG"
+  },
+  "52918": {
+   "club_id": "barnet-youth",
+   "canonical_name": "Barnet Youth",
+   "country": "ENG"
+  },
+  "52975": {
+   "club_id": "west-ham-youth",
+   "canonical_name": "West Ham Youth",
+   "country": "ENG"
+  },
+  "53107": {
+   "club_id": "southend-youth",
+   "canonical_name": "Southend Youth",
+   "country": "ENG"
+  },
+  "533": {
+   "club_id": "1899-hoffenheim",
+   "canonical_name": null,
+   "country": null
+  },
+  "5358": {
+   "club_id": "sd-huesca",
+   "canonical_name": "SD Huesca",
+   "country": "ESP"
+  },
+  "53885": {
+   "club_id": "ipswich-town-youth",
+   "canonical_name": "Ipswich Town Youth",
+   "country": "ENG"
+  },
+  "54158": {
+   "club_id": "diamond-academy",
+   "canonical_name": "Diamond Academy",
+   "country": "GHA"
+  },
+  "543": {
+   "club_id": "wolverhampton-wanderers",
+   "canonical_name": null,
+   "country": null
+  },
+  "54705": {
+   "club_id": "brentford-youth",
+   "canonical_name": "Brentford Youth",
+   "country": "ENG"
+  },
+  "5648": {
+   "club_id": "gimnastic-de-tarragona",
+   "canonical_name": "Gimnàstic de Tarragona",
+   "country": "ESP"
+  },
+  "595": {
+   "club_id": "sc-bastia",
+   "canonical_name": "SC Bastia",
+   "country": "FRA"
+  },
+  "601": {
+   "club_id": "kv-kortrijk",
+   "canonical_name": "KV Kortrijk",
+   "country": "BEL"
+  },
+  "614": {
+   "club_id": "flamengo-rj",
+   "canonical_name": null,
+   "country": null
+  },
+  "626": {
+   "club_id": "new-england-revolution",
+   "canonical_name": "New England Revolution",
+   "country": "USA"
+  },
+  "6683": {
+   "club_id": "canvey-island-fc",
+   "canonical_name": "Canvey Island FC",
+   "country": "ENG"
+  },
+  "67774": {
+   "club_id": "huddersfield-u19",
+   "canonical_name": "Huddersfield U19",
+   "country": "ENG"
+  },
+  "6915": {
+   "club_id": "bolton-u18",
+   "canonical_name": "Bolton U18",
+   "country": "ENG"
+  },
+  "69892": {
+   "club_id": "al-bidda-sc",
+   "canonical_name": "Al-Bidda SC",
+   "country": "QAT"
+  },
+  "7055": {
+   "club_id": "tigres-uanl",
+   "canonical_name": "Tigres UANL",
+   "country": "MEX"
+  },
+  "749": {
+   "club_id": "empoli-fc",
+   "canonical_name": "Empoli FC",
+   "country": "ITA"
+  },
+  "7918": {
+   "club_id": "as-trencin",
+   "canonical_name": "AS Trenčín",
+   "country": "SVK"
+  },
+  "80": {
+   "club_id": "vfl-bochum",
+   "canonical_name": "VfL Bochum",
+   "country": "GER"
+  },
+  "82": {
+   "club_id": "vfl-wolfsburg",
+   "canonical_name": null,
+   "country": null
+  },
+  "87552": {
+   "club_id": "st-johnstone-youth",
+   "canonical_name": "St Johnstone Youth",
+   "country": "SCO"
+  },
+  "895": {
+   "club_id": "as-cannes",
+   "canonical_name": "AS Cannes",
+   "country": "FRA"
+  },
+  "897": {
+   "club_id": "deportivo-la-coruna",
+   "canonical_name": null,
+   "country": null
+  },
+  "8970": {
+   "club_id": "frosinone-calcio",
+   "canonical_name": "Frosinone Calcio",
+   "country": "ITA"
+  },
+  "8981": {
+   "club_id": "bromley-fc",
+   "canonical_name": "Bromley FC",
+   "country": "ENG"
+  },
+  "903": {
+   "club_id": "hibernian-fc",
+   "canonical_name": "Hibernian FC",
+   "country": "SCO"
+  },
+  "9254": {
+   "club_id": "tottenham-u23",
+   "canonical_name": "Tottenham U23",
+   "country": "ENG"
+  },
+  "9264": {
+   "club_id": "sunderland-reserves",
+   "canonical_name": "Sunderland Reserves",
+   "country": "ENG"
+  },
+  "9715": {
+   "club_id": "psv-u21",
+   "canonical_name": "PSV U21",
+   "country": "NED"
+  },
+  "987": {
+   "club_id": "motherwell-fc",
+   "canonical_name": "Motherwell FC",
+   "country": "SCO"
+  },
+  "1038": {
+   "club_id": "uc-sampdoria",
+   "canonical_name": "UC Sampdoria",
+   "country": "ITA"
+  },
+  "1247": {
+   "club_id": "colorado-rapids",
+   "canonical_name": "Colorado Rapids",
+   "country": "USA"
+  },
+  "2553": {
+   "club_id": "kilmarnock-fc",
+   "canonical_name": "Kilmarnock FC",
+   "country": "SCO"
+  },
+  "2919": {
+   "club_id": "ac-monza",
+   "canonical_name": "AC Monza",
+   "country": "ITA"
+  },
+  "839": {
+   "club_id": "ac-perugia-calcio",
+   "canonical_name": "AC Perugia Calcio",
+   "country": "ITA"
+  },
+  "18": {
+   "club_id": "bor-monchengladbach",
+   "canonical_name": null,
+   "country": null
+  }
+ }
+}
