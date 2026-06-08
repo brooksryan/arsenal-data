@@ -55,28 +55,38 @@ def main() -> None:
     transfers = conn.execute("SELECT * FROM transfers WHERE batch_id = ?",
                              (batch_id,)).fetchall()
 
-    # 3. players
+    # 3. players. Rows whose player_id exists in root are HYDRATED FK
+    # parents (builders copy them for staging FK integrity): verify
+    # identical, never flag as duplicates; content mismatch is the FAIL.
     for p in players:
         if p["birth_date"] is not None and not ISO_DATE.match(p["birth_date"]):
             fails.append(f"players.{p['player_id']}: bad birth_date {p['birth_date']!r}")
-        if root is not None and root.execute(
-                "SELECT 1 FROM players WHERE player_id = ?",
-                (p["player_id"],)).fetchone():
-            fails.append(f"players.{p['player_id']}: already in root")
+        if root is not None:
+            r = root.execute("SELECT full_name, birth_date FROM players"
+                             " WHERE player_id = ?", (p["player_id"],)).fetchone()
+            if r and (r["full_name"] != p["full_name"]
+                      or r["birth_date"] != p["birth_date"]):
+                fails.append(f"players.{p['player_id']}: hydration mismatch"
+                             f" vs root ({r['full_name']!r}/{r['birth_date']!r}"
+                             f" != {p['full_name']!r}/{p['birth_date']!r})")
         if p["birth_date"] is None:
             warns.append(f"players.{p['player_id']}: birth_date NULL — weak"
                          " disambiguator, historian attention")
 
-    # 4. player_source_ids
+    # 4. player_source_ids — same hydration semantics
     for r in psids:
         if not (r["id_in_source"] or "").strip():
             fails.append(f"player_source_ids {r['player_id']}/{r['source_id']}:"
                          " empty id_in_source")
-        if root is not None and root.execute(
-                "SELECT 1 FROM player_source_ids WHERE source_id=? AND id_in_source=?",
-                (r["source_id"], r["id_in_source"])).fetchone():
-            fails.append(f"player_source_ids {r['source_id']}:{r['id_in_source']}:"
-                         " already in root")
+        if root is not None:
+            ex = root.execute(
+                "SELECT player_id FROM player_source_ids"
+                " WHERE source_id=? AND id_in_source=?",
+                (r["source_id"], r["id_in_source"])).fetchone()
+            if ex and ex["player_id"] != r["player_id"]:
+                fails.append(f"player_source_ids {r['source_id']}:"
+                             f"{r['id_in_source']}: maps to {ex['player_id']}"
+                             f" in root but {r['player_id']} in staging")
 
     # 5. transfers
     for t in transfers:
@@ -96,7 +106,8 @@ def main() -> None:
                 if not target:
                     fails.append(f"{tid}: linked_transfer_id resolves nowhere")
         if t["fee_status"] == "disclosed" and t["guaranteed_fee"] is None \
-                and t["package_fee"] is None:
+                and t["package_fee"] is None and t["loan_fee"] is None:
+            # a disclosed loan's amount legitimately lives in loan_fee
             warns.append(f"{tid}: disclosed but no fee amount — historian: verify")
         if t["fee_status"] in ("free", "academy") and t["transfer_type"] == "loan":
             warns.append(f"{tid}: loan with fee_status={t['fee_status']} — verify")
