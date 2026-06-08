@@ -152,12 +152,33 @@ def main() -> None:
         result_type = "played"
         if x["score_marker"] == "awarded":
             result_type = "awarded"
-            notes.append(f"awarded result per source marker"
-                         f" ({x['score_raw']!r}) — R4: scores as awarded")
+            if "WO" in x["score_raw"]:
+                # D-009: a walkover's scoreline is WFN convention, not
+                # record — forfeit awards carry NO official score (EFL:
+                # forfeit + bye). Score-less awarded rows are schema-legal
+                # and correctly cannot enter the performance score.
+                layers = {"ft": None, "aet": None, "pens": None}
+                notes.append(f"forfeit/walkover — bye awarded, no scoreline"
+                             f" in official record (source printed"
+                             f" {x['score_raw']!r}, not staged)")
+            else:
+                notes.append(f"awarded result per source marker"
+                             f" ({x['score_raw']!r}) — officially declared"
+                             f" scoreline, R4: scores as awarded")
         crule = rules.get(comp_id, {})
         if crule.get("straight_to_pens") and layers.get("aet"):
             layers["aet"] = None
             notes.append("phantom-aet dropped per format rule (wfn tuple)")
+        # era-scoped phantom-aet (D-010): EFL Cup non-final rounds from
+        # 2018-19 go straight to pens — an aet layer there is phantom
+        stp_from = crule.get("straight_to_pens_from")
+        if (stp_from and layers.get("aet") and len(season) == 7
+                and season >= stp_from
+                and x["round"] not in (crule.get(
+                    "straight_to_pens_except_rounds") or [])):
+            layers["aet"] = None
+            notes.append(f"phantom-aet dropped per era-scoped format rule"
+                         f" (no ET in this competition's round from {stp_from})")
         if comp_id == "uefa-europa-league" and len(season) == 7 \
                 and season <= UEFA_CUP_LAST_SEASON:
             notes.append("competition named UEFA Cup at fixture time;"
@@ -343,6 +364,18 @@ def main() -> None:
         report.append("\n## EXCLUDED incomplete-source rows (historian:"
                       " researched-facts supplement needed)")
         report.extend(f"- {d}" for d in excl_incomplete)
+    report.append(
+        "\n## record corrections (historian B007 review)\n"
+        "- 30-pen shootout attribution: Liverpool–Middlesbrough LC"
+        " 23.09.2014 (14-13); Beşiktaş–Liverpool 26.02.2015 was 5-4"
+        " — earlier review-request label was wrong, data always right.\n"
+        "- Feyenoord 2006-07 dnp pair: ROUND OF 32 (not R16); UEFA expelled"
+        " Feyenoord 19.01.2007, Spurs bye 25.01.2007 — no fixtures ever"
+        " existed; exclusion correct.\n"
+        "- Known page-boundary gap: Man Utd PL Round 32 (Brighton 0-3,"
+        " 30.06.2020) absent from BOTH season pages (2019-20 page ends"
+        " R31/24.06, 2020-21 carry-over starts R33/04.07) — supplemented"
+        " via researched-facts batch B008.")
     out = snap_dir / "build_report.md"
     out.write_text("\n".join(report))
     print("\n".join(report[:5]))

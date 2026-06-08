@@ -1,54 +1,61 @@
 {
-  "_comment": "Canonical source definitions. The register (root sources table) and every collector read from HERE — one definition, no drift against ensure_source's verify-identical semantics. Commitments are data-curator decisions; spike refs cite the evidence.",
-  "sources": {
-    "football-data-couk": {
-      "name": "football-data.co.uk",
-      "url": "https://www.football-data.co.uk/",
-      "license": "free-with-acknowledgement",
-      "access_method": "bulk-csv",
-      "notes": "Committed (open seed, ADR-0004). League CSVs 1993->; cross-check layer for league rows."
-    },
-    "wikipedia": {
-      "name": "English Wikipedia",
-      "url": "https://en.wikipedia.org/",
-      "license": "CC-BY-SA-4.0",
-      "access_method": "api",
-      "notes": "Committed (open seed, ADR-0004). Season articles for cup results; outlet cross-check layer for fees. Batches pin revision ids."
-    },
-    "worldfootball-net": {
-      "name": "WorldFootball.net",
-      "url": "https://www.worldfootball.net/",
-      "license": "(c) HEIM:SPIEL, no reuse grant - ADR-0004 personal-use non-redistribution posture; licensing re-review mandatory before any distribution decision",
-      "access_method": "scrape-headed-browser",
-      "notes": "COMMITTED 2026-06-07 by data-curator per spike ARS-002 (.excn/research/spike-ars-002-worldfootball-results.md). Primary for need A: all-competition results, full window, ~414 club-season pages. Conditions: 1 page / 3-5 s pace; the five parser/protocol rules (phantom-ET tuples, award invisibility, pso-letter recompute, neutral-venue H/A, source-native ids); per-batch historian gate; football-data.co.uk + Wikipedia cross-checks."
-    },
-    "transfermarkt-ceapi": {
-      "name": "Transfermarkt (ceapi per-player transfer histories)",
-      "url": "https://www.transfermarkt.com/",
-      "license": "ToS prohibits automated extraction - ADR-0004 personal-use non-redistribution posture; licensing re-review mandatory before any distribution decision",
-      "access_method": "json-endpoint",
-      "notes": "COMMITTED 2026-06-07 by data-curator per spike ARS-006 (.excn/research/spike-ars-006-transfermarkt-fees.md). Fee primary as EVENT SKELETON + BASELINE ONLY: outlet/official layer MANDATORY on structured/undisclosed/record/TPO deals, precedence filing > outlet > TM estimate. Conditions: <=10 req/min with jitter; fee-string parser grammar per spike; per-batch historian gate."
-    },
-    "transfermarkt-datasets-cc0": {
-      "name": "transfermarkt-datasets (CC0 dump)",
-      "url": "https://github.com/dcaribou/transfermarkt-datasets",
-      "license": "CC0-1.0",
-      "access_method": "bulk-csv",
-      "notes": "Committed 2026-06-07 as PLAYER-IDENTITY SPINE ONLY (player_ids -> player_source_ids). Struck as Transfer Event seed per ARS-006 boundary findings (1/44 pre-2012 arrivals; modern signings absent; upstream bug #349)."
-    },
-    "bbc-sport": {
-      "name": "BBC Sport",
-      "url": "https://www.bbc.co.uk/sport",
-      "license": "cited-outlet (fee cross-check layer, ADR-0004 precedence)",
-      "access_method": "citation",
-      "notes": "Outlet layer for fee_source_id field-level provenance; rows cite article URLs in fee_source_detail."
-    },
-    "sky-sports": {
-      "name": "Sky Sports",
-      "url": "https://www.skysports.com/",
-      "license": "cited-outlet (fee cross-check layer, ADR-0004 precedence)",
-      "access_method": "citation",
-      "notes": "Outlet layer for fee_source_id field-level provenance; rows cite article ids in fee_source_detail."
-    }
+ "_comment": "Canonical source definitions. The register (root sources table) and every collector read from HERE — one definition, no drift against ensure_source's verify-identical semantics. Commitments are data-curator decisions; spike refs cite the evidence.",
+ "sources": {
+  "football-data-couk": {
+   "name": "football-data.co.uk",
+   "url": "https://www.football-data.co.uk/",
+   "license": "free-with-acknowledgement",
+   "access_method": "bulk-csv",
+   "notes": "Committed (open seed, ADR-0004). League CSVs 1993->; cross-check layer for league rows."
+  },
+  "wikipedia": {
+   "name": "English Wikipedia",
+   "url": "https://en.wikipedia.org/",
+   "license": "CC-BY-SA-4.0",
+   "access_method": "api",
+   "notes": "Committed (open seed, ADR-0004). Season articles for cup results; outlet cross-check layer for fees. Batches pin revision ids."
+  },
+  "worldfootball-net": {
+   "name": "WorldFootball.net",
+   "url": "https://www.worldfootball.net/",
+   "license": "(c) HEIM:SPIEL, no reuse grant - ADR-0004 personal-use non-redistribution posture; licensing re-review mandatory before any distribution decision",
+   "access_method": "scrape-headed-browser",
+   "notes": "COMMITTED 2026-06-07 by data-curator per spike ARS-002 (.excn/research/spike-ars-002-worldfootball-results.md). Primary for need A: all-competition results, full window, ~414 club-season pages. Conditions: 1 page / 3-5 s pace; the five parser/protocol rules (phantom-ET tuples, award invisibility, pso-letter recompute, neutral-venue H/A, source-native ids); per-batch historian gate; football-data.co.uk + Wikipedia cross-checks."
+  },
+  "transfermarkt-ceapi": {
+   "name": "Transfermarkt (ceapi per-player transfer histories)",
+   "url": "https://www.transfermarkt.com/",
+   "license": "ToS prohibits automated extraction - ADR-0004 personal-use non-redistribution posture; licensing re-review mandatory before any distribution decision",
+   "access_method": "json-endpoint",
+   "notes": "COMMITTED 2026-06-07 by data-curator per spike ARS-006 (.excn/research/spike-ars-006-transfermarkt-fees.md). Fee primary as EVENT SKELETON + BASELINE ONLY: outlet/official layer MANDATORY on structured/undisclosed/record/TPO deals, precedence filing > outlet > TM estimate. Conditions: <=10 req/min with jitter; fee-string parser grammar per spike; per-batch historian gate."
+  },
+  "transfermarkt-datasets-cc0": {
+   "name": "transfermarkt-datasets (CC0 dump)",
+   "url": "https://github.com/dcaribou/transfermarkt-datasets",
+   "license": "CC0-1.0",
+   "access_method": "bulk-csv",
+   "notes": "Committed 2026-06-07 as PLAYER-IDENTITY SPINE ONLY (player_ids -> player_source_ids). Struck as Transfer Event seed per ARS-006 boundary findings (1/44 pre-2012 arrivals; modern signings absent; upstream bug #349)."
+  },
+  "bbc-sport": {
+   "name": "BBC Sport",
+   "url": "https://www.bbc.co.uk/sport",
+   "license": "cited-outlet (fee cross-check layer, ADR-0004 precedence)",
+   "access_method": "citation",
+   "notes": "Outlet layer for fee_source_id field-level provenance; rows cite article URLs in fee_source_detail."
+  },
+  "sky-sports": {
+   "name": "Sky Sports",
+   "url": "https://www.skysports.com/",
+   "license": "cited-outlet (fee cross-check layer, ADR-0004 precedence)",
+   "access_method": "citation",
+   "notes": "Outlet layer for fee_source_id field-level provenance; rows cite article ids in fee_source_detail."
+  },
+  "espn": {
+   "name": "ESPN",
+   "url": "https://www.espn.com/soccer/",
+   "license": "cited-outlet (researched-facts supplement layer, ADR-0004 precedence)",
+   "access_method": "citation",
+   "notes": "Citation-class source for researched-facts supplement rows; per-row citation in batch source_detail/notes."
   }
+ }
 }

@@ -11,7 +11,9 @@
     },
     "eng-league-cup": {
       "two_legged_rounds": ["Semi-finals"],
-      "notes": "Semi-finals two-legged across the window."
+      "straight_to_pens_from": "2018-19",
+      "straight_to_pens_except_rounds": ["Final"],
+      "notes": "Semi-finals two-legged across the window. EFL abolished ET in all rounds except the final from 2018-19 (D-010: WFN printed phantom ET on the 2019 Chelsea-Spurs SF leg) — aet on non-final rounds from 2018-19 is the phantom class."
     },
     "uefa-champions-league": {
       "european": true,
