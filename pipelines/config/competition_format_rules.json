@@ -44,6 +44,18 @@
       "european": true,
       "single_leg_rounds": [],
       "notes": "All rounds two-legged incl. finals where they existed; the 2006 format had no final (R3 names the 2006 edition explicitly)."
+    },
+    "ita-coppa-italia": {
+      "two_legged_when_repeated": true,
+      "notes": "Continental domestic cup: repeated same-round pairings are two-legged ties (not replays). Early-round + SF two-legged; final two-legged through 2007-08, single after. A round with 2 fixtures = legs, 1 = single — derived from the data, no per-era round list needed."
+    },
+    "esp-copa-del-rey": {
+      "two_legged_when_repeated": true,
+      "notes": "Two-legged from the early rounds through semi-finals; final single. Repeated pairing = legs."
+    },
+    "esp-supercopa": {
+      "two_legged_when_repeated": true,
+      "notes": "Two-legged final through 2018, single-match four-team format from 2020. Repeated pairing = the two-legged final."
     }
   }
 }

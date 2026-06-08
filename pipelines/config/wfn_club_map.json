@@ -1620,6 +1620,1601 @@
    "club_id": "hibernian-fc",
    "canonical_name": "Hibernian FC",
    "country": "SCO"
+  },
+  "te1305": {
+   "club_id": "modena-fc",
+   "canonical_name": "Modena FC",
+   "country": "ITA"
+  },
+  "te45": {
+   "club_id": "acn-siena-1904",
+   "canonical_name": "ACN Siena 1904",
+   "country": "ITA"
+  },
+  "te1609": {
+   "club_id": "sampdoria",
+   "canonical_name": "Sampdoria",
+   "country": "ITA"
+  },
+  "te275": {
+   "club_id": "brescia-calcio",
+   "canonical_name": "Brescia Calcio",
+   "country": "ITA"
+  },
+  "te382": {
+   "club_id": "chievo-verona",
+   "canonical_name": "Chievo Verona",
+   "country": "ITA"
+  },
+  "te13742": {
+   "club_id": "ac-ancona",
+   "canonical_name": "AC Ancona",
+   "country": "ITA"
+  },
+  "te1556": {
+   "club_id": "reggina-1914",
+   "canonical_name": "Reggina 1914",
+   "country": "ITA"
+  },
+  "te13749": {
+   "club_id": "ac-perugia-calcio",
+   "canonical_name": "AC Perugia Calcio",
+   "country": "ITA"
+  },
+  "te2020": {
+   "club_id": "us-lecce",
+   "canonical_name": "US Lecce",
+   "country": "ITA"
+  },
+  "te1458": {
+   "club_id": "parma-calcio-1913",
+   "canonical_name": "Parma Calcio 1913",
+   "country": "ITA"
+  },
+  "te543": {
+   "club_id": "empoli-fc",
+   "canonical_name": "Empoli FC",
+   "country": "ITA"
+  },
+  "te312": {
+   "club_id": "cagliari-calcio",
+   "canonical_name": "Cagliari Calcio",
+   "country": "ITA"
+  },
+  "te672": {
+   "club_id": "acr-messina",
+   "canonical_name": "ACR Messina",
+   "country": "ITA"
+  },
+  "te135": {
+   "club_id": "as-livorno",
+   "canonical_name": "AS Livorno",
+   "country": "ITA"
+  },
+  "te1932": {
+   "club_id": "acd-treviso",
+   "canonical_name": "ACD Treviso",
+   "country": "ITA"
+  },
+  "te143": {
+   "club_id": "ascoli-calcio",
+   "canonical_name": "Ascoli Calcio",
+   "country": "ITA"
+  },
+  "te313": {
+   "club_id": "calcio-catania",
+   "canonical_name": "Calcio Catania",
+   "country": "ITA"
+  },
+  "te1916": {
+   "club_id": "torino-fc",
+   "canonical_name": "Torino FC",
+   "country": "ITA"
+  },
+  "te626": {
+   "club_id": "genoa-cfc",
+   "canonical_name": "Genoa CFC",
+   "country": "ITA"
+  },
+  "te132": {
+   "club_id": "ssc-bari",
+   "canonical_name": "SSC Bari",
+   "country": "ITA"
+  },
+  "te39": {
+   "club_id": "cesena-fc",
+   "canonical_name": "Cesena FC",
+   "country": "ITA"
+  },
+  "te13765": {
+   "club_id": "novara-calcio",
+   "canonical_name": "Novara Calcio",
+   "country": "ITA"
+  },
+  "te13767": {
+   "club_id": "delfino-pescara",
+   "canonical_name": "Delfino Pescara",
+   "country": "ITA"
+  },
+  "te17579": {
+   "club_id": "hellas-verona",
+   "canonical_name": "Hellas Verona",
+   "country": "ITA"
+  },
+  "te13744": {
+   "club_id": "sassuolo-calcio",
+   "canonical_name": "Sassuolo Calcio",
+   "country": "ITA"
+  },
+  "te13741": {
+   "club_id": "as-cittadella",
+   "canonical_name": "AS Cittadella",
+   "country": "ITA"
+  },
+  "te17648": {
+   "club_id": "trapani-calcio",
+   "canonical_name": "Trapani Calcio",
+   "country": "ITA"
+  },
+  "te17647": {
+   "club_id": "ac-carpi",
+   "canonical_name": "AC Carpi",
+   "country": "ITA"
+  },
+  "te840": {
+   "club_id": "frosinone-calcio",
+   "canonical_name": "Frosinone Calcio",
+   "country": "ITA"
+  },
+  "te13759": {
+   "club_id": "fc-crotone",
+   "canonical_name": "FC Crotone",
+   "country": "ITA"
+  },
+  "te17467": {
+   "club_id": "spal-2013-ferrara",
+   "canonical_name": "SPAL 2013 Ferrara",
+   "country": "ITA"
+  },
+  "te13755": {
+   "club_id": "benevento-calcio",
+   "canonical_name": "Benevento Calcio",
+   "country": "ITA"
+  },
+  "te31688": {
+   "club_id": "pordenone-calcio",
+   "canonical_name": "Pordenone Calcio",
+   "country": "ITA"
+  },
+  "te1768": {
+   "club_id": "spezia-calcio",
+   "canonical_name": "Spezia Calcio",
+   "country": "ITA"
+  },
+  "te17626": {
+   "club_id": "venezia-fc",
+   "canonical_name": "Venezia FC",
+   "country": "ITA"
+  },
+  "te13743": {
+   "club_id": "us-salernitana-1919",
+   "canonical_name": "US Salernitana 1919",
+   "country": "ITA"
+  },
+  "te13777": {
+   "club_id": "us-cremonese",
+   "canonical_name": "US Cremonese",
+   "country": "ITA"
+  },
+  "te13760": {
+   "club_id": "ac-monza",
+   "canonical_name": "AC Monza",
+   "country": "ITA"
+  },
+  "te17583": {
+   "club_id": "como-1907",
+   "canonical_name": "Como 1907",
+   "country": "ITA"
+  },
+  "te1472": {
+   "club_id": "pisa-sc",
+   "canonical_name": "Pisa SC",
+   "country": "ITA"
+  },
+  "te1562": {
+   "club_id": "ac-rimini",
+   "canonical_name": "AC Rimini",
+   "country": "ITA"
+  },
+  "te2092": {
+   "club_id": "l-r-vicenza",
+   "canonical_name": "L.R. Vicenza",
+   "country": "ITA"
+  },
+  "te1469": {
+   "club_id": "piacenza-calcio",
+   "canonical_name": "Piacenza Calcio",
+   "country": "ITA"
+  },
+  "te2025": {
+   "club_id": "us-triestina",
+   "canonical_name": "US Triestina",
+   "country": "ITA"
+  },
+  "te1971": {
+   "club_id": "uc-albinoleffe",
+   "canonical_name": "UC AlbinoLeffe",
+   "country": "ITA"
+  },
+  "te13746": {
+   "club_id": "us-arezzo",
+   "canonical_name": "US Arezzo",
+   "country": "ITA"
+  },
+  "te42": {
+   "club_id": "mantova-1911",
+   "canonical_name": "Mantova 1911",
+   "country": "ITA"
+  },
+  "te18992": {
+   "club_id": "asd-martina-calcio",
+   "canonical_name": "ASD Martina Calcio",
+   "country": "ITA"
+  },
+  "te2015": {
+   "club_id": "us-avellino",
+   "canonical_name": "US Avellino",
+   "country": "ITA"
+  },
+  "te676": {
+   "club_id": "fc-nantes",
+   "canonical_name": "FC Nantes",
+   "country": "FRA"
+  },
+  "te1631": {
+   "club_id": "sc-bastia",
+   "canonical_name": "SC Bastia",
+   "country": "FRA"
+  },
+  "te673": {
+   "club_id": "fc-metz",
+   "canonical_name": "FC Metz",
+   "country": "FRA"
+  },
+  "te516": {
+   "club_id": "ea-guingamp",
+   "canonical_name": "EA Guingamp",
+   "country": "FRA"
+  },
+  "te75": {
+   "club_id": "aj-auxerre",
+   "canonical_name": "AJ Auxerre",
+   "country": "FRA"
+  },
+  "te1191": {
+   "club_id": "le-mans-fc",
+   "canonical_name": "Le Mans FC",
+   "country": "FRA"
+  },
+  "te36": {
+   "club_id": "ac-ajaccio",
+   "canonical_name": "AC Ajaccio",
+   "country": "FRA"
+  },
+  "te1408": {
+   "club_id": "ogc-nice",
+   "canonical_name": "OGC Nice",
+   "country": "FRA"
+  },
+  "te1540": {
+   "club_id": "racing-strasbourg",
+   "canonical_name": "Racing Strasbourg",
+   "country": "FRA"
+  },
+  "te562": {
+   "club_id": "estac-troyes",
+   "canonical_name": "ESTAC Troyes",
+   "country": "FRA"
+  },
+  "te18944": {
+   "club_id": "aviron-bayonnais",
+   "canonical_name": "Aviron Bayonnais",
+   "country": "FRA"
+  },
+  "te20462": {
+   "club_id": "esa-brive",
+   "canonical_name": "ESA Brive",
+   "country": "FRA"
+  },
+  "te1188": {
+   "club_id": "lb-chateauroux",
+   "canonical_name": "LB Châteauroux",
+   "country": "FRA"
+  },
+  "te632": {
+   "club_id": "fc-gueugnon",
+   "canonical_name": "FC Gueugnon",
+   "country": "FRA"
+  },
+  "te1744": {
+   "club_id": "sm-caen",
+   "canonical_name": "SM Caen",
+   "country": "FRA"
+  },
+  "te647": {
+   "club_id": "fc-istres",
+   "canonical_name": "FC Istres",
+   "country": "FRA"
+  },
+  "te101928": {
+   "club_id": "us-langueux",
+   "canonical_name": "US Langueux",
+   "country": "FRA"
+  },
+  "te137": {
+   "club_id": "as-nancy-lorraine",
+   "canonical_name": "AS Nancy Lorraine",
+   "country": "FRA"
+  },
+  "te101854": {
+   "club_id": "us-vermelles",
+   "canonical_name": "US Vermelles",
+   "country": "FRA"
+  },
+  "te1252": {
+   "club_id": "lyon-la-duchere",
+   "canonical_name": "Lyon-La Duchère",
+   "country": "FRA"
+  },
+  "te663": {
+   "club_id": "fc-lorient",
+   "canonical_name": "FC Lorient",
+   "country": "FRA"
+  },
+  "te2042": {
+   "club_id": "valenciennes-fc",
+   "canonical_name": "Valenciennes FC",
+   "country": "FRA"
+  },
+  "te435": {
+   "club_id": "cs-sedan",
+   "canonical_name": "CS Sedan",
+   "country": "FRA"
+  },
+  "te1367": {
+   "club_id": "nimes-olympique",
+   "canonical_name": "Nîmes Olympique",
+   "country": "FRA"
+  },
+  "te1627": {
+   "club_id": "sas-epinal",
+   "canonical_name": "SAS Épinal",
+   "country": "FRA"
+  },
+  "te1193": {
+   "club_id": "le-poire-sur-vie-vf",
+   "canonical_name": "Le Poiré-sur-Vie VF",
+   "country": "FRA"
+  },
+  "te321": {
+   "club_id": "usja-carquefou",
+   "canonical_name": "USJA Carquefou",
+   "country": "FRA"
+  },
+  "te100": {
+   "club_id": "amiens-sc",
+   "canonical_name": "Amiens SC",
+   "country": "FRA"
+  },
+  "te916": {
+   "club_id": "grenoble-foot-38",
+   "canonical_name": "Grenoble Foot 38",
+   "country": "FRA"
+  },
+  "te1190": {
+   "club_id": "havre-ac",
+   "canonical_name": "Havre AC",
+   "country": "FRA"
+  },
+  "te555": {
+   "club_id": "montlucon-football",
+   "canonical_name": "Montluçon Football",
+   "country": "FRA"
+  },
+  "te881": {
+   "club_id": "gazelec-fc-ajaccio",
+   "canonical_name": "Gazélec FC Ajaccio",
+   "country": "FRA"
+  },
+  "te18923": {
+   "club_id": "rodez-af",
+   "canonical_name": "Rodez AF",
+   "country": "FRA"
+  },
+  "te2017": {
+   "club_id": "us-boulogne",
+   "canonical_name": "US Boulogne",
+   "country": "FRA"
+  },
+  "te20122": {
+   "club_id": "fcm-aubervilliers",
+   "canonical_name": "FCM Aubervilliers",
+   "country": "FRA"
+  },
+  "te423": {
+   "club_id": "thonon-evian-ggfc",
+   "canonical_name": "Thonon Évian GGFC",
+   "country": "FRA"
+  },
+  "te2064": {
+   "club_id": "fc-vesoul",
+   "canonical_name": "FC Vesoul",
+   "country": "FRA"
+  },
+  "te1509": {
+   "club_id": "us-quevilly-rouen",
+   "canonical_name": "US Quevilly-Rouen",
+   "country": "FRA"
+  },
+  "te37": {
+   "club_id": "ac-arles-avignon",
+   "canonical_name": "AC Arles-Avignon",
+   "country": "FRA"
+  },
+  "te1806": {
+   "club_id": "stade-brestois-29",
+   "canonical_name": "Stade Brestois 29",
+   "country": "FRA"
+  },
+  "te31820": {
+   "club_id": "su-agen",
+   "canonical_name": "SU Agen",
+   "country": "FRA"
+  },
+  "te669": {
+   "club_id": "fc-martigues",
+   "canonical_name": "FC Martigues",
+   "country": "FRA"
+  },
+  "te104": {
+   "club_id": "angers-sco",
+   "canonical_name": "Angers SCO",
+   "country": "FRA"
+  },
+  "te482": {
+   "club_id": "dijon-fco",
+   "canonical_name": "Dijon FCO",
+   "country": "FRA"
+  },
+  "te47312": {
+   "club_id": "saint-colomban-locmine",
+   "canonical_name": "Saint-Colomban Locminé",
+   "country": "FRA"
+  },
+  "te47310": {
+   "club_id": "sable-fc",
+   "canonical_name": "Sablé FC",
+   "country": "FRA"
+  },
+  "te1810": {
+   "club_id": "stade-de-reims",
+   "canonical_name": "Stade de Reims",
+   "country": "FRA"
+  },
+  "te20154": {
+   "club_id": "arras-football",
+   "canonical_name": "Arras Football",
+   "country": "FRA"
+  },
+  "te18120": {
+   "club_id": "wasquehal-football",
+   "canonical_name": "Wasquehal Football",
+   "country": "FRA"
+  },
+  "te368": {
+   "club_id": "chamois-niortais",
+   "canonical_name": "Chamois Niortais",
+   "country": "FRA"
+  },
+  "te2016": {
+   "club_id": "us-avranches",
+   "canonical_name": "US Avranches",
+   "country": "FRA"
+  },
+  "te30475": {
+   "club_id": "vendee-les-herbiers",
+   "canonical_name": "Vendée Les Herbiers",
+   "country": "FRA"
+  },
+  "te19820": {
+   "club_id": "gsi-pontivy",
+   "canonical_name": "GSI Pontivy",
+   "country": "FRA"
+  },
+  "te21916": {
+   "club_id": "fc-villefranche-beaujolais",
+   "canonical_name": "FC Villefranche Beaujolais",
+   "country": "FRA"
+  },
+  "te18276": {
+   "club_id": "us-orleans",
+   "canonical_name": "US Orléans",
+   "country": "FRA"
+  },
+  "te162766": {
+   "club_id": "esa-linas-montlhery",
+   "canonical_name": "ESA Linas-Montlhéry",
+   "country": "FRA"
+  },
+  "te18924": {
+   "club_id": "pau-fc",
+   "canonical_name": "Pau FC",
+   "country": "FRA"
+  },
+  "te392": {
+   "club_id": "clermont-foot-63",
+   "canonical_name": "Clermont Foot 63",
+   "country": "FRA"
+  },
+  "te25120": {
+   "club_id": "entente-feignies-aulnoye",
+   "canonical_name": "Entente Feignies Aulnoye",
+   "country": "FRA"
+  },
+  "te2047": {
+   "club_id": "vannes-oc",
+   "canonical_name": "Vannes OC",
+   "country": "FRA"
+  },
+  "te209845": {
+   "club_id": "us-pays-de-cassel",
+   "canonical_name": "US Pays de Cassel",
+   "country": "FRA"
+  },
+  "te256607": {
+   "club_id": "us-revel",
+   "canonical_name": "US Revel",
+   "country": "FRA"
+  },
+  "te212097": {
+   "club_id": "fc-espaly",
+   "canonical_name": "FC Espaly",
+   "country": "FRA"
+  },
+  "te19125": {
+   "club_id": "stade-briochin",
+   "canonical_name": "Stade Briochin",
+   "country": "FRA"
+  },
+  "te18119": {
+   "club_id": "usl-dunkerque",
+   "canonical_name": "USL Dunkerque",
+   "country": "FRA"
+  },
+  "te1456": {
+   "club_id": "paris-fc",
+   "canonical_name": "Paris FC",
+   "country": "FRA"
+  },
+  "te21618": {
+   "club_id": "vendee-fontenay",
+   "canonical_name": "Vendée Fontenay",
+   "country": "FRA"
+  },
+  "te1552": {
+   "club_id": "real-valladolid",
+   "canonical_name": "Real Valladolid",
+   "country": "ESP"
+  },
+  "te1262": {
+   "club_id": "malaga-cf",
+   "canonical_name": "Málaga CF",
+   "country": "ESP"
+  },
+  "te560": {
+   "club_id": "rcd-espanyol",
+   "canonical_name": "RCD Espanyol",
+   "country": "ESP"
+  },
+  "te1553": {
+   "club_id": "real-zaragoza",
+   "canonical_name": "Real Zaragoza",
+   "country": "ESP"
+  },
+  "te81": {
+   "club_id": "albacete",
+   "canonical_name": "Albacete",
+   "country": "ESP"
+  },
+  "te306": {
+   "club_id": "ca-osasuna",
+   "canonical_name": "CA Osasuna",
+   "country": "ESP"
+  },
+  "te1546": {
+   "club_id": "real-murcia",
+   "canonical_name": "Real Murcia",
+   "country": "ESP"
+  },
+  "te1980": {
+   "club_id": "ud-ss-reyes",
+   "canonical_name": "UD SS Reyes",
+   "country": "ESP"
+  },
+  "te17575": {
+   "club_id": "cd-leganes",
+   "canonical_name": "CD Leganés",
+   "country": "ESP"
+  },
+  "te1666": {
+   "club_id": "sd-eibar",
+   "canonical_name": "SD Eibar",
+   "country": "ESP"
+  },
+  "te344": {
+   "club_id": "cd-numancia",
+   "canonical_name": "CD Numancia",
+   "country": "ESP"
+  },
+  "te1207": {
+   "club_id": "levante-ud",
+   "canonical_name": "Levante UD",
+   "country": "ESP"
+  },
+  "te350": {
+   "club_id": "cd-tenerife",
+   "canonical_name": "CD Tenerife",
+   "country": "ESP"
+  },
+  "te309": {
+   "club_id": "cadiz-cf",
+   "canonical_name": "Cádiz CF",
+   "country": "ESP"
+  },
+  "te327": {
+   "club_id": "cd-alaves",
+   "canonical_name": "CD Alavés",
+   "country": "ESP"
+  },
+  "te886": {
+   "club_id": "gimnastic-de-tarragona",
+   "canonical_name": "Gimnàstic de Tarragona",
+   "country": "ESP"
+  },
+  "te1555": {
+   "club_id": "recreativo-huelva",
+   "canonical_name": "Recreativo Huelva",
+   "country": "ESP"
+  },
+  "te13854": {
+   "club_id": "ecija-balompie",
+   "canonical_name": "Écija Balompié",
+   "country": "ESP"
+  },
+  "te1973": {
+   "club_id": "ud-almeria",
+   "canonical_name": "UD Almería",
+   "country": "ESP"
+  },
+  "te92": {
+   "club_id": "alicante-cf",
+   "canonical_name": "Alicante CF",
+   "country": "ESP"
+  },
+  "te1779": {
+   "club_id": "sporting-gijon",
+   "canonical_name": "Sporting Gijón",
+   "country": "ESP"
+  },
+  "te1551": {
+   "club_id": "real-union",
+   "canonical_name": "Real Unión",
+   "country": "ESP"
+  },
+  "te2163": {
+   "club_id": "xerez-cd",
+   "canonical_name": "Xerez CD",
+   "country": "ESP"
+  },
+  "te18969": {
+   "club_id": "ad-alcorcon",
+   "canonical_name": "AD Alcorcón",
+   "country": "ESP"
+  },
+  "te972": {
+   "club_id": "hercules-cf",
+   "canonical_name": "Hércules CF",
+   "country": "ESP"
+  },
+  "te1535": {
+   "club_id": "rayo-vallecano",
+   "canonical_name": "Rayo Vallecano",
+   "country": "ESP"
+  },
+  "te1670": {
+   "club_id": "sd-ponferradina",
+   "canonical_name": "SD Ponferradina",
+   "country": "ESP"
+  },
+  "te328": {
+   "club_id": "cd-alcoyano",
+   "canonical_name": "CD Alcoyano",
+   "country": "ESP"
+  },
+  "te538": {
+   "club_id": "elche-cf",
+   "canonical_name": "Elche CF",
+   "country": "ESP"
+  },
+  "te21001": {
+   "club_id": "olimpic-xativa",
+   "canonical_name": "Olímpic Xàtiva",
+   "country": "ESP"
+  },
+  "te411": {
+   "club_id": "cordoba-cf",
+   "canonical_name": "Córdoba CF",
+   "country": "ESP"
+  },
+  "te41619": {
+   "club_id": "ue-cornella",
+   "canonical_name": "UE Cornellà",
+   "country": "ESP"
+  },
+  "te1975": {
+   "club_id": "ud-las-palmas",
+   "canonical_name": "UD Las Palmas",
+   "country": "ESP"
+  },
+  "te18975": {
+   "club_id": "cultural-leonesa",
+   "canonical_name": "Cultural Leonesa",
+   "country": "ESP"
+  },
+  "te19830": {
+   "club_id": "cf-fuenlabrada",
+   "canonical_name": "CF Fuenlabrada",
+   "country": "ESP"
+  },
+  "te1667": {
+   "club_id": "sd-huesca",
+   "canonical_name": "SD Huesca",
+   "country": "ESP"
+  },
+  "te31572": {
+   "club_id": "ud-melilla",
+   "canonical_name": "UD Melilla",
+   "country": "ESP"
+  },
+  "te144959": {
+   "club_id": "unionistas-cf",
+   "canonical_name": "Unionistas CF",
+   "country": "ESP"
+  },
+  "te18447": {
+   "club_id": "cp-cacereno",
+   "canonical_name": "CP Cacereño",
+   "country": "ESP"
+  },
+  "te19": {
+   "club_id": "1-fc-union-berlin",
+   "canonical_name": "1. FC Union Berlin",
+   "country": "GER"
+  },
+  "te43443": {
+   "club_id": "arandina-cf",
+   "canonical_name": "Arandina CF",
+   "country": "ESP"
+  },
+  "te165906": {
+   "club_id": "deportiva-minera",
+   "canonical_name": "Deportiva Minera",
+   "country": "ESP"
+  },
+  "te13858": {
+   "club_id": "real-oviedo",
+   "canonical_name": "Real Oviedo",
+   "country": "ESP"
+  },
+  "te1887": {
+   "club_id": "cf-talavera",
+   "canonical_name": "CF Talavera",
+   "country": "ESP"
+  },
+  "te1970": {
+   "club_id": "ub-conquense",
+   "canonical_name": "UB Conquense",
+   "country": "ESP"
+  },
+  "te17859": {
+   "club_id": "cd-ourense",
+   "canonical_name": "CD Ourense",
+   "country": "ESP"
+  },
+  "te1242": {
+   "club_id": "lorca-deportiva",
+   "canonical_name": "Lorca Deportiva",
+   "country": "ESP"
+  },
+  "te905": {
+   "club_id": "granada-74-cf",
+   "canonical_name": "Granada 74 CF",
+   "country": "ESP"
+  },
+  "te13857": {
+   "club_id": "orihuela-cf",
+   "canonical_name": "Orihuela CF",
+   "country": "ESP"
+  },
+  "te28961": {
+   "club_id": "marbella-fc",
+   "canonical_name": "Marbella FC",
+   "country": "ESP"
+  },
+  "te2004": {
+   "club_id": "universidad-las-palmas",
+   "canonical_name": "Universidad Las Palmas",
+   "country": "ESP"
+  },
+  "te951": {
+   "club_id": "hannover-96",
+   "canonical_name": "Hannover 96",
+   "country": "GER"
+  },
+  "te1544": {
+   "club_id": "real-jaen",
+   "canonical_name": "Real Jaén",
+   "country": "ESP"
+  },
+  "te13862": {
+   "club_id": "ue-sant-andreu",
+   "canonical_name": "UE Sant Andreu",
+   "country": "ESP"
+  },
+  "te352": {
+   "club_id": "ce-l-hospitalet",
+   "canonical_name": "CE L'Hospitalet",
+   "country": "ESP"
+  },
+  "te366": {
+   "club_id": "cf-reus-deportiu",
+   "canonical_name": "CF Reus Deportiu",
+   "country": "ESP"
+  },
+  "te31004": {
+   "club_id": "cd-guijuelo",
+   "canonical_name": "CD Guijuelo",
+   "country": "ESP"
+  },
+  "te17917": {
+   "club_id": "lleida-cf",
+   "canonical_name": "Lleida CF",
+   "country": "ESP"
+  },
+  "te169569": {
+   "club_id": "cd-cardassar",
+   "canonical_name": "CD Cardassar",
+   "country": "ESP"
+  },
+  "te18080": {
+   "club_id": "rayo-majadahonda",
+   "canonical_name": "Rayo Majadahonda",
+   "country": "ESP"
+  },
+  "te86153": {
+   "club_id": "sd-almazan",
+   "canonical_name": "SD Almazán",
+   "country": "ESP"
+  },
+  "te140637": {
+   "club_id": "cd-arenteiro",
+   "canonical_name": "CD Arenteiro",
+   "country": "ESP"
+  },
+  "te13846": {
+   "club_id": "cd-lugo",
+   "canonical_name": "CD Lugo",
+   "country": "ESP"
+  },
+  "te56261": {
+   "club_id": "ue-vic",
+   "canonical_name": "UE Vic",
+   "country": "ESP"
+  },
+  "te13850": {
+   "club_id": "atletico-baleares",
+   "canonical_name": "Atlético Baleares",
+   "country": "ESP"
+  },
+  "te2079": {
+   "club_id": "vfl-bochum",
+   "canonical_name": "VfL Bochum",
+   "country": "GER"
+  },
+  "te953": {
+   "club_id": "hansa-rostock",
+   "canonical_name": "Hansa Rostock",
+   "country": "GER"
+  },
+  "te977": {
+   "club_id": "hertha-bsc",
+   "canonical_name": "Hertha BSC",
+   "country": "GER"
+  },
+  "te6": {
+   "club_id": "1-fc-kaiserslautern",
+   "canonical_name": "1. FC Kaiserslautern",
+   "country": "GER"
+  },
+  "te1943": {
+   "club_id": "1860-munich",
+   "canonical_name": "1860 Munich",
+   "country": "GER"
+  },
+  "te260": {
+   "club_id": "borussia-neunkirchen",
+   "canonical_name": "Borussia Neunkirchen",
+   "country": "GER"
+  },
+  "te12": {
+   "club_id": "1-fc-nuremberg",
+   "canonical_name": "1. FC Nuremberg",
+   "country": "GER"
+  },
+  "te86": {
+   "club_id": "alemannia-aachen",
+   "canonical_name": "Alemannia Aachen",
+   "country": "GER"
+  },
+  "te124": {
+   "club_id": "arminia-bielefeld",
+   "canonical_name": "Arminia Bielefeld",
+   "country": "GER"
+  },
+  "te21": {
+   "club_id": "1-fsv-mainz-05",
+   "canonical_name": "1. FSV Mainz 05",
+   "country": "GER"
+  },
+  "te19610": {
+   "club_id": "tsv-volpke",
+   "canonical_name": "TSV Völpke",
+   "country": "GER"
+  },
+  "te2083": {
+   "club_id": "vfl-osnabruck",
+   "canonical_name": "VfL Osnabrück",
+   "country": "GER"
+  },
+  "te1322": {
+   "club_id": "msv-duisburg",
+   "canonical_name": "MSV Duisburg",
+   "country": "GER"
+  },
+  "te17514": {
+   "club_id": "msv-1919-neuruppin",
+   "canonical_name": "MSV 1919 Neuruppin",
+   "country": "GER"
+  },
+  "te553": {
+   "club_id": "erzgebirge-aue",
+   "canonical_name": "Erzgebirge Aue",
+   "country": "GER"
+  },
+  "te702": {
+   "club_id": "fc-st-pauli",
+   "canonical_name": "FC St. Pauli",
+   "country": "GER"
+  },
+  "te545": {
+   "club_id": "energie-cottbus",
+   "canonical_name": "Energie Cottbus",
+   "country": "GER"
+  },
+  "te1109": {
+   "club_id": "karlsruher-sc",
+   "canonical_name": "Karlsruher SC",
+   "country": "GER"
+  },
+  "te2125": {
+   "club_id": "wacker-burghausen",
+   "canonical_name": "Wacker Burghausen",
+   "country": "GER"
+  },
+  "te2157": {
+   "club_id": "wuppertaler-sv",
+   "canonical_name": "Wuppertaler SV",
+   "country": "GER"
+  },
+  "te1582": {
+   "club_id": "rot-weiss-erfurt",
+   "canonical_name": "Rot-Weiß Erfurt",
+   "country": "GER"
+  },
+  "te29700": {
+   "club_id": "spvgg-neckarelz",
+   "canonical_name": "SpVgg Neckarelz",
+   "country": "GER"
+  },
+  "te1586": {
+   "club_id": "rot-weiss-oberhausen",
+   "canonical_name": "Rot-Weiß Oberhausen",
+   "country": "GER"
+  },
+  "te1787": {
+   "club_id": "spvgg-greuther-furth",
+   "canonical_name": "SpVgg Greuther Fürth",
+   "country": "GER"
+  },
+  "te874": {
+   "club_id": "germania-windeck",
+   "canonical_name": "Germania Windeck",
+   "country": "GER"
+  },
+  "te528": {
+   "club_id": "eintracht-braunschweig",
+   "canonical_name": "Eintracht Braunschweig",
+   "country": "GER"
+  },
+  "te644": {
+   "club_id": "fc-ingolstadt-04",
+   "canonical_name": "FC Ingolstadt 04",
+   "country": "GER"
+  },
+  "te826": {
+   "club_id": "fortuna-dusseldorf",
+   "canonical_name": "Fortuna Düsseldorf",
+   "country": "GER"
+  },
+  "te1070": {
+   "club_id": "jahn-regensburg",
+   "canonical_name": "Jahn Regensburg",
+   "country": "GER"
+  },
+  "te13286": {
+   "club_id": "schwarz-weiss-rehden",
+   "canonical_name": "Schwarz-Weiß Rehden",
+   "country": "GER"
+  },
+  "te1651": {
+   "club_id": "sc-paderborn-07",
+   "canonical_name": "SC Paderborn 07",
+   "country": "GER"
+  },
+  "te1498": {
+   "club_id": "preussen-munster",
+   "canonical_name": "Preußen Münster",
+   "country": "GER"
+  },
+  "te1852": {
+   "club_id": "sv-darmstadt-98",
+   "canonical_name": "SV Darmstadt 98",
+   "country": "GER"
+  },
+  "te679": {
+   "club_id": "fc-nottingen",
+   "canonical_name": "FC Nöttingen",
+   "country": "GER"
+  },
+  "te608": {
+   "club_id": "fc-carl-zeiss-jena",
+   "canonical_name": "FC Carl Zeiss Jena",
+   "country": "GER"
+  },
+  "te375": {
+   "club_id": "chemnitzer-fc",
+   "canonical_name": "Chemnitzer FC",
+   "country": "GER"
+  },
+  "te13276": {
+   "club_id": "sv-drochtersen-assel",
+   "canonical_name": "SV Drochtersen/Assel",
+   "country": "GER"
+  },
+  "te65347": {
+   "club_id": "sv-rodinghausen",
+   "canonical_name": "SV Rödinghausen",
+   "country": "GER"
+  },
+  "te141365": {
+   "club_id": "1-fc-duren",
+   "canonical_name": "1. FC Düren",
+   "country": "GER"
+  },
+  "te995": {
+   "club_id": "holstein-kiel",
+   "canonical_name": "Holstein Kiel",
+   "country": "GER"
+  },
+  "te13221": {
+   "club_id": "bremer-sv",
+   "canonical_name": "Bremer SV",
+   "country": "GER"
+  },
+  "te17522": {
+   "club_id": "viktoria-koln",
+   "canonical_name": "Viktoria Köln",
+   "country": "GER"
+  },
+  "te15": {
+   "club_id": "1-fc-saarbrucken",
+   "canonical_name": "1. FC Saarbrücken",
+   "country": "GER"
+  },
+  "te1798": {
+   "club_id": "ssv-ulm-1846",
+   "canonical_name": "SSV Ulm 1846",
+   "country": "GER"
+  },
+  "te1873": {
+   "club_id": "sv-wehen-wiesbaden",
+   "canonical_name": "SV Wehen Wiesbaden",
+   "country": "GER"
+  },
+  "te525": {
+   "club_id": "egc-wirges",
+   "canonical_name": "EGC Wirges",
+   "country": "GER"
+  },
+  "te2070": {
+   "club_id": "vfb-lubeck",
+   "canonical_name": "VfB Lübeck",
+   "country": "GER"
+  },
+  "te1789": {
+   "club_id": "spvgg-unterhaching",
+   "canonical_name": "SpVgg Unterhaching",
+   "country": "GER"
+  },
+  "te1941": {
+   "club_id": "tsg-thannhausen",
+   "canonical_name": "TSG Thannhausen",
+   "country": "GER"
+  },
+  "te11": {
+   "club_id": "1-fc-magdeburg",
+   "canonical_name": "1. FC Magdeburg",
+   "country": "GER"
+  },
+  "te1583": {
+   "club_id": "rot-weiss-essen",
+   "canonical_name": "Rot-Weiss Essen",
+   "country": "GER"
+  },
+  "te1791": {
+   "club_id": "spvgg-weiden",
+   "canonical_name": "SpVgg Weiden",
+   "country": "GER"
+  },
+  "te1127": {
+   "club_id": "kickers-offenbach",
+   "canonical_name": "Kickers Offenbach",
+   "country": "GER"
+  },
+  "te1868": {
+   "club_id": "sv-sandhausen",
+   "canonical_name": "SV Sandhausen",
+   "country": "GER"
+  },
+  "te515": {
+   "club_id": "dynamo-dresden",
+   "canonical_name": "Dynamo Dresden",
+   "country": "GER"
+  },
+  "te680": {
+   "club_id": "fc-oberneuland",
+   "canonical_name": "FC Oberneuland",
+   "country": "GER"
+  },
+  "te2088": {
+   "club_id": "vfr-aalen",
+   "canonical_name": "VfR Aalen",
+   "country": "GER"
+  },
+  "te1875": {
+   "club_id": "sv-wilhelmshaven",
+   "canonical_name": "SV Wilhelmshaven",
+   "country": "GER"
+  },
+  "te1838": {
+   "club_id": "stuttgarter-kickers",
+   "canonical_name": "Stuttgarter Kickers",
+   "country": "GER"
+  },
+  "te533": {
+   "club_id": "eintracht-trier",
+   "canonical_name": "Eintracht Trier",
+   "country": "GER"
+  },
+  "te1772": {
+   "club_id": "sportfreunde-lotte",
+   "canonical_name": "Sportfreunde Lotte",
+   "country": "GER"
+  },
+  "te134027": {
+   "club_id": "1-fc-rielasingen-arlen",
+   "canonical_name": "1. FC Rielasingen-Arlen",
+   "country": "GER"
+  },
+  "te1122": {
+   "club_id": "kfc-uerdingen-05",
+   "canonical_name": "KFC Uerdingen 05",
+   "country": "GER"
+  },
+  "te86340": {
+   "club_id": "tsv-schott-mainz",
+   "canonical_name": "TSV Schott Mainz",
+   "country": "GER"
+  },
+  "te20493": {
+   "club_id": "1-fc-phonix-lubeck",
+   "canonical_name": "1. FC Phönix Lübeck",
+   "country": "GER"
+  },
+  "te17792": {
+   "club_id": "us-alessandria-1912",
+   "canonical_name": "US Alessandria 1912",
+   "country": "ITA"
+  },
+  "te17659": {
+   "club_id": "uda-gramenet",
+   "canonical_name": "UDA Gramenet",
+   "country": "ESP"
+  },
+  "te17681": {
+   "club_id": "ciudad-de-murcia",
+   "canonical_name": "Ciudad de Murcia",
+   "country": "ESP"
+  },
+  "te17110": {
+   "club_id": "zamora-cf",
+   "canonical_name": "Zamora CF",
+   "country": "ESP"
+  },
+  "te362": {
+   "club_id": "cf-badalona",
+   "canonical_name": "CF Badalona",
+   "country": "ESP"
+  },
+  "te13841": {
+   "club_id": "benidorm-cd",
+   "canonical_name": "Benidorm CD",
+   "country": "ESP"
+  },
+  "te20281": {
+   "club_id": "ad-ceuta",
+   "canonical_name": "AD Ceuta",
+   "country": "ESP"
+  },
+  "te18967": {
+   "club_id": "fc-cartagena",
+   "canonical_name": "FC Cartagena",
+   "country": "ESP"
+  },
+  "te37223": {
+   "club_id": "cf-villanovense",
+   "canonical_name": "CF Villanovense",
+   "country": "ESP"
+  },
+  "te140651": {
+   "club_id": "ud-ibiza",
+   "canonical_name": "UD Ibiza",
+   "country": "ESP"
+  },
+  "te340": {
+   "club_id": "linares-deportivo",
+   "canonical_name": "Linares Deportivo",
+   "country": "ESP"
+  },
+  "te161889": {
+   "club_id": "cf-intercity",
+   "canonical_name": "CF Intercity",
+   "country": "ESP"
+  },
+  "te55890": {
+   "club_id": "ad-ceuta-fc",
+   "canonical_name": "AD Ceuta FC",
+   "country": "ESP"
+  },
+  "te24764": {
+   "club_id": "ud-barbastro",
+   "canonical_name": "UD Barbastro",
+   "country": "ESP"
+  },
+  "te19466": {
+   "club_id": "cd-guadalajara",
+   "canonical_name": "CD Guadalajara",
+   "country": "ESP"
+  },
+  "te1055": {
+   "club_id": "internacional",
+   "canonical_name": "Internacional",
+   "country": "BRA"
+  },
+  "te1111": {
+   "club_id": "karpaty-lviv",
+   "canonical_name": "Karpaty Lviv",
+   "country": "UKR"
+  },
+  "te1114": {
+   "club_id": "kashima-antlers",
+   "canonical_name": "Kashima Antlers",
+   "country": "JPN"
+  },
+  "te1119": {
+   "club_id": "kayserispor",
+   "canonical_name": "Kayserispor",
+   "country": "TUR"
+  },
+  "te12922": {
+   "club_id": "f91-dudelange",
+   "canonical_name": "F91 Dudelange",
+   "country": "LUX"
+  },
+  "te131": {
+   "club_id": "fc-petrzalka",
+   "canonical_name": "FC Petržalka",
+   "country": "SVK"
+  },
+  "te1348": {
+   "club_id": "neftchi-baku-pfk",
+   "canonical_name": "Neftchi Baku PFK",
+   "country": "AZE"
+  },
+  "te1401": {
+   "club_id": "odds-bk",
+   "canonical_name": "Odds BK",
+   "country": "NOR"
+  },
+  "te1406": {
+   "club_id": "ofk-beograd",
+   "canonical_name": "OFK Beograd",
+   "country": "SRB"
+  },
+  "te1433": {
+   "club_id": "os-belenenses",
+   "canonical_name": "Os Belenenses",
+   "country": "POR"
+  },
+  "te1530": {
+   "club_id": "rapid-bucuresti",
+   "canonical_name": "Rapid Bucureşti",
+   "country": "ROU"
+  },
+  "te1564": {
+   "club_id": "rio-ave-fc",
+   "canonical_name": "Rio Ave FC",
+   "country": "POR"
+  },
+  "te1566": {
+   "club_id": "river-plate",
+   "canonical_name": "River Plate",
+   "country": "ARG"
+  },
+  "te159283": {
+   "club_id": "inter-miami-cf",
+   "canonical_name": "Inter Miami CF",
+   "country": "USA"
+  },
+  "te1612": {
+   "club_id": "san-lorenzo",
+   "canonical_name": "San Lorenzo",
+   "country": "ARG"
+  },
+  "te1623": {
+   "club_id": "santos-fc",
+   "canonical_name": "Santos FC",
+   "country": "BRA"
+  },
+  "te1674": {
+   "club_id": "seongnam-fc",
+   "canonical_name": "Seongnam FC",
+   "country": "KOR"
+  },
+  "te1697": {
+   "club_id": "sigma-olomouc",
+   "canonical_name": "Sigma Olomouc",
+   "country": "CZE"
+  },
+  "te17335": {
+   "club_id": "al-ahly-sc",
+   "canonical_name": "Al Ahly SC",
+   "country": "EGY"
+  },
+  "te17395": {
+   "club_id": "al-sadd",
+   "canonical_name": "Al Sadd",
+   "country": "QAT"
+  },
+  "te175": {
+   "club_id": "austria-wien",
+   "canonical_name": "Austria Wien",
+   "country": "AUT"
+  },
+  "te17636": {
+   "club_id": "seattle-sounders",
+   "canonical_name": "Seattle Sounders",
+   "country": "USA"
+  },
+  "te17723": {
+   "club_id": "mamelodi-sundowns",
+   "canonical_name": "Mamelodi Sundowns",
+   "country": "RSA"
+  },
+  "te17757": {
+   "club_id": "hapoel-be-er-sheva",
+   "canonical_name": "Hapoel Be'er Sheva",
+   "country": "ISR"
+  },
+  "te17759": {
+   "club_id": "al-jazira-club",
+   "canonical_name": "Al Jazira Club",
+   "country": "UAE"
+  },
+  "te17879": {
+   "club_id": "raja-casablanca",
+   "canonical_name": "Raja Casablanca",
+   "country": "MAR"
+  },
+  "te18126": {
+   "club_id": "umf-stjarnan",
+   "canonical_name": "UMF Stjarnan",
+   "country": "ISL"
+  },
+  "te1836": {
+   "club_id": "stromsgodset-if",
+   "canonical_name": "Strømsgodset IF",
+   "country": "NOR"
+  },
+  "te1837": {
+   "club_id": "sturm-graz",
+   "canonical_name": "Sturm Graz",
+   "country": "AUT"
+  },
+  "te18517": {
+   "club_id": "fc-differdange-03",
+   "canonical_name": "FC Differdange 03",
+   "country": "LUX"
+  },
+  "te18604": {
+   "club_id": "msk-puchov",
+   "canonical_name": "MŠK Púchov",
+   "country": "SVK"
+  },
+  "te1900": {
+   "club_id": "fc-zlin",
+   "canonical_name": "FC Zlín",
+   "country": "CZE"
+  },
+  "te19319": {
+   "club_id": "guangzhou-fc",
+   "canonical_name": "Guangzhou FC",
+   "country": "CHN"
+  },
+  "te19411": {
+   "club_id": "tp-mazembe",
+   "canonical_name": "TP Mazembe",
+   "country": "COD"
+  },
+  "te19487": {
+   "club_id": "gabala-fk",
+   "canonical_name": "Gabala FK",
+   "country": "AZE"
+  },
+  "te1969": {
+   "club_id": "uanl-tigres",
+   "canonical_name": "UANL Tigres",
+   "country": "MEX"
+  },
+  "te1988": {
+   "club_id": "ulsan-hd-fc",
+   "canonical_name": "Ulsan HD FC",
+   "country": "KOR"
+  },
+  "te20043": {
+   "club_id": "auckland-city-fc",
+   "canonical_name": "Auckland City FC",
+   "country": "NZL"
+  },
+  "te2112": {
+   "club_id": "vojvodina",
+   "canonical_name": "Vojvodina",
+   "country": "SRB"
+  },
+  "te243": {
+   "club_id": "boca-juniors",
+   "canonical_name": "Boca Juniors",
+   "country": "ARG"
+  },
+  "te262": {
+   "club_id": "botafogo-rj",
+   "canonical_name": "Botafogo - RJ",
+   "country": "BRA"
+  },
+  "te279": {
+   "club_id": "brondby-if",
+   "canonical_name": "Brøndby IF",
+   "country": "DEN"
+  },
+  "te33": {
+   "club_id": "aberdeen-fc",
+   "canonical_name": "Aberdeen FC",
+   "country": "SCO"
+  },
+  "te360": {
+   "club_id": "cf-america",
+   "canonical_name": "CF América",
+   "country": "MEX"
+  },
+  "te361": {
+   "club_id": "atlante",
+   "canonical_name": "Atlante",
+   "country": "MEX"
+  },
+  "te364": {
+   "club_id": "cf-pachuca",
+   "canonical_name": "CF Pachuca",
+   "country": "MEX"
+  },
+  "te426": {
+   "club_id": "cruz-azul",
+   "canonical_name": "Cruz Azul",
+   "country": "MEX"
+  },
+  "te46": {
+   "club_id": "academica-de-coimbra",
+   "canonical_name": "Académica de Coimbra",
+   "country": "POR"
+  },
+  "te477": {
+   "club_id": "derry-city",
+   "canonical_name": "Derry City",
+   "country": "IRL"
+  },
+  "te551": {
+   "club_id": "erciyesspor",
+   "canonical_name": "Erciyesspor",
+   "country": "TUR"
+  },
+  "te564": {
+   "club_id": "estudiantes",
+   "canonical_name": "Estudiantes",
+   "country": "ARG"
+  },
+  "te69852": {
+   "club_id": "cs-universitatea-craiova",
+   "canonical_name": "CS Universitatea Craiova",
+   "country": "ROU"
+  },
+  "te713": {
+   "club_id": "fc-vaslui",
+   "canonical_name": "FC Vaslui",
+   "country": "ROU"
+  },
+  "te779": {
+   "club_id": "fk-mlada-boleslav",
+   "canonical_name": "FK Mladá Boleslav",
+   "country": "CZE"
+  },
+  "te896": {
+   "club_id": "gloria-bistrita-old",
+   "canonical_name": "Gloria Bistrița (old)",
+   "country": "ROU"
+  },
+  "te915": {
+   "club_id": "gremio-porto-alegre",
+   "canonical_name": "Grêmio Porto Alegre",
+   "country": "BRA"
+  },
+  "te936": {
+   "club_id": "hajduk-split",
+   "canonical_name": "Hajduk Split",
+   "country": "CRO"
+  },
+  "te989": {
+   "club_id": "hnk-rijeka",
+   "canonical_name": "HNK Rijeka",
+   "country": "CRO"
   }
  }
 }

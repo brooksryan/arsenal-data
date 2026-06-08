@@ -46,6 +46,18 @@ COMP_MAP = {
     "co1181": ("uefa-super-cup", None),
     "co1235": ("fifa-club-world-cup", None),
     "co133": ("uefa-intertoto-cup", None),   # R3 names the 2006 edition
+    # --- European Cohort domestic competitions (B010) ---
+    "co111": ("ita-serie-a", None), "co113": ("ita-serie-b", None),
+    "co27": ("ita-coppa-italia", None), "co118": ("ita-supercoppa", None),
+    "co97": ("esp-primera-division", None), "co23": ("esp-copa-del-rey", None),
+    "co117": ("esp-supercopa", None),
+    "co12": ("ger-bundesliga", None), "co33": ("ger-dfb-pokal", None),
+    "co69": ("ger-ligapokal", None), "co1416": ("ger-supercup", None),
+    "co71": ("fra-ligue-1", None), "co29": ("fra-coupe-de-france", None),
+    "co30": ("fra-coupe-de-la-ligue", None),
+    "co1139": ("fra-trophee-des-champions", None),
+    "co15236": ("fifa-intercontinental-cup", None),
+    "co1494": ("fifa-intercontinental-cup", None),  # WFN dual id, same comp
 }
 EXCLUDED_COS = {"co4135"}
 NEW_COMPETITIONS = {
@@ -68,12 +80,29 @@ NEW_COMPETITIONS = {
                                "comp_type": "promotion-playoff", "tier": None},
     "uefa-intertoto-cup": {"name": "UEFA Intertoto Cup", "country": None,
                            "comp_type": "european", "tier": None},
+    "ita-serie-a": {"name": "Serie A", "country": "ITA", "comp_type": "league", "tier": 1},
+    "ita-serie-b": {"name": "Serie B", "country": "ITA", "comp_type": "league", "tier": 2},
+    "ita-coppa-italia": {"name": "Coppa Italia", "country": "ITA", "comp_type": "domestic-cup", "tier": None},
+    "ita-supercoppa": {"name": "Supercoppa Italiana", "country": "ITA", "comp_type": "super-cup", "tier": None},
+    "esp-primera-division": {"name": "Primera División", "country": "ESP", "comp_type": "league", "tier": 1},
+    "esp-copa-del-rey": {"name": "Copa del Rey", "country": "ESP", "comp_type": "domestic-cup", "tier": None},
+    "esp-supercopa": {"name": "Supercopa de España", "country": "ESP", "comp_type": "super-cup", "tier": None},
+    "ger-bundesliga": {"name": "Bundesliga", "country": "GER", "comp_type": "league", "tier": 1},
+    "ger-dfb-pokal": {"name": "DFB-Pokal", "country": "GER", "comp_type": "domestic-cup", "tier": None},
+    "ger-ligapokal": {"name": "DFB-Ligapokal", "country": "GER", "comp_type": "league-cup", "tier": None},
+    "ger-supercup": {"name": "DFL-Supercup", "country": "GER", "comp_type": "super-cup", "tier": None},
+    "fra-ligue-1": {"name": "Ligue 1", "country": "FRA", "comp_type": "league", "tier": 1},
+    "fra-coupe-de-france": {"name": "Coupe de France", "country": "FRA", "comp_type": "domestic-cup", "tier": None},
+    "fra-coupe-de-la-ligue": {"name": "Coupe de la Ligue", "country": "FRA", "comp_type": "league-cup", "tier": None},
+    "fra-trophee-des-champions": {"name": "Trophée des Champions", "country": "FRA", "comp_type": "super-cup", "tier": None},
+    "fifa-intercontinental-cup": {"name": "FIFA Intercontinental Cup", "country": None, "comp_type": "super-cup", "tier": None},
 }
 # Seam check (historian B007 lesson): a club-season league count under the
 # published fixture total is the WFN page-boundary-gap symptom (Brighton-Utd
 # Round 32 lived in the seam between two season pages).
 LEAGUE_EXPECTED = {"eng-premier-league": 38, "eng-championship": 46,
-                   "eng-league-one": 46}
+                   "eng-league-one": 46, "ita-serie-a": 38,
+                   "esp-primera-division": 38, "ger-bundesliga": 34}
 UEFA_CUP_LAST_SEASON = "2008-09"
 FA_REPLAY_LAST_SEASON = "2023-24"
 
@@ -269,6 +298,7 @@ def main() -> None:
                                   " later date (competition law)")
                 n_replays += 1
         elif (round_l in (crule.get("two_legged_rounds") or [])
+              or crule.get("two_legged_when_repeated")
               or (crule.get("european")
                   and round_l not in (crule.get("single_leg_rounds") or []))):
             if len(group) != 2:
