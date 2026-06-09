@@ -35,14 +35,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib.common import RAW_DIR, slugify
+from lib.throttle import wait_turn
 
 OUT = RAW_DIR / "B005-ars-fees"
 UA = "arsenal-data-research/1.0 (collection-window snapshot; brooksryan19@gmail.com)"
 # {{birth date and age|1997|12|19}} / {{birth date|df=y|1991|12|20}} /
 # {{birth year and age|2003}} — year is sufficient for the player_id suffix.
+# {{bda|1997|2|20}} is the widely-used alias for {{birth date and age}}
+# (Vanja Milinković-Savić, a real €1.75m signing the no-dob class was hiding).
 BIRTH_RE = re.compile(
-    r"\{\{\s*[Bb]irth (?:date|year)(?: and age)?\s*\|(?:[a-z]{2}=\w+\|)*"
-    r"\s*(\d{4})(?:\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2}))?")
+    r"\{\{\s*(?:[Bb]irth ?(?:date|year)(?: and age)?|[Bb]da)\s*\|"
+    r"(?:[a-z]{2}=\w+\|)*\s*(\d{4})(?:\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2}))?")
+    # 'birth ?date' optional space -> also matches {{birthdate and age|...}}
 
 
 def wiki_article_dob(title: str) -> tuple[str | None, int | None]:
@@ -50,6 +54,7 @@ def wiki_article_dob(title: str) -> tuple[str | None, int | None]:
            "&rvprop=content&rvslots=main&format=json&redirects=1&titles="
            + urllib.parse.quote(title))
     req = urllib.request.Request(api, headers={"User-Agent": UA})
+    wait_turn("wikipedia")   # shared cross-process Wikipedia budget
     with urllib.request.urlopen(req, timeout=20) as r:
         d = json.loads(r.read().decode("utf-8"))
     page = next(iter(d["query"]["pages"].values()))

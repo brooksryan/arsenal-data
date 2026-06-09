@@ -69,10 +69,22 @@ def main() -> None:
                 notes = (batch["notes"] + " | " if batch["notes"] else "") + gates_note
                 create_batch(root, {**{k: batch[k] for k in batch.keys()}, "notes": notes})
 
-                # entities: merge with verify-identical semantics
-                for table, pk in (("clubs", "club_id"),
-                                  ("competitions", "competition_id"),
-                                  ("players", "player_id")):
+                # entities: merge with verify-identical semantics. A squad batch
+                # (match_squads facts) re-hydrates already-committed matches into
+                # staging only to satisfy the FK — those match rows are NOT new
+                # facts, so they merge here as entities (verify-identical), never
+                # re-inserted in the facts loop below.
+                squad_table_exists = root.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table'"
+                    " AND name='match_squads'").fetchone() is not None
+                entity_specs = [("clubs", "club_id"),
+                                ("competitions", "competition_id"),
+                                ("players", "player_id")]
+                if squad_table_exists and stg.execute(
+                        "SELECT 1 FROM match_squads WHERE batch_id=? LIMIT 1",
+                        (batch_id,)).fetchone():
+                    entity_specs.append(("matches", "match_id"))
+                for table, pk in entity_specs:
                     for row in stg.execute(f"SELECT * FROM {table} WHERE batch_id = ?", (batch_id,)):
                         ensure_entity(root, table, pk, {k: row[k] for k in row.keys()})
                 # crosswalks: idempotent inserts (PKs enforce one-id-one-entity)
@@ -102,9 +114,18 @@ def main() -> None:
                             f"INSERT INTO {table} ({', '.join(cols)})"
                             f" VALUES ({', '.join('?' for _ in cols)})",
                             tuple(row[c] for c in cols))
-                # facts: must be new rows
+                # facts: must be new rows. For a squad batch, matches were merged
+                # as entities above (already committed), so the new facts are the
+                # match_squads rows; for a results/transfer batch they are matches/
+                # transfers. A batch is one or the other, never both.
+                if squad_table_exists and stg.execute(
+                        "SELECT 1 FROM match_squads WHERE batch_id=? LIMIT 1",
+                        (batch_id,)).fetchone():
+                    fact_tables = ("match_squads",)
+                else:
+                    fact_tables = ("matches", "transfers")
                 n = 0
-                for table in ("matches", "transfers"):
+                for table in fact_tables:
                     for row in stg.execute(f"SELECT * FROM {table} WHERE batch_id = ?", (batch_id,)):
                         cols = row.keys()
                         root.execute(
@@ -119,6 +140,11 @@ def main() -> None:
         # still-referenced entity (and then this batch's registry row) stays
         # in staging until the last referencing batch commits.
         with stg:
+            # match_squads first — it FK-references matches/players/clubs, so it
+            # must clear before them (a squad batch's facts).
+            if stg.execute("SELECT name FROM sqlite_master WHERE type='table'"
+                           " AND name='match_squads'").fetchone():
+                stg.execute("DELETE FROM match_squads WHERE batch_id = ?", (batch_id,))
             for t in ("transfers", "matches", "club_aliases",
                       "player_source_ids", "club_source_ids"):
                 stg.execute(f"DELETE FROM {t} WHERE batch_id = ?", (batch_id,))

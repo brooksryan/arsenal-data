@@ -1,0 +1,28 @@
+{
+ "_comment": "B013 Man Utd resolution overrides. identity_waivers: enumerated in-window movements whose player has NO Wikipedia article (plain-text academy youths) AND a non-disclosed (undisclosed/tribunal) fee — so they carry NO chart value but trip the D-019 fee-bearing hard-gate. Each is WAIVED LOUDLY here with a reason, never silently dropped; football-historian validates this list at the accuracy gate. Names are the flagicon-cleaned player_display. out_of_window_excluded: D-013 class (agreed in-window, joins out-of-window) — none yet for B013.",
+ "identity_waivers": [
+  "Owen Dodgson",
+  "Calen Gallagher-Allison",
+  "Oliver Kilner",
+  "Johan Guadagno",
+  "Jack Fletcher",
+  "Tyler Fletcher",
+  "Logan Pye",
+  "Harrison Parker",
+  "Maxi Oyedele",
+  "Sam Mather"
+ ],
+ "_waiver_reasons": {
+  "Owen Dodgson": "2020-21 academy departure, no en.wiki article, undisclosed nominal youth fee; no chart value",
+  "Calen Gallagher-Allison": "2020-21 academy departure, no article, undisclosed youth fee",
+  "Oliver Kilner": "2021-22 academy departure, no article, undisclosed youth fee",
+  "Johan Guadagno": "2021-22 academy departure, no article, undisclosed youth fee",
+  "Jack Fletcher": "2023-24 academy arrival, unlinked in source table, undisclosed youth fee",
+  "Tyler Fletcher": "2023-24 academy arrival, unlinked in source table, undisclosed youth fee",
+  "Logan Pye": "2023-24 academy departure, no article, undisclosed youth fee",
+  "Harrison Parker": "2023-24 academy departure, no article, undisclosed youth fee",
+  "Maxi Oyedele": "Article EXISTS (b.2004-11-07) but UNLINKED in every Man Utd source table; 2024-25 Legia Warsaw move is undisclosed (no chart value). Resolving an unlinked name has no source DOB to namesake-verify (Vieira/Edu rule) — waived. Historian may resolve via the article if desired.",
+  "Sam Mather": "Article exists but UNLINKED in source tables; 'Sam Mather' bare title is a namesake trap; 2025-26 Kayserispor move undisclosed (no chart value). Waived; historian may resolve."
+ },
+ "out_of_window_excluded": []
+}

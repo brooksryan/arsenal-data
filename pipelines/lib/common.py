@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import json
+import os
 import sqlite3
 import sys
 import unicodedata
@@ -15,7 +16,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = PROJECT_ROOT / "data"
 ROOT_DB = DATA_DIR / "root.sqlite"
 DERIVED_DB = DATA_DIR / "derived.sqlite"
-STAGING_DB = DATA_DIR / "staging" / "staging.sqlite"
+# Staging is env-overridable so a fan-out collector can self-verify in an
+# ISOLATED per-club staging DB (no parallel-write contention). The gatekeeper
+# (data-curator) always commits from the canonical main staging.
+STAGING_DB = Path(os.environ.get("ARS_STAGING_DB",
+                                 str(DATA_DIR / "staging" / "staging.sqlite")))
 RAW_DIR = DATA_DIR / "raw"
 SCHEMA_SQL = PROJECT_ROOT / "pipelines" / "schema" / "root_schema.sql"
 CONFIG_DIR = PROJECT_ROOT / "pipelines" / "config"

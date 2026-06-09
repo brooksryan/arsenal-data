@@ -1,0 +1,11 @@
+{
+ "_comment": "Central DOB overrides keyed by Wikipedia wiki_target (article title) OR — for an UNLINKED {{sortname}} cell with no wikilink — the cleaned display name. For players whose en.wiki INFOBOX birth template is wrong/vandalized, OR who appear only as an unlinked sortname so the resolver has no article to read, while the wider record gives the true DOB — the resolver would otherwise mis-key the player_id or fail the age-gate and silently drop a fee-bearing move. Each override is a researched fact (football-historian-verifiable); survives a dob_cache rebuild. Value is ISO YYYY-MM-DD. Keane/Riise: unlinked {{sortname}} 2008-09 Liverpool departures whose fees were hidden in {{sort|key|£X}} wrappers until the fee-cell sort-unwrap fix exposed them as fee-bearing; both resolve to existing root spine ids.",
+ "Hakim Ziyech": "1993-03-19",
+ "Djibril Cissé": "1981-08-12",
+ "Xabi Alonso": "1981-11-25",
+ "Fernando Morientes": "1976-04-05",
+ "Scott Carson": "1985-09-03",
+ "Michael Owen": "1979-12-14",
+ "Robbie Keane": "1980-07-08",
+ "John Arne Riise": "1980-09-24"
+}

@@ -1,0 +1,10 @@
+{
+ "_comment": "B021 Arsenal 2006-07 match_squads — TM-player-id -> root player_id aliases for squad members whose TM URL-slug does not match the deterministic root id stem (so crosswalk + name-slug both miss). Each is a football-historian-verifiable identity. Denilson: TM 'Denilson' vs root full name 'Denilson Pereira Neves'. Joe O'Cearuill: TM slug drops the apostrophe-dash ('ocearuill') vs root 'joe-o-cearuill'. These reuse EXISTING root ids (no duplicate). Gavin Hoyte (TM 44793) is NOT aliased — genuinely absent from root (Justin Hoyte's brother, a youth bench player with no transfer event); he mints cleanly as a new player.",
+ "tm_player_aliases": {
+  "42352": "denilson-pereira-neves-1988",
+  "44797": "joe-o-cearuill-1987"
+ },
+ "mint_ok": {
+  "44793": "Gavin Hoyte — Arsenal academy, no transfer event; genuine new player row (DOB 1990-06-06)"
+ }
+}

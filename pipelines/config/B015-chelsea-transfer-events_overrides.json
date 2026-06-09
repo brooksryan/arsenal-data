@@ -1,0 +1,42 @@
+{
+ "_comment": "B015 Chelsea resolution overrides. identity_waivers: enumerated in-window movements whose player has NO en.wiki article (or an article with no parseable DOB) AND a NON-DISCLOSED (undisclosed/tribunal) fee — so they carry NO chart value but trip the D-019 fee-bearing hard-gate. Each is WAIVED LOUDLY here with a reason, never silently dropped; football-historian validates this list at the accuracy gate. Names are the flagicon/sort-cleaned player_display. Chelsea runs the largest youth-loan operation in world football, so this list is long but every entry is an undisclosed-fee academy movement with amount=NULL. out_of_window_excluded: D-013 class (agreed in-window, joins out-of-window) — none for B015. NOTE FOR COORDINATOR: Hakim Ziyech is NOT waived (real amount-bearing signing, carries chart value) — his en.wiki infobox DOB is VANDALIZED ('{{birth date and age|2010|10|19|df=y}}', true DOB 1993-03-19 per article body); the regex matched the bad source and the age-gate (2020-2010=10<14) rejected it. Needs a central DOB override -> player_id hakim-ziyech-1993. See findings.",
+ "identity_waivers": [
+  "{{sort|Musonda, Tika| Tika Musonda}}",
+  "{{sort|Muleba, Jonathan| Jonathan Muleba}}",
+  "Charlie Wiggett",
+  "Ollie Harrison",
+  "Louis Flower",
+  "Chinoso Chibueze",
+  "Billy Gee",
+  "Saheed Olagunju",
+  "Kai Crampton",
+  "Travis Akomeah",
+  "Somto Boniface",
+  "Reiss-Alexander Russell-Denny",
+  "Riley Ebho",
+  "Jashayde Greenwood",
+  "Harry McGlinchey",
+  "Joel Philbert",
+  "Yahya Idrissi"
+ ],
+ "_waiver_reasons": {
+  "{{sort|Musonda, Tika| Tika Musonda}}": "2012-13 academy arrival from Anderlecht, no en.wiki article, undisclosed youth fee; no chart value (display carries the raw {{sort}} wrapper the cleaner does not strip)",
+  "{{sort|Muleba, Jonathan| Jonathan Muleba}}": "2013-14 academy departure to AFC Bournemouth, no article, undisclosed youth fee; no chart value (display carries the raw {{sort}} wrapper)",
+  "Charlie Wiggett": "2021-22 academy departure to Newcastle United, no article, undisclosed youth fee; no chart value",
+  "Ollie Harrison": "2023-24 academy arrival from Newcastle United, no article, undisclosed youth fee; no chart value",
+  "Louis Flower": "2023-24 academy departure to Brighton, no article, undisclosed youth fee; no chart value",
+  "Chinoso Chibueze": "2024-25 academy departure to Stoke City, no article, undisclosed youth fee; no chart value",
+  "Billy Gee": "2024-25 academy departure to Norwich City, no article, undisclosed youth fee; no chart value",
+  "Saheed Olagunju": "2024-25 academy departure to Wolves, no article, undisclosed youth fee; no chart value",
+  "Kai Crampton": "2024-25 academy departure to Bournemouth, no article, undisclosed youth fee; no chart value (also a 2023-24 free move to Concord Rangers, non-fee-bearing)",
+  "Travis Akomeah": "2024-25 academy departure to Watford, no article, undisclosed youth fee; no chart value (also a 2021-22 free move, non-fee-bearing)",
+  "Somto Boniface": "2024-25 academy departure to Ipswich Town, no article, undisclosed youth fee; no chart value",
+  "Reiss-Alexander Russell-Denny": "2024-25 academy departure to Tottenham, no article, undisclosed youth fee; no chart value",
+  "Riley Ebho": "2025-26 academy arrival from West Ham (linked title 404s / no real article), no parseable DOB, undisclosed youth fee; no chart value",
+  "Jashayde Greenwood": "2025-26 academy arrival from Wolves, article has no parseable DOB, undisclosed youth fee; no chart value",
+  "Harry McGlinchey": "2025-26 academy departure to Sheffield United, article has no parseable DOB, undisclosed youth fee; no chart value",
+  "Joel Philbert": "2025-26 academy departure to Tottenham, article has no parseable DOB, undisclosed youth fee; no chart value",
+  "Yahya Idrissi": "2025-26 academy departure to Milan, article has no parseable DOB, undisclosed youth fee; no chart value"
+ },
+ "out_of_window_excluded": []
+}

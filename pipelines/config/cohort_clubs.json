@@ -1,0 +1,31 @@
+{
+ "_comment": "Cohort membership + per-club Wikipedia season-article infix. PROJECT METADATA, not root data (CONTEXT.md: cohort membership is never a root column). The enumerator builds the season-article title as '<season> <wiki_infix> season'. wiki_infix VERIFIED for clubs marked verified:true (a season article fetched + parsed clean); others are best-guess to verify before that club's batch. phase: which collection phase owns the club. Arsenal is already at Full Parity (sprint 1).",
+ "season_format": "en-dash, e.g. 2003–04 .. 2025–26 (range(2003,2026))",
+ "clubs": {
+  "arsenal":            {"canonical_name": "Arsenal",            "wiki_infix": "Arsenal F.C.",            "segment": "subject",          "phase": "sprint-1-done", "verified": true},
+  "manchester-united":  {"canonical_name": "Manchester United",  "wiki_infix": "Manchester United F.C.",  "segment": "big-six-rivals",   "phase": "ars-008-ph1",   "verified": true},
+  "manchester-city":    {"canonical_name": "Manchester City",    "wiki_infix": "Manchester City F.C.",    "segment": "big-six-rivals",   "phase": "ars-008-ph1",   "verified": false},
+  "chelsea":            {"canonical_name": "Chelsea",            "wiki_infix": "Chelsea F.C.",            "segment": "big-six-rivals",   "phase": "ars-008-ph1",   "verified": false},
+  "liverpool":          {"canonical_name": "Liverpool",          "wiki_infix": "Liverpool F.C.",          "segment": "big-six-rivals",   "phase": "ars-008-ph1",   "verified": false},
+  "tottenham-hotspur":  {"canonical_name": "Tottenham Hotspur",  "wiki_infix": "Tottenham Hotspur F.C.",  "segment": "big-six-rivals",   "phase": "ars-008-ph1",   "verified": false},
+  "leicester-city":     {"canonical_name": "Leicester City",     "wiki_infix": "Leicester City F.C.",     "segment": "era-rivals",       "phase": "deferred",      "verified": false},
+  "newcastle-united":   {"canonical_name": "Newcastle United",   "wiki_infix": "Newcastle United F.C.",   "segment": "era-rivals",       "phase": "deferred",      "verified": false},
+  "aston-villa":        {"canonical_name": "Aston Villa",        "wiki_infix": "Aston Villa F.C.",        "segment": "era-rivals",       "phase": "deferred",      "verified": false},
+  "fc-barcelona":       {"canonical_name": "FC Barcelona",       "wiki_infix": "FC Barcelona",            "segment": "european-cohort",  "phase": "deferred",      "verified": false},
+  "real-madrid":        {"canonical_name": "Real Madrid",        "wiki_infix": "Real Madrid CF",          "segment": "european-cohort",  "phase": "deferred",      "verified": false},
+  "atletico-madrid":    {"canonical_name": "Atlético Madrid","wiki_infix": "Atlético Madrid",   "segment": "european-cohort",  "phase": "deferred",      "verified": false},
+  "bayern-munich":      {"canonical_name": "Bayern Munich",      "wiki_infix": "FC Bayern Munich",        "segment": "european-cohort",  "phase": "deferred",      "verified": false},
+  "borussia-dortmund":  {"canonical_name": "Borussia Dortmund",  "wiki_infix": "Borussia Dortmund",       "segment": "european-cohort",  "phase": "deferred",      "verified": false},
+  "paris-saint-germain":{"canonical_name": "Paris Saint-Germain","wiki_infix": "Paris Saint-Germain F.C.","segment": "european-cohort",  "phase": "deferred",      "verified": false},
+  "juventus":           {"canonical_name": "Juventus",           "wiki_infix": "Juventus FC",             "segment": "european-cohort",  "phase": "deferred",      "verified": false},
+  "inter":              {"canonical_name": "Inter",              "wiki_infix": "Inter Milan",             "segment": "european-cohort",  "phase": "deferred",      "verified": false},
+  "ac-milan":           {"canonical_name": "AC Milan",           "wiki_infix": "AC Milan",                "segment": "european-cohort",  "phase": "deferred",      "verified": false}
+ },
+ "phase_batches": {
+  "B013-manutd-transfer-events":   "manchester-united",
+  "B014-mancity-transfer-events":  "manchester-city",
+  "B015-chelsea-transfer-events":  "chelsea",
+  "B016-liverpool-transfer-events":"liverpool",
+  "B017-spurs-transfer-events":    "tottenham-hotspur"
+ }
+}

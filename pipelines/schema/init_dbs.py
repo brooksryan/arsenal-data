@@ -10,8 +10,15 @@ Idempotent. Run only after Team Lead schema approval.
 import sqlite3
 import sys
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))
-from lib.common import DATA_DIR, DERIVED_DB, ROOT_DB, STAGING_DB, apply_schema, connect
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.common import DATA_DIR, DERIVED_DB, ROOT_DB, STAGING_DB, connect
+
+SCHEMA_DIR = Path(__file__).resolve().parent
+# Full root shape = match side (ARS-001) + transfer side (ARS-005) + match-squad
+# side (ARS-010). All three apply to root AND its staging mirror.
+SCHEMA_FILES = ("root_schema.sql", "transfer_schema.sql", "squad_schema.sql")
 
 
 def main() -> None:
@@ -20,10 +27,11 @@ def main() -> None:
 
     for db in (ROOT_DB, STAGING_DB):
         conn = connect(db)
-        apply_schema(conn)
+        for sf in SCHEMA_FILES:
+            conn.executescript((SCHEMA_DIR / sf).read_text())
         conn.commit()
         conn.close()
-        print(f"schema applied: {db}")
+        print(f"schema applied ({', '.join(SCHEMA_FILES)}): {db}")
 
     # derived.sqlite: physical placeholder only — analyst owns its contents.
     sqlite3.connect(DERIVED_DB).close()

@@ -1,0 +1,18 @@
+{
+ "_comment": "B016 Liverpool resolution overrides. STEP-1 header gap (From club/To club, '''From'''/'''To''') and STEP-2 resolver gaps (clean_name {{sortname}} unwrap; display-keyed DOB-override path) were all FIXED CENTRALLY. Enumeration = 729 movements (in=186 out=543), all marquee fees present. The 5 unlinked-sortname 2004-05 marquees (Cissé/Alonso/Morientes/Carson/Owen) now RESOLVE via pipelines/config/dob_overrides.json (status 'override', counts as resolved, flagged for historian). identity_waivers below: 4 article-less academy youths (B013 class — unlinked plain-text, undisclosed/tribunal fee, no chart value) + Laurence Gaughan (wikilinked but no birth template on article; £200k 2007-08 youth-era fee, minor). Each waived LOUDLY with reason, never silently dropped; football-historian validates at the accuracy gate. out_of_window_excluded: none.",
+ "identity_waivers": [
+  "Aaron King",
+  "Nicolas Kohlert",
+  "Maloney",
+  "David Moli",
+  "Laurence Gaughan"
+ ],
+ "_waiver_reasons": {
+  "Aaron King": "2009-10 academy arrival from Rushden & Diamonds; UNLINKED plain-text in source (p=Aaron King, no [[ ]]); fee f=U (undisclosed) — no chart value. Bare 'Aaron King' is a namesake trap (is_real_article True but no source DOB to verify — Vieira/Edu rule). Waived.",
+  "Nicolas Kohlert": "2009-10 academy arrival from Esbjerg fB; unlinked plain-text; fee f=U (undisclosed) — no chart value; bare name namesake trap. Waived.",
+  "Maloney": "2009-10 academy arrival from St Josephs Boys AFC; unlinked bare SURNAME only; fee f=U (undisclosed) — no chart value; un-verifiable identity. Waived.",
+  "David Moli": "2009-10 academy arrival from Luton Town; unlinked plain-text; fee f=Compensation (tribunal, no cash figure stated) — no chart value; bare-name namesake trap. Waived.",
+  "Laurence Gaughan": "no birth template on article; £200k 2007-08 youth-era fee, minor; historian may resolve."
+ },
+ "out_of_window_excluded": []
+}

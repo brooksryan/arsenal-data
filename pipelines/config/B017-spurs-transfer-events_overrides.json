@@ -1,0 +1,28 @@
+{
+ "_comment": "B017 Tottenham Hotspur resolution overrides. identity_waivers: enumerated in-window movements whose player is UNLINKED (plain-text, no en.wiki article in the source table) AND carries a non-disclosed (undisclosed) fee — so they have NO chart value but trip the D-019 fee-bearing hard-gate. Each is WAIVED LOUDLY here with a reason, never silently dropped; football-historian validates this list at the accuracy gate. An unlinked bare name has no source DOB to namesake-verify (Vieira/Edu rule), so it cannot be resolved safely. Names are the flagicon-cleaned player_display. out_of_window_excluded: D-013 class (agreed in-window, joins out-of-window) — none for B017.",
+ "identity_waivers": [
+  "Kane Patterson",
+  "Isak Midttun Solberg",
+  "Jonathan De Bie",
+  "Adam Hayton",
+  "Elisha Sowunmi",
+  "Joel Vidal-Philbert",
+  "Herbie James",
+  "Roman Egan-Riley"
+ ],
+ "_waiver_reasons": {
+  "Kane Patterson": "2018-19 academy departure to Burnley youth team (citation: 'Burnley sign ten teenagers for youth team'); UNLINKED plain-text name, no en.wiki article; undisclosed fee, no chart value.",
+  "Isak Midttun Solberg": "2019-20 academy arrival from Bryne ('talented teenager'); UNLINKED plain-text name, no en.wiki article; undisclosed fee, no chart value.",
+  "Jonathan De Bie": "2020-21 academy GK departure to R.W.D. Molenbeek; UNLINKED plain-text name, no en.wiki article; undisclosed fee, no chart value.",
+  "Adam Hayton": "2022-23 academy GK departure to Barnsley; UNLINKED plain-text name, no en.wiki article; undisclosed fee, no chart value.",
+  "Elisha Sowunmi": "2025-26 academy FW arrival from West Ham (citation: 'Sowunmi joins Academy'); UNLINKED plain-text name, no en.wiki article; undisclosed fee, no chart value.",
+  "Joel Vidal-Philbert": "2025-26 academy FW arrival from Chelsea; UNLINKED plain-text name, no en.wiki article; undisclosed fee, no chart value.",
+  "Herbie James": "2025-26 academy FW departure to Cardiff City; UNLINKED plain-text name, no en.wiki article; undisclosed fee, no chart value.",
+  "Roman Egan-Riley": "2025-26 academy DF departure to Burnley; UNLINKED plain-text name, no en.wiki article; undisclosed fee, no chart value."
+ },
+ "out_of_window_excluded": [],
+ "force_collapse_vs_root": {
+  "fraizer-campbell-1987~tottenham-hotspur~2008-09-02~loan": "fraizer-campbell-1987~tottenham-hotspur~2008-09-01~loan"
+ },
+ "_force_collapse_reason": "Fraizer Campbell MU->Spurs loan 2008: 1-day date drift (09-02 vs B013 root 09-01) = same event; historian ruled COLLAPSE to root."
+}

@@ -98,6 +98,21 @@
           "body": { "type": "string" }
         }
       }
+    },
+    "step_log": {
+      "type": "array",
+      "description": "Append-only gate-verdict log; each entry a structured step record an adherence agent appends per its definition (step 3). Going-forward home for gate verdicts, kept distinct from retrospective_notes observations.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "at", "artifact", "summary"],
+        "properties": {
+          "step": { "type": "string" },
+          "at": { "type": "string", "format": "date" },
+          "artifact": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
     }
   },
   "$defs": {

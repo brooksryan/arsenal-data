@@ -42,8 +42,13 @@
     },
     {
       "agreement_date": "2025-05-31",
+      "expected": "2025-26",
+      "why": "B018 gate fix: the summer window opens 26 May, so a late-May (>=26) date is a summer-window deal funding the FOLLOWING season, NOT the season ending. This is the Shevchenko class (2006-05-31 -> 2006-07, the historian-verified 2006-07 setter). Reasoning derived from the gate ruling, not flipped to pass."
+    },
+    {
+      "agreement_date": "2025-05-25",
       "expected": "2024-25",
-      "why": "late-May date contains AND funds the running season"
+      "why": "day BEFORE the 26 May summer-window opening: still the season ending (containing July-June season). Pins the new boundary's lower edge."
     },
     {
       "agreement_date": "2017-08-31",
@@ -246,6 +251,24 @@
       "linked_transfer_id": null,
       "notes": "DATE-LESS event class: source gives only a season label. source_season_label carries identity, NEVER feeds assign_transfer_season (Transfer Season = null until the date is researched); unusable for spell ordering -> undated_events coverage gap.",
       "fee_status": "disclosed"
+    },
+    {
+      "transfer_id": "T11",
+      "player_id": "ozil",
+      "from_club_id": "real-madrid",
+      "to_club_id": "arsenal",
+      "agreement_date": "2013-09-02",
+      "transfer_type": "permanent",
+      "guaranteed_fee": 42.5,
+      "package_fee": null,
+      "guaranteed_fee_currency": "GBP",
+      "package_fee_currency": null,
+      "loan_fee": null,
+      "loan_fee_currency": null,
+      "source_season_label": null,
+      "linked_transfer_id": null,
+      "notes": "D-020 OUTLET-INCLUSIVE class (B020 backfill mirror): fee_status='undisclosed' but guaranteed_fee is an outlet-reported 42.5 GBP. Under numerator_fee_value it COUNTS (the figure is the fee); lifts includes_outlet_figure (a soft estimate), NOT has_fee_gap. Agreement 2013-09-02 -> Transfer Season 2013-14.",
+      "fee_status": "undisclosed"
     }
   ],
   "expected_spell_fees": [
@@ -361,35 +384,39 @@
       "T07",
       "T08",
       "T09",
-      "T10"
+      "T10",
+      "T11"
     ],
     "b_received_ids": [
       "T01"
     ],
-    "why": "ARS-005 acceptance: van Persie 2012 is one event row; MUN sees it in Fee Paid, ARS in Fee Received \u2014 no double entry to drift. T10 (date-less Suker event) still appears in Arsenal's paid view: directional membership needs only to_club_id, not a date."
+    "why": "ARS-005 acceptance: van Persie 2012 is one event row; MUN sees it in Fee Paid, ARS in Fee Received \u2014 no double entry to drift. T10 (date-less Suker event) still appears in Arsenal's paid view: directional membership needs only to_club_id, not a date. T11 (Ozil, the D-020 outlet-inclusive case) is an Arsenal arrival -> also in the paid view."
   },
   "transfer_table_club": "arsenal",
   "expected_player_spell_fee": {
     "club_id": "arsenal",
-    "row_count": 4,
+    "row_count": 5,
     "excluded_out_event_ids": ["T01"],
     "why_excluded": "T01 van Persie is OUT of arsenal (from=arsenal); a spell-start requires to==arsenal",
     "rows": [
-      {"spell_transfer_id": "T07", "player_id": "saka", "transfer_season": "2018-19", "transfer_type": "academy-promotion", "fee_status": "academy", "guaranteed_fee": null, "guaranteed_fee_value": 0.0, "why": "academy spell-start (from=to=arsenal but to==arsenal so it IS a spell): sourced 0"},
-      {"spell_transfer_id": "T09", "player_id": "martinelli", "transfer_season": "2019-20", "transfer_type": "permanent", "fee_status": "undisclosed", "guaranteed_fee": null, "guaranteed_fee_value": null, "why": "undisclosed permanent: fee_value NULL (lower bound), never 0"},
-      {"spell_transfer_id": "T08", "player_id": "willian", "transfer_season": "2020-21", "transfer_type": "end-of-contract", "fee_status": "free", "guaranteed_fee": null, "guaranteed_fee_value": 0.0, "why": "free EOC arrival: a permanent-type spell-start, sourced 0"},
+      {"spell_transfer_id": "T07", "player_id": "saka", "transfer_season": "2018-19", "transfer_type": "academy-promotion", "fee_status": "academy", "guaranteed_fee": null, "guaranteed_fee_value": 0.0, "why": "academy spell-start (from=to=arsenal but to==arsenal so it IS a spell): sourced 0. D-020 unchanged: free/academy still a sourced 0.0"},
+      {"spell_transfer_id": "T11", "player_id": "ozil", "transfer_season": "2013-14", "transfer_type": "permanent", "fee_status": "undisclosed", "guaranteed_fee": 42.5, "guaranteed_fee_value": 42.5, "why": "D-020 CHANGE: undisclosed-WITH-figure permanent. Under the old disclosed-only rule guaranteed_fee_value would be NULL; under numerator_fee_value the present figure COUNTS -> 42.5 (outlet-inclusive). Derived deliberately: fee_status=undisclosed but guaranteed_fee=42.5 non-null -> the figure is the value."},
+      {"spell_transfer_id": "T09", "player_id": "martinelli", "transfer_season": "2019-20", "transfer_type": "permanent", "fee_status": "undisclosed", "guaranteed_fee": null, "guaranteed_fee_value": null, "why": "undisclosed permanent with NO figure (guaranteed_fee null) -> fee_value NULL (a genuine gap), never 0. D-020 UNCHANGED for this row: the switch only includes undisclosed-WITH-figure; a no-figure gap stays None."},
+      {"spell_transfer_id": "T08", "player_id": "willian", "transfer_season": "2020-21", "transfer_type": "end-of-contract", "fee_status": "free", "guaranteed_fee": null, "guaranteed_fee_value": 0.0, "why": "free EOC arrival: a permanent-type spell-start, sourced 0. D-020 unchanged."},
       {"spell_transfer_id": "T10", "player_id": "suker", "transfer_season": null, "transfer_type": "permanent", "fee_status": "disclosed", "guaranteed_fee": 3.5, "guaranteed_fee_value": 3.5, "why": "DATE-LESS disclosed spell: transfer_season NULL (gaps stay gaps), fee_value still 3.5; carried here but EXCLUDED from drv_club_season_transfers"}
     ]
   },
   "expected_club_season_transfers": {
     "club_id": "arsenal",
-    "row_count": 4,
-    "date_less_excluded": {"spell_transfer_id": "T10", "guaranteed_fee": 3.5, "why": "date-less -> no Transfer Season -> not in any season row; sum of fee_paid_guaranteed across all seasons stays 0.0"},
+    "row_count": 5,
+    "_schema_note": "§2: RAW guaranteed columns are now OUTLET-INCLUSIVE (D-020); EUR columns convert each event at its agreement-date ECB rate; normalized columns = 100*EUR/D(season) where the FIXTURE denominator has that season (else null — honest 'no scale' rather than a fabricated one). The old fee_paid_is_lower_bound / fee_received_is_lower_bound are RETIRED, replaced by has_fee_gap (no-figure -> floor) + includes_outlet_figure (outlet figure -> soft estimate). EUR/norm values hand-computed from the pinned ECB snapshot, stated per row.",
+    "date_less_excluded": {"spell_transfer_id": "T10", "guaranteed_fee": 3.5, "why": "date-less -> no Transfer Season -> not in any season row; sum of fee_paid_guaranteed across all seasons stays 0.0 (T11 is the only paid figure, in 2013-14)"},
     "rows": [
-      {"transfer_season": "2012-13", "arrivals_count": 0, "departures_count": 1, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 24.0, "net_spend_guaranteed": -24.0, "currency": "GBP", "fee_paid_is_lower_bound": false, "fee_received_is_lower_bound": false, "arrivals_undisclosed_count": 0, "departures_undisclosed_count": 0, "why": "van Persie sale (T01): received 24.0 GBP, net -24.0; academy self-move T07 is NOT a receipt"},
-      {"transfer_season": "2018-19", "arrivals_count": 1, "departures_count": 0, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 0.0, "net_spend_guaranteed": 0.0, "currency": null, "fee_paid_is_lower_bound": false, "fee_received_is_lower_bound": false, "arrivals_undisclosed_count": 0, "departures_undisclosed_count": 0, "why": "Saka academy arrival: sourced 0, no currency"},
-      {"transfer_season": "2019-20", "arrivals_count": 1, "departures_count": 0, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 0.0, "net_spend_guaranteed": 0.0, "currency": null, "fee_paid_is_lower_bound": true, "fee_received_is_lower_bound": false, "arrivals_undisclosed_count": 1, "departures_undisclosed_count": 0, "why": "Martinelli undisclosed permanent: fee not summed, season flagged a lower bound"},
-      {"transfer_season": "2020-21", "arrivals_count": 1, "departures_count": 0, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 0.0, "net_spend_guaranteed": 0.0, "currency": null, "fee_paid_is_lower_bound": false, "fee_received_is_lower_bound": false, "arrivals_undisclosed_count": 0, "departures_undisclosed_count": 0, "why": "Willian free arrival: sourced 0"}
+      {"transfer_season": "2012-13", "arrivals_count": 0, "departures_count": 1, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 24.0, "net_spend_guaranteed": -24.0, "currency": "GBP", "fee_paid_eur": 0.0, "fee_received_eur": 30.66700741119346, "net_spend_eur": -30.66700741119346, "fee_paid_norm": 0.0, "fee_received_norm": 99.99024261882444, "net_spend_norm": -99.99024261882444, "has_fee_gap": false, "includes_outlet_figure": false, "arrivals_undisclosed_count": 0, "departures_undisclosed_count": 0, "why": "van Persie sale (T01): received 24.0 GBP -> /0.7826 (ECB 2012-08-15) = 30.667 EUR. D(2012-13)=30.667 (van Persie is the fixture's only disclosed 2012-13 buy -> the cohort-max setter), so received_norm = 100*30.667/30.667 = 99.99 (rounding). academy self-move T07 is NOT a receipt."},
+      {"transfer_season": "2013-14", "arrivals_count": 1, "departures_count": 0, "fee_paid_guaranteed": 42.5, "fee_received_guaranteed": 0.0, "net_spend_guaranteed": 42.5, "currency": "GBP", "fee_paid_eur": 50.13270421704512, "fee_received_eur": 0.0, "net_spend_eur": 50.13270421704512, "fee_paid_norm": null, "fee_received_norm": null, "net_spend_norm": null, "has_fee_gap": false, "includes_outlet_figure": true, "arrivals_undisclosed_count": 0, "departures_undisclosed_count": 0, "why": "D-020 CHANGE: Ozil (T11) undisclosed-WITH-figure 42.5 GBP now COUNTS in spend (was dropped under disclosed-only). 42.5/0.84775 (ECB 2013-09-02) = 50.133 EUR. includes_outlet_figure=true (a soft estimate), has_fee_gap=false. norm is NULL: Ozil is undisclosed -> NOT in the disclosed-only denominator pool, and the fixture has no other disclosed 2013-14 buy, so D(2013-14) does not exist -> the EUR spend cannot be normalized (honest 'no scale', never fabricated). arrivals_undisclosed_count counts the undisclosed arrival (1) even though it now contributes a figure."},
+      {"transfer_season": "2018-19", "arrivals_count": 1, "departures_count": 0, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 0.0, "net_spend_guaranteed": 0.0, "currency": null, "fee_paid_eur": 0.0, "fee_received_eur": 0.0, "net_spend_eur": 0.0, "fee_paid_norm": 0.0, "fee_received_norm": 0.0, "net_spend_norm": 0.0, "has_fee_gap": false, "includes_outlet_figure": false, "arrivals_undisclosed_count": 0, "departures_undisclosed_count": 0, "why": "Saka academy arrival: sourced 0, no currency. D(2018-19)=145.0 (Mbappe), so 0/145 = 0.0 normalized."},
+      {"transfer_season": "2019-20", "arrivals_count": 1, "departures_count": 0, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 0.0, "net_spend_guaranteed": 0.0, "currency": null, "fee_paid_eur": 0.0, "fee_received_eur": 0.0, "net_spend_eur": 0.0, "fee_paid_norm": null, "fee_received_norm": null, "net_spend_norm": null, "has_fee_gap": true, "includes_outlet_figure": false, "arrivals_undisclosed_count": 1, "departures_undisclosed_count": 0, "why": "Martinelli undisclosed permanent with NO figure -> a genuine gap. has_fee_gap=true (the total UNDERSTATES, a floor), includes_outlet_figure=false. fee not summed (0.0). norm NULL: no fixture denominator for 2019-20."},
+      {"transfer_season": "2020-21", "arrivals_count": 1, "departures_count": 0, "fee_paid_guaranteed": 0.0, "fee_received_guaranteed": 0.0, "net_spend_guaranteed": 0.0, "currency": null, "fee_paid_eur": 0.0, "fee_received_eur": 0.0, "net_spend_eur": 0.0, "fee_paid_norm": null, "fee_received_norm": null, "net_spend_norm": null, "has_fee_gap": false, "includes_outlet_figure": false, "arrivals_undisclosed_count": 0, "departures_undisclosed_count": 0, "why": "Willian free arrival: sourced 0. norm NULL: no fixture denominator for 2020-21."}
     ]
   }
 }

@@ -1,0 +1,19 @@
+---
+status: proposed
+---
+# Cross-currency fees convert to EUR at the ECB daily reference rate carried forward from the agreement date
+
+Root stores fees in as-sourced currency (R8, GBP or EUR); the cohort-max Guaranteed-Fee denominator (ADR-0003) and every EUR-normalized fee column need a common basis, so the derived layer converts to EUR at the **ECB euro foreign-exchange reference rate, EUR/GBP** (series `EXR.D.GBP.EUR.SP00.A`). ADR-0003/0002 named the index and "the agreement date" but a daily rate needs a resolved publication day, and our own pipeline admits dates that don't resolve to one — so this record pins four rules. **(A) Carry-forward:** the ECB publishes only on TARGET business days, so the rate used is the most recent published day on or before the event's agreement date — never interpolated, never a following day (Mbappé permanent dated 01.07.2018, a Sunday, converts at Fri 29.06.2018; likewise Bale 01.09.2013). **(B) Day-precision:** a day-precision `agreement_date` is an acceptance criterion for any row that can set or tie a season denominator (gated at B018 / football-historian completeness), because the denominator rescales every normalized value in its season and EUR/GBP swings are largest exactly where setters cluster (Brexit moved it ~10% in weeks); a genuinely unsourceable day falls back to a canonical window anchor (summer→01 Aug, winter→31 Jan) with a loud `fx_date_imputed` flag, never silent. **(C) Direction:** EUR = GBP ÷ (GBP-per-EUR rate); EUR passes at 1.0; a currency outside {EUR, GBP} is a loud build error, not a triangulation cue — the cohort transacts only in those two. **(D) One date:** the single `agreement_date` drives both R9 season bucketing and the FX lookup (no separate FX-date field can drift); loan-with-obligation uses the R7 conversion date by construction. The rate series is a **derived-layer reference table** (`drv_fx_ecb_daily`) with named provenance (ECB series id + retrieval date, version-pinned snapshot), **not root** — an FX series is a derivation input, neither a cohort fact nor an as-sourced fee.
+
+## Considered options
+
+- **Rate on the announcement/registration date instead of agreement** — rejected: ADR-0002/R7 already dates events by agreement, and binding FX to a second date convention would let the two drift; one date, one lookup.
+- **Period-average rate (monthly/season)** — rejected: averages smear the crisis-window swings (2008, Brexit, COVID) that the daily rate is meant to capture honestly, and the denominator is set by one specific deal on one specific day.
+- **Store carry-forward weekend/holiday rows in the table** — rejected: that fabricates rates the ECB never published; carry-forward is a lookup semantic over the real published days, keeping the reference table exactly as-sourced.
+- **Hard-code per-season EUR denominators** — rejected: mixes a computed adjustment into a fixed input and bypasses provenance; the denominator is computed over root's actual rows (ADR-0003).
+
+## Consequences
+
+- The ECB EUR/GBP series begins 1999-01-04 (euro inception). A pre-1999 fee in a non-EUR currency (a pre-window signing under ADR-0005, e.g. a 1996 deal) has no ECB reference rate and is **out of range** — `resolve()` raises rather than convert silently. The pre-euro convention, deferred until it first bit (Ljungberg's 1998 fee in §3 lineup-cost), is now decided: a governing-spell fee predating the series is a **counted gap** — `fee_eur=None`, `fee_status='pre_euro'`, `is_gap=1` — never €0, never converted, lifting the relevant `*_has_fee_gap` flag.
+- Re-fetching the snapshot only extends the tail; historical ECB reference rates are not revised, so the pinned snapshot keeps derived builds byte-deterministic.
+- TARGET holidays appear in the raw ECB series as blank-value rows; the pinned snapshot excludes them (they are non-publication days like weekends) and the loader fails loud if a blank ever reaches it.

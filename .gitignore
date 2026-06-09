@@ -7,4 +7,12 @@ __pycache__/
 # Data layers: root + derived DBs are tracked (the dataset is the artifact).
 # Staging is the gate room (ephemeral); raw source snapshots can grow unbounded.
 data/staging/
+data/staging.sqlite
 data/raw/
+
+# Transient runtime / tool artifacts
+data/.throttle/
+.playwright-cli/
+
+# local hook probe (do not commit)
+.claude/settings.local.json

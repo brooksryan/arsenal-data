@@ -1,6 +1,20 @@
 {
  "_comment": "Canonical source definitions. The register (root sources table) and every collector read from HERE — one definition, no drift against ensure_source's verify-identical semantics. Commitments are data-curator decisions; spike refs cite the evidence.",
  "sources": {
+  "transfermarkt-matchsheet": {
+   "name": "Transfermarkt match sheets (lineups)",
+   "url": "https://www.transfermarkt.co.uk/spiel/aufstellung/spielbericht/",
+   "license": "tos-restricted-personal-use",
+   "access_method": "http-match-sheet",
+   "notes": "spike-ars-007 COMMITTED source for named match squads (need B, full window 2003-26): starters + named bench, as-sourced. ToS prohibits automated extraction — rides ADR-0004 personal-use, non-redistribution posture; licensing re-review mandatory if distribution is ever decided. Amateur-opposition cup-tie bench-below-era-norm is a flagged known gap, never imputed."
+  },
+  "ars-008-register": {
+   "name": "ARS-008 Cohort-Max Denominator Candidate Register",
+   "url": ".excn/research/ars-008-denominator-candidates.md",
+   "license": "internal-research-artifact",
+   "access_method": "curated-register",
+   "notes": "Source-scout's denominator-setter register, football-historian completeness-gate PASSED 2026-06-08 (23 seasons, 0 disputes). Proximate carrier for B018 uncollected-European-buyer setter rows: each row's figure + the outlet citation it was researched from (France24/UEFA/Sky/CBS/club-official) live in the register's per-season detail; fee_source_detail names the specific outlet per row (ADR-0004 precedence). Publicly-reported transfer facts, ADR-0004 personal-use posture."
+  },
   "football-data-couk": {
    "name": "football-data.co.uk",
    "url": "https://www.football-data.co.uk/",

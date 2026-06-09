@@ -22,7 +22,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from derived.src import build, cohort, scoring, transfers  # noqa: E402
+from derived.src import build, cohort, fx, scoring, transfers  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = REPO / "data" / "root.sqlite"
@@ -55,8 +55,8 @@ def _meta_rows(scope_name):
                 "adjustment": build.LEAGUE_TRAILING_ADJUSTMENT,
                 "scope": scope_name,
             },
-            # Transfer tables are Arsenal-scoped (ARS-005, B005) regardless of the
-            # match-side cohort scope — their scope label is fixed.
+            # drv_player_spell_fee stays the Arsenal ARS-005 tracer; the §2
+            # club-season table fans to the 6 collected clubs.
             {
                 "table_name": "drv_player_spell_fee",
                 "grain": "one row = permanent spell-start Transfer Event into the club",
@@ -65,8 +65,42 @@ def _meta_rows(scope_name):
             },
             {
                 "table_name": "drv_club_season_transfers",
-                "grain": "one row = club x Transfer Season (RAW directional summary)",
+                "grain": (
+                    "one row = club x Transfer Season (§2 directional summary: "
+                    "RAW + EUR + cohort-max normalized)"
+                ),
                 "adjustment": transfers.CLUB_SEASON_ADJUSTMENT,
+                "scope": "collected-six",
+            },
+            # Derived-layer FX reference (ADR-0006): not cohort-scoped, a
+            # derivation input feeding every EUR/normalized fee column.
+            {
+                "table_name": "drv_fx_ecb_daily",
+                "grain": "one row = ECB-published TARGET business day (EUR/GBP reference rate)",
+                "adjustment": fx.FX_ADJUSTMENT,
+                "scope": "reference",
+            },
+            # ARS-008 cohort-max EUR denominator (ADR-0003 + ADR-0006): cohort-
+            # WIDE (all 18 buyers), one row per Transfer Season. Named adjustment
+            # (DATA_STANDARDS rule 8), mirrored here and quoted in NB3.
+            {
+                "table_name": "drv_season_denominator",
+                "grain": "one row = Transfer Season (cohort-max Guaranteed Fee, EUR)",
+                "adjustment": transfers.SEASON_DENOMINATOR_ADJUSTMENT,
+                "scope": build.DENOMINATOR_SCOPE,
+            },
+            # ARS-010 §3 lineup-cost: Arsenal-scoped, money-over-time (NOT
+            # normalized). Detail (per squad row) + aggregate (per match-club).
+            {
+                "table_name": "drv_match_squad_cost",
+                "grain": "one row = match_squads row (match x club x player), governing-spell purchase fee in EUR",
+                "adjustment": transfers.LINEUP_COST_ADJUSTMENT,
+                "scope": build.TRANSFER_CLUB,
+            },
+            {
+                "table_name": "drv_match_lineup_cost",
+                "grain": "one row = (match, club): Starting XI cost + matchday squad cost in EUR",
+                "adjustment": transfers.LINEUP_COST_ADJUSTMENT,
                 "scope": build.TRANSFER_CLUB,
             },
         ]
@@ -79,20 +113,42 @@ def rebuild(root_path, derived_path, scope_name, check=False):
 
     derived_conn = sqlite3.connect(derived_path)
     tables = build.build_all(root_conn, derived_conn, cohort_ids)
+    # FX reference is pure derived (no root). The denominator (§1) normalizes the
+    # §2 club-season table, so BOTH must be built BEFORE build_transfer_tables,
+    # which reads drv_season_denominator for its per-season D.
+    fx_tables = {"drv_fx_ecb_daily": build.build_fx_reference(derived_conn)}
+    denominator_tables = build.build_season_denominator(root_conn, derived_conn)
     transfer_tables = build.build_transfer_tables(root_conn, derived_conn)
-    all_tables = {**tables, **transfer_tables}
+    # §3 lineup-cost tables (ARS-010): money-over-time, Arsenal-scoped, on the
+    # outlet-inclusive resolve_spell_fee + FX. No dependency on the denominator
+    # (NOT season-normalized).
+    lineup_tables = build.build_lineup_cost_tables(root_conn, derived_conn)
+    all_tables = {**tables, **transfer_tables, **fx_tables, **denominator_tables,
+                  **lineup_tables}
     build._write_table(derived_conn, "drv_meta", _meta_rows(scope_name))
 
     print(f"scope={scope_name} root={root_path} -> derived={derived_path}")
     for name, df in tables.items():
         print(f"  {name}: {len(df)} rows, {df['club_id'].nunique()} clubs")
+    for name, df in fx_tables.items():
+        print(f"  {name}: {len(df)} rows (reference)")
+    for name, df in denominator_tables.items():
+        print(f"  {name}: {len(df)} rows ({build.DENOMINATOR_SCOPE})")
     for name, df in transfer_tables.items():
+        scope = build.TRANSFER_CLUB if name == "drv_player_spell_fee" else (
+            f"{df['club_id'].nunique()} clubs"
+        )
+        print(f"  {name}: {len(df)} rows ({scope})")
+    for name, df in lineup_tables.items():
         print(f"  {name}: {len(df)} rows ({build.TRANSFER_CLUB})")
 
     if check:
         check_conn = sqlite3.connect(":memory:")
         build.build_all(root_conn, check_conn, cohort_ids)
+        build.build_fx_reference(check_conn)
+        build.build_season_denominator(root_conn, check_conn)
         build.build_transfer_tables(root_conn, check_conn)
+        build.build_lineup_cost_tables(root_conn, check_conn)
         for name in all_tables:
             written = pd.read_sql(f"SELECT * FROM {name}", derived_conn)
             recomputed = pd.read_sql(f"SELECT * FROM {name}", check_conn)

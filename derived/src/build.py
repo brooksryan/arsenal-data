@@ -11,11 +11,15 @@ Tables:
 
 import pandas as pd
 
-from . import scoring, transfers
+from . import cohort, fx, scoring, transfers
 
 # ARS-005: the transfer fee tracer is Arsenal-only (B005). The cohort fan-out +
 # cohort-max EUR normalization are ADR-0003 / ARS-008-9, not these RAW tables.
 TRANSFER_CLUB = "arsenal"
+
+# ARS-008: the cohort-max denominator is computed over ALL 18 cohort buyers
+# (FULL_COHORT), not the Arsenal-scoped RAW set — its scope label is fixed.
+DENOMINATOR_SCOPE = "full-cohort"
 
 # THE single mapping point from the approved root schema to the derivation
 # contract (contracts.MATCH_COLUMNS). Pinned to data-curator's ratified DDL:
@@ -208,13 +212,101 @@ def build_all(root_conn, derived_conn, cohort_ids, start_season=DEFAULT_START_SE
     }
 
 
+def build_fx_reference(derived_conn):
+    """(Re)build drv_fx_ecb_daily — the ADR-0006 ECB EUR/GBP reference series.
+    Pure derived reference from the pinned snapshot; reads NO root (the rate
+    series is a derivation input, not a cohort fact). Built ahead of the
+    denominator + EUR-normalized layers so those builds are instant once
+    B018 setters + Big-Six commits land. data-discipline-gated."""
+    return fx.build_fx_reference(derived_conn)
+
+
+# §2 scope: the 6 collected clubs (Arsenal + the 5 Big Six Rivals). Same code
+# fans to all 18 when European roots land. drv_player_spell_fee stays Arsenal-
+# scoped (the ARS-005 tracer); drv_club_season_transfers is the §2 multi-club
+# EUR-normalized table.
+CLUB_SEASON_CLUBS = cohort.ARSENAL + cohort.BIG_SIX_RIVALS
+
+
 def build_transfer_tables(root_conn, derived_conn, club_id=TRANSFER_CLUB):
-    """RAW Arsenal transfer derived tables (ARS-005) from root's transfers.
-    Root is READ-ONLY (rule 6). Separate from the match-side build_all — the
-    transfer tracer is Arsenal-scoped regardless of the match cohort scope."""
+    """Transfer derived tables from root's transfers. Root is READ-ONLY (rule 6).
+
+    drv_player_spell_fee  — ARS-005 Arsenal tracer (one row per Arsenal spell-
+                            start), now on the D-020 outlet-inclusive classifier.
+    drv_club_season_transfers — §2: the 6 collected clubs, EUR + normalized,
+                            scaled by the cohort-max denominator (built first,
+                            read back here so both tables share one D source)."""
     tdf = pd.read_sql(transfers.TRANSFERS_QUERY, root_conn)
     spell = transfers.derive_player_spell_fee(tdf, club_id)
-    season = transfers.derive_club_season_transfers(tdf, club_id)
+
+    # The §2 club-season table normalizes by drv_season_denominator. Build it on
+    # the same FX snapshot and read its season -> D map (it must already be
+    # written by build_season_denominator; the rebuild orders it first).
+    rates = fx.FxRates.from_snapshot()
+    denominator = _denominator_map(derived_conn)
+    season_frames = [
+        transfers.derive_club_season_transfers(tdf, c, rates, denominator)
+        for c in CLUB_SEASON_CLUBS
+    ]
+    season = pd.concat(season_frames, ignore_index=True)
+
     _write_table(derived_conn, "drv_player_spell_fee", spell)
     _write_table(derived_conn, "drv_club_season_transfers", season)
     return {"drv_player_spell_fee": spell, "drv_club_season_transfers": season}
+
+
+def build_lineup_cost_tables(root_conn, derived_conn, club_id=TRANSFER_CLUB):
+    """§3 lineup-cost tables (ARS-010) from root's match_squads + transfers.
+    Root is READ-ONLY (rule 6).
+
+    drv_match_squad_cost  — detail, one row per match_squads row, each player's
+                            governing-spell purchase fee in EUR (R11, outlet-
+                            inclusive; pre-euro fees a counted gap).
+    drv_match_lineup_cost — aggregate, one row per (match, club): Starting XI
+                            cost + matchday squad cost, gap/outlet flags, gap
+                            counts, and the never-padded squad_size.
+    Money-over-time (charts 2-3); NOT season-normalized."""
+    tdf = pd.read_sql(transfers.TRANSFERS_QUERY, root_conn)
+    squads = pd.read_sql(transfers.MATCH_SQUADS_QUERY, root_conn)
+    rates = fx.FxRates.from_snapshot()
+    detail = transfers.derive_match_squad_cost(squads, tdf, rates, club_id)
+    agg = transfers.derive_match_lineup_cost(detail)
+    _write_table(derived_conn, "drv_match_squad_cost", detail)
+    _write_table(derived_conn, "drv_match_lineup_cost", agg)
+    return {"drv_match_squad_cost": detail, "drv_match_lineup_cost": agg}
+
+
+def _denominator_map(derived_conn):
+    """season -> D(EUR) from the already-built drv_season_denominator. Loud if
+    the table is missing (the rebuild must build the denominator BEFORE the §2
+    club-season table — a missing denominator must never silently un-normalize)."""
+    try:
+        den = pd.read_sql(
+            "SELECT transfer_season, denominator_eur FROM drv_season_denominator",
+            derived_conn,
+        )
+    except Exception as exc:  # table absent
+        raise RuntimeError(
+            "drv_season_denominator must be built before drv_club_season_transfers "
+            "(§2 normalizes by it). Check the rebuild order."
+        ) from exc
+    return dict(zip(den["transfer_season"], den["denominator_eur"]))
+
+
+def build_season_denominator(root_conn, derived_conn, cohort_ids=cohort.FULL_COHORT):
+    """drv_season_denominator (ARS-008, derived-contract §1): cohort-max EUR
+    Guaranteed-Fee denominator per Transfer Season over ALL 18 cohort buyers.
+
+    Root is READ-ONLY (rule 6). The FX rates come from the pinned ADR-0006
+    snapshot (the same series materialized into drv_fx_ecb_daily), so the
+    denominator and the reference table share one source and stay consistent.
+    The pool is the §1 disclosed-only, cohort-buyer, permanent, guaranteed-non-
+    null set — pre-filtered in SQL, the only disclosed-only consumer."""
+    q = transfers.SEASON_DENOMINATOR_QUERY.format(
+        placeholders=",".join("?" * len(cohort_ids))
+    )
+    tdf = pd.read_sql(q, root_conn, params=list(cohort_ids))
+    rates = fx.FxRates.from_snapshot()
+    den = transfers.derive_season_denominator(tdf, rates)
+    _write_table(derived_conn, "drv_season_denominator", den)
+    return {"drv_season_denominator": den}
